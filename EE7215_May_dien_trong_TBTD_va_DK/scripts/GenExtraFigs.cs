@@ -568,4 +568,422 @@ public static class ExtraFigGen
             bmp.Save(outPath, System.Drawing.Imaging.ImageFormat.Png);
         }
     }
+
+    // 5. Hình 3.2: Điều chỉnh tốc độ bằng điện áp Stato & Biến tần (Hình 19-13, 19-14, 19-15, GT Máy điện T1, tr. 296–297)
+    public static void GenFig32SpeedControl(string outPath)
+    {
+        using (var bmp = new Bitmap(2100, 1140))
+        using (var g = InitG(bmp))
+        {
+            FillRound(g, new RectangleF(10, 10, 2080, 1120), 24, CBg, CBorder, 3f);
+            MathDraw.Draw(g, "Điều chỉnh tốc độ động cơ KĐB bằng biến tần & thay đổi điện áp Stato (Hình 19-13, 19-14, 19-15, GT tr. 296–297)",
+                39, true, CTealDark, new RectangleF(24, 18, 2052, 60), 1);
+
+            // LEFT COLUMN: 2 circuit block diagrams (top: VFD 19-13, bottom: AC Thyristor Voltage Regulator 19-15)
+            RectangleF boxTop = new RectangleF(36, 94, 880, 480);
+            FillRound(g, boxTop, 18, Color.White, CBorder, 2.5f);
+            FillRound(g, new RectangleF(56, 112, 840, 54), 12, CTealLight, CTealDark, 2f);
+            MathDraw.Draw(g, "(a) Hệ biến tần nghịch lưu áp giữ $U_1/f_1 = \\rm{const}$ (Hình 19-13)", 30, true, CTealDark, new RectangleF(66, 120, 820, 40), 1);
+
+            // VFD blocks: Lưới AC -> Chỉnh lưu -> Lọc DC -> Nghịch lưu PWM -> ĐC KĐB
+            string[] blkT = { "Lưới điện\n$U_1, f_1$", "Chỉnh lưu\nAC → DC", "Bộ lọc\n$L_d, C_d$", "Nghịch lưu\n$U'_1, f'_1$" };
+            Color[] blkBg = { CBg, CTealLight, CAmberLight, CIndigoLight };
+            Color[] blkBd = { CSlate, CTealDark, CAmber, CIndigo };
+            float bx = 76f;
+            for (int i = 0; i < 4; i++)
+            {
+                FillRound(g, new RectangleF(bx, 204, 162, 110), 14, blkBg[i], blkBd[i], 2.8f);
+                MathDraw.Draw(g, blkT[i], 26, true, blkBd[i], new RectangleF(bx + 6, 220, 150, 80), 1);
+                if (i < 3)
+                {
+                    using (var pArr = new Pen(CSlate, 3.6f))
+                        DrawArrow(g, pArr, bx + 164, 259, bx + 198, 259, 14, 10);
+                }
+                bx += 200f;
+            }
+            FillRound(g, new RectangleF(96, 362, 466, 88), 14, CRedLight, CRed, 2.4f);
+            MathDraw.Draw(g, "Bộ điều khiển đồng bộ $U'_1 / f'_1 = \\rm{const}$\n(Chỉnh trơn, dải rộng, giữ vững $M_{\\rm{max}}$)", 24, true, CRed, new RectangleF(106, 370, 446, 72), 1);
+            // Motor box right side below Nghịch lưu (center x = 676 + 81 = 757)
+            FillRound(g, new RectangleF(636, 356, 242, 98), 14, CTealLight, CTealDark, 3f);
+            MathDraw.Draw(g, "Động cơ KĐB\n$n_1 = 60 f'_1 / p$", 28, true, CTealDark, new RectangleF(644, 370, 226, 72), 1);
+            using (var pW = new Pen(CSlate, 3.4f))
+            {
+                DrawArrow(g, pW, 757, 314, 757, 354, 14, 10);
+                using (var pDash = new Pen(CRed, 2.8f) { DashStyle = DashStyle.Dash })
+                {
+                    DrawArrow(g, pDash, 356, 362, 356, 316, 13, 9);
+                    DrawArrow(g, pDash, 562, 390, 672, 316, 13, 9);
+                }
+            }
+            MathDraw.Draw(g, "Lưu ý IM 1 pha: Chỉ áp dụng cho loại tụ thường trực (PSC) hoặc bỏ tụ cấp 2 pha;\nkhông dùng ở tần số thấp $f'_1$ với loại có công tắc ly tâm CTLT.",
+                23, false, CGray, new RectangleF(58, 476, 836, 84), 1);
+
+            // Bottom-left card: Thyristor AC Voltage Controller (Hình 19-15, tr. 297)
+            RectangleF boxBot = new RectangleF(36, 594, 880, 506);
+            FillRound(g, boxBot, 18, Color.White, CBorder, 2.5f);
+            FillRound(g, new RectangleF(56, 612, 840, 54), 12, CAmberLight, CAmber, 2f);
+            MathDraw.Draw(g, "(b) Bộ điều áp xoay chiều dùng Thyristor song song ngược (Hình 19-15)", 26, true, CAmber, new RectangleF(64, 622, 824, 38), 1);
+
+            // Draw clean antiparallel thyristors schematic
+            using (var pW = new Pen(CSlate, 3.6f))
+            using (var pT = new Pen(CAmber, 3.4f))
+            using (var bT = new SolidBrush(CAmber))
+            {
+                // Source terminals left
+                g.DrawEllipse(pW, 82, 740, 18, 18);
+                g.DrawEllipse(pW, 82, 916, 18, 18);
+                MathDraw.Draw(g, "$U_{\\rm{đm}}$\n(1~)", 28, true, CSlate, new RectangleF(52, 800, 84, 70), 1);
+                // Top rail into antiparallel pair
+                g.DrawLine(pW, 100, 749, 224, 749);
+                g.DrawLine(pW, 224, 712, 224, 786);
+                g.DrawLine(pW, 404, 712, 404, 786);
+                // Upper thyristor (pointing right)
+                g.DrawLine(pW, 224, 712, 286, 712);
+                g.FillPolygon(bT, new[] { new PointF(286, 692), new PointF(286, 732), new PointF(336, 712) });
+                g.DrawLine(pT, 336, 692, 336, 732);
+                g.DrawLine(pT, 336, 702, 362, 682); // Gate
+                g.DrawLine(pW, 336, 712, 404, 712);
+                // Lower thyristor (pointing left)
+                g.DrawLine(pW, 224, 786, 294, 786);
+                g.DrawLine(pT, 294, 766, 294, 806);
+                g.DrawLine(pT, 294, 796, 268, 816); // Gate
+                g.FillPolygon(bT, new[] { new PointF(344, 766), new PointF(344, 806), new PointF(294, 786) });
+                g.DrawLine(pW, 344, 786, 404, 786);
+                // Output rail to Motor
+                g.DrawLine(pW, 404, 749, 710, 749);
+                g.DrawLine(pW, 100, 925, 710, 925);
+                g.DrawLine(pW, 710, 749, 710, 790);
+                g.DrawLine(pW, 710, 886, 710, 925);
+                // Motor symbol M
+                g.FillEllipse(new SolidBrush(CTealLight), 662, 790, 96, 96);
+                g.DrawEllipse(new Pen(CTealDark, 4f), 662, 790, 96, 96);
+                MathDraw.Draw(g, "$M$\n(1~)", 30, true, CTealDark, new RectangleF(674, 804, 72, 72), 1);
+                // Voltage label U1 = x U_dm cleanly to the left of arrow
+                DrawArrow(g, new Pen(CIndigo, 3f), 584, 762, 584, 912, 14, 10);
+                MathDraw.Draw(g, "$U_1 = x U_{\\rm{đm}}$", 27, true, CIndigo, new RectangleF(424, 818, 150, 44), 2);
+            }
+            MathDraw.Draw(g, "$T_1$", 27, true, CAmber, new RectangleF(294, 658, 52, 34), 1);
+            MathDraw.Draw(g, "$T_2$", 27, true, CAmber, new RectangleF(294, 806, 52, 34), 1);
+            MathDraw.Draw(g, "Thay đổi góc mở $\\alpha$ → giảm điện áp hiệu dụng $U_1 = x U_{\\rm{đm}}$ ($0 < x < 1$)", 25, true, CSlate, new RectangleF(58, 954, 836, 38), 1);
+            FillRound(g, new RectangleF(58, 1000, 836, 82), 12, CRedLight, CRed, 2f);
+            MathDraw.Draw(g, "Tổn hao trượt tăng ($p_{\\rm{Cu2}} = s P_{\\rm{đt}}$) và $M$ ∝ $x^2$ ⇒ dải chỉnh hẹp (≈ 15% với tải $M_{\\rm{đm}}$),\nchỉ thích hợp thực tế với tải quạt gió có mômen cản $M_c$ ∝ $n^2$ (GT tr. 297).",
+                23, false, CRed, new RectangleF(68, 1010, 816, 66), 1);
+
+            // RIGHT COLUMN: Exact Textbook Plot Hình 19-14 (GT tr. 297)
+            RectangleF cardR = new RectangleF(938, 94, 1126, 1006);
+            FillRound(g, cardR, 18, Color.White, CBorder, 2.5f);
+            FillRound(g, new RectangleF(958, 112, 1086, 54), 12, CIndigoLight, CIndigo, 2f);
+            MathDraw.Draw(g, "(c) Đặc tính $n = f(M)$ khi giảm áp $U_1 = x U_{\\rm{đm}}$ (Ví dụ chuẩn Hình 19-14, GT tr. 297)", 27, true, CIndigo, new RectangleF(968, 122, 1066, 38), 1);
+
+            float axL = 1066f, axR = 1990f, axB = 842f, axT = 224f;
+            float gw = axR - axL, gh = axB - axT;
+            double maxM = 2.25;
+
+            // Grid lines
+            using (var pGrid = new Pen(Color.FromArgb(228, 234, 242), 2f))
+            {
+                for (double m = 0.5; m <= 2.01; m += 0.5)
+                {
+                    float gx = axL + (float)(m / maxM * gw);
+                    g.DrawLine(pGrid, gx, axT + 14, gx, axB);
+                }
+                for (int k = 1; k <= 4; k++)
+                {
+                    float gy = axB - k * gh / 4f;
+                    g.DrawLine(pGrid, axL, gy, axR - 20, gy);
+                }
+            }
+
+            // Axes
+            using (var pAx = new Pen(CSlate, 4.5f))
+            {
+                DrawArrow(g, pAx, axL, axB, axR + 22, axB, 18, 12);
+                DrawArrow(g, pAx, axL, axB, axL, axT - 30, 18, 12);
+            }
+            MathDraw.Draw(g, "$n / n_1$", 32, true, CSlate, new RectangleF(axL + 16, axT - 44, 110, 42), 0);
+            MathDraw.Draw(g, "$M / M_{\\rm{đm}}$", 32, true, CSlate, new RectangleF(axR - 122, axB - 50, 146, 42), 2);
+
+            // Axis ticks
+            MathDraw.Draw(g, "0", 28, true, CSlate, new RectangleF(axL - 34, axB + 8, 30, 38), 1);
+            MathDraw.Draw(g, "$M_{\\rm{đm}}$ (1,0)", 27, true, CRed, new RectangleF(axL + (float)(1.0 / maxM * gw) - 74, axB + 12, 148, 40), 1);
+            MathDraw.Draw(g, "$2 M_{\\rm{đm}}$ (2,0)", 27, true, CSlate, new RectangleF(axL + (float)(2.0 / maxM * gw) - 80, axB + 12, 160, 40), 1);
+            MathDraw.Draw(g, "$n_1$ (1,0)", 26, true, CSlate, new RectangleF(946, axT - 12, 112, 38), 2);
+
+            // Exact textbook parameters: M_max/M_dm = 2, s_dm = 0.04 => s_m = 0.04*(2+sqrt(3)) = 0.14928 (~0.15)
+            double km = 2.0, sdm = 0.04, sm = sdm * (km + Math.Sqrt(km * km - 1.0));
+            float yStab = axB - (float)((1.0 - sm) * gh);
+            using (var pStab = new Pen(CAmber, 3f) { DashStyle = DashStyle.Dash })
+                g.DrawLine(pStab, axL, yStab, axR - 20, yStab);
+            MathDraw.Draw(g, "$0,85 n_1$", 26, true, CAmber, new RectangleF(946, yStab - 18, 112, 36), 2);
+
+            // Plot 4 voltage levels
+            double[] xs = { 1.0, 0.85, 1.0 / Math.Sqrt(2.0), 0.55 };
+            Color[] xCols = { CIndigo, CTealDark, CAmber, CRed };
+            string[] xLbls = { "$U_1 = U_{\\rm{đm}}$", "$0,85 U_{\\rm{đm}}$", "$0,707 U_{\\rm{đm}}$", "$0,55 U_{\\rm{đm}}$" };
+            for (int c = 0; c < xs.Length; c++)
+            {
+                double xv = xs[c];
+                var pts = new List<PointF>();
+                for (int i = 1; i <= 260; i++)
+                {
+                    double s = i / 260.0;
+                    double n = 1.0 - s;
+                    double mVal = xv * xv * (2.0 * km) / (s / sm + sm / s);
+                    if (mVal <= maxM)
+                        pts.Add(new PointF(axL + (float)(mVal / maxM * gw), axB - (float)(n * gh)));
+                }
+                using (var pC = new Pen(xCols[c], c == 0 ? 5.2f : 4.2f))
+                    if (pts.Count > 1) g.DrawLines(pC, pts.ToArray());
+            }
+            // Place curve labels cleanly in clear open white space without crossing lines
+            MathDraw.Draw(g, xLbls[0], 24, true, xCols[0], new RectangleF(1868, yStab + 36, 165, 36), 0);
+            MathDraw.Draw(g, xLbls[1], 24, true, xCols[1], new RectangleF(1692, yStab + 14, 150, 36), 0);
+            MathDraw.Draw(g, xLbls[2], 24, true, xCols[2], new RectangleF(1498, yStab + 14, 155, 36), 0);
+            MathDraw.Draw(g, xLbls[3], 24, true, xCols[3], new RectangleF(1108, yStab + 22, 145, 36), 0);
+
+            // Constant torque load M_c = 1.0 M_dm
+            float xMc = axL + (float)(1.0 / maxM * gw);
+            using (var pMc = new Pen(CRed, 3.8f) { DashStyle = DashStyle.Dash })
+                g.DrawLine(pMc, xMc, axT + 6, xMc, axB);
+            MathDraw.Draw(g, "Tải $M_c = M_{\\rm{đm}}$", 26, true, CRed, new RectangleF(xMc + 14, axB - 140, 210, 38), 0);
+
+            // Fan load M_c = (n / 0.96)^2
+            var fanPts = new List<PointF>();
+            for (int i = 0; i <= 200; i++)
+            {
+                double n = i / 200.0;
+                double mf = Math.Pow(n / (1.0 - sdm), 2.0);
+                if (mf <= maxM)
+                    fanPts.Add(new PointF(axL + (float)(mf / maxM * gw), axB - (float)(n * gh)));
+            }
+            using (var pFan = new Pen(CTeal, 4.5f))
+                g.DrawLines(pFan, fanPts.ToArray());
+            FillRound(g, new RectangleF(axL + 12, axB - 332, 232, 42), 8, Color.FromArgb(238, 255, 255, 255), CTeal, 1.5f);
+            MathDraw.Draw(g, "Tải quạt $M_c$ ∝ $n^2$", 24, true, CTealDark, new RectangleF(axL + 16, axB - 328, 224, 34), 1);
+
+            // Highlight working band (15% range)
+            float yDm = axB - (float)((1.0 - sdm) * gh);
+            using (var bDot = new SolidBrush(CRed))
+            {
+                g.FillEllipse(bDot, xMc - 8, yDm - 8, 16, 16);
+                g.FillEllipse(bDot, xMc - 8, yStab - 8, 16, 16);
+            }
+
+            // Textbook summary callout box at bottom right
+            FillRound(g, new RectangleF(958, 912, 1086, 166), 14, CBg, CIndigo, 2.4f);
+            MathDraw.Draw(g, "Ví dụ kiểm chứng từ giáo trình [1, tr. 297, CT (19-10)]: $n = n_1 (1 - s / x^2)$\n• Với $M_{\\rm{max}} / M_{\\rm{đm}} = 2$ và $s_{\\rm{đm}} = 0,04$ ⇒ từ công thức Klôx tìm được $s_m \\approx 0,15$ ($n_m = 0,85 n_1$).\n• Tải $M_c = M_{\\rm{đm}}$: điện áp thấp nhất $U_{1\\rm{min}} = 0,707 U_{\\rm{đm}}$ → phạm vi điều chỉnh tối đa chỉ ≈ 15%.\n• Tải quạt gió ($M_c$ ∝ $n^2$): vẫn cắt ổn định ở nhánh trên ngay cả khi $U_1 = 0,55 U_{\\rm{đm}}$!",
+                24, false, CSlate, new RectangleF(978, 922, 1046, 148), 0);
+
+            bmp.Save(outPath, System.Drawing.Imaging.ImageFormat.Png);
+        }
+    }
+
+    // 6. Hình 4.2: Mô hình thành phần đối xứng 2 pha (Pha A & Pha B mang tụ C) — đối chiếu [2, tr. 19, slides 37–38]
+    public static void GenFig42TwoPhaseSymModel(string outPath)
+    {
+        using (var bmp = new Bitmap(2100, 1120))
+        using (var g = InitG(bmp))
+        {
+            FillRound(g, new RectangleF(10, 10, 2080, 1100), 24, CBg, CBorder, 3f);
+            MathDraw.Draw(g, "Mô hình thành phần đối xứng và sơ đồ thay thế hai pha Pha A – Pha B mang tụ $C$ ([2, tr. 19, slides 37–38])",
+                39, true, CTealDark, new RectangleF(24, 18, 2052, 60), 1);
+
+            // LEFT PANEL: Orthogonal 2-phase decomposition (Slide 37)
+            RectangleF cardL = new RectangleF(36, 94, 710, 990);
+            FillRound(g, cardL, 18, Color.White, CBorder, 2.5f);
+            FillRound(g, new RectangleF(56, 112, 670, 52), 12, CTealLight, CTealDark, 2f);
+            MathDraw.Draw(g, "(a) Phân tích thành phần đối xứng hai pha (Slide 37)", 28, true, CTealDark, new RectangleF(64, 120, 654, 38), 1);
+
+            // Equations box (clean smaller font so zero overflow)
+            FillRound(g, new RectangleF(62, 182, 658, 124), 14, CIndigoLight, CIndigo, 2.2f);
+            MathDraw.Draw(g, "$\\dot{I}_A = \\dot{I}_{A1} + \\dot{I}_{A2}$   ;   $\\dot{I}_B = \\dot{I}_{B1} + \\dot{I}_{B2}$\nThứ tự thuận ($1$): quay cùng chiều rôto ($s_1 = s$)\nThứ tự ngược ($2$): quay ngược chiều ($s_2 = 2 - s$)",
+                24, true, CIndigo, new RectangleF(72, 192, 638, 104), 1);
+
+            // Orthogonal windings A (vertical) & B (horizontal) around rotor
+            float rcx = 430f, rcy = 520f;
+            using (var pW = new Pen(CSlate, 3.6f))
+            using (var pA = new Pen(CTealDark, 4f))
+            using (var pB = new Pen(CAmber, 4f))
+            {
+                // Rotor circle with cage bars
+                g.FillEllipse(new SolidBrush(Color.FromArgb(232, 238, 246)), rcx - 86, rcy - 86, 172, 172);
+                g.DrawEllipse(new Pen(CSlate, 3.5f), rcx - 86, rcy - 86, 172, 172);
+                for (int k = 0; k < 8; k++)
+                {
+                    double ang = k * Math.PI / 4.0;
+                    float bx = rcx + (float)(60 * Math.Cos(ang));
+                    float by = rcy + (float)(60 * Math.Sin(ang));
+                    g.DrawEllipse(new Pen(CTealDark, 2.8f), bx - 9, by - 9, 18, 18);
+                }
+                MathDraw.Draw(g, "Rôto\nlồng sóc", 25, true, CSlate, new RectangleF(rcx - 56, rcy - 30, 112, 60), 1);
+
+                // Winding A (left of rotor, vertical coil)
+                DrawCoil(g, pA, rcx - 122, rcy - 70, rcx - 122, rcy + 70, 5);
+                g.DrawLine(pW, rcx - 122, rcy - 70, rcx - 260, rcy - 70);
+                g.DrawLine(pW, rcx - 122, rcy + 70, rcx - 260, rcy + 70);
+                g.DrawLine(pW, rcx - 260, rcy - 70, rcx - 260, rcy - 42);
+                g.DrawLine(pW, rcx - 260, rcy + 42, rcx - 260, rcy + 70);
+                g.DrawLine(pW, rcx - 260, rcy - 4, rcx - 260, rcy + 4);
+                // Sources U_A1 and U_A2
+                g.FillEllipse(new SolidBrush(CTealLight), rcx - 284, rcy - 42, 48, 40);
+                g.DrawEllipse(pA, rcx - 284, rcy - 42, 48, 40);
+                g.FillEllipse(new SolidBrush(CRedLight), rcx - 284, rcy + 4, 48, 40);
+                g.DrawEllipse(new Pen(CRed, 3.2f), rcx - 284, rcy + 4, 48, 40);
+                MathDraw.Draw(g, "$U_{A1}$", 25, true, CTealDark, new RectangleF(rcx - 360, rcy - 40, 74, 38), 2);
+                MathDraw.Draw(g, "$U_{A2}$", 25, true, CRed, new RectangleF(rcx - 360, rcy + 6, 74, 38), 2);
+                MathDraw.Draw(g, "Pha A", 27, true, CTealDark, new RectangleF(rcx - 344, rcy - 110, 108, 36), 1);
+                DrawArrow(g, pA, rcx - 232, rcy - 86, rcx - 156, rcy - 86, 13, 9);
+                MathDraw.Draw(g, "$\\dot{I}_A$", 27, true, CTealDark, new RectangleF(rcx - 220, rcy - 128, 60, 36), 1);
+
+                // Winding B (below rotor, horizontal coil)
+                DrawCoil(g, pB, rcx - 70, rcy + 124, rcx + 70, rcy + 124, 5);
+                g.DrawLine(pW, rcx - 70, rcy + 124, rcx - 70, rcy + 230);
+                g.DrawLine(pW, rcx + 70, rcy + 124, rcx + 70, rcy + 230);
+                g.DrawLine(pW, rcx - 70, rcy + 230, rcx - 48, rcy + 230);
+                g.DrawLine(pW, rcx + 48, rcy + 230, rcx + 70, rcy + 230);
+                g.DrawLine(pW, rcx - 4, rcy + 230, rcx + 4, rcy + 230);
+                g.FillEllipse(new SolidBrush(CAmberLight), rcx - 48, rcy + 206, 44, 48);
+                g.DrawEllipse(pB, rcx - 48, rcy + 206, 44, 48);
+                g.FillEllipse(new SolidBrush(CRedLight), rcx + 4, rcy + 206, 44, 48);
+                g.DrawEllipse(new Pen(CRed, 3.2f), rcx + 4, rcy + 206, 44, 48);
+                MathDraw.Draw(g, "$U_{B1}$", 25, true, CAmber, new RectangleF(rcx - 62, rcy + 258, 70, 36), 1);
+                MathDraw.Draw(g, "$U_{B2}$", 25, true, CRed, new RectangleF(rcx + 2, rcy + 258, 70, 36), 1);
+                MathDraw.Draw(g, "Pha B (90°)", 26, true, CAmber, new RectangleF(rcx + 86, rcy + 114, 156, 38), 0);
+                DrawArrow(g, pB, rcx + 96, rcy + 210, rcx + 96, rcy + 150, 13, 9);
+                MathDraw.Draw(g, "$\\dot{I}_B$", 27, true, CAmber, new RectangleF(rcx + 106, rcy + 164, 56, 36), 0);
+            }
+
+            // Phasor sketch box at bottom left
+            FillRound(g, new RectangleF(62, 834, 658, 226), 14, CBg, CBorder, 2.2f);
+            MathDraw.Draw(g, "Hệ vectơ dòng đối xứng thuận & ngược:", 26, true, CSlate, new RectangleF(80, 844, 620, 36), 0);
+            // Positive sequence orthogonal pair (left)
+            float p1x = 200f, p1y = 995f;
+            DrawArrow(g, new Pen(CTealDark, 3.8f), p1x, p1y, p1x, p1y - 84, 14, 10);
+            DrawArrow(g, new Pen(CAmber, 3.8f), p1x, p1y, p1x + 84, p1y, 14, 10);
+            MathDraw.Draw(g, "$\\dot{I}_{A1}$", 27, true, CTealDark, new RectangleF(p1x - 56, p1y - 96, 54, 36), 2);
+            MathDraw.Draw(g, "$\\dot{I}_{B1}$", 27, true, CAmber, new RectangleF(p1x + 88, p1y - 18, 56, 36), 0);
+            MathDraw.Draw(g, "Thứ tự thuận (90°)", 24, false, CGray, new RectangleF(108, 1012, 224, 34), 1);
+            // Negative sequence orthogonal pair (right)
+            float p2x = 510f, p2y = 995f;
+            DrawArrow(g, new Pen(CRed, 3.8f), p2x, p2y, p2x, p2y - 76, 14, 10);
+            DrawArrow(g, new Pen(CIndigo, 3.8f), p2x, p2y, p2x - 76, p2y, 14, 10);
+            MathDraw.Draw(g, "$\\dot{I}_{A2}$", 27, true, CRed, new RectangleF(p2x + 8, p2y - 86, 56, 36), 0);
+            MathDraw.Draw(g, "$\\dot{I}_{B2}$", 27, true, CIndigo, new RectangleF(p2x - 134, p2y - 18, 56, 36), 2);
+            MathDraw.Draw(g, "Thứ tự ngược (−90°)", 24, false, CGray, new RectangleF(394, 1012, 236, 34), 1);
+
+            // RIGHT PANEL: Two equivalent circuits stacked (Pha A top, Pha B with capacitor C bottom — Slide 38)
+            RectangleF cardR = new RectangleF(768, 94, 1296, 990);
+            FillRound(g, cardR, 18, Color.White, CBorder, 2.5f);
+            FillRound(g, new RectangleF(788, 112, 1256, 52), 12, CIndigoLight, CIndigo, 2f);
+            MathDraw.Draw(g, "(b) Sơ đồ thay thế thành phần thứ tự thuận — Pha A và Pha B mang tụ $C$ (Slide 38)", 28, true, CIndigo, new RectangleF(798, 120, 1236, 38), 1);
+
+            Action<float, bool> drawPhaseCircuit = (y0, hasCap) =>
+            {
+                Color accent = hasCap ? CAmber : CTealDark;
+                Color bgFill = hasCap ? CAmberLight : CTealLight;
+                string ph = hasCap ? "B" : "A";
+                FillRound(g, new RectangleF(796, y0 - 12, 1240, 380), 14, CBg, accent, 2.4f);
+                MathDraw.Draw(g, hasCap ? "Pha B (nối thuận, mắc nối tiếp tụ điện $C$)" : "Pha A (nối thuận, cuộn dây làm việc chính)",
+                    28, true, accent, new RectangleF(816, y0 - 4, 720, 40), 0);
+
+                float yTop = y0 + 80f, yBot = y0 + 332f;
+                float xIn = 860f, xMid = 1355f, xEnd = 1800f;
+
+                using (var pW = new Pen(CSlate, 3.6f))
+                using (var pA = new Pen(accent, 3.8f))
+                {
+                    // Input voltage U_A1 / U_B1
+                    g.DrawEllipse(pW, xIn - 8, yTop - 8, 16, 16);
+                    g.DrawEllipse(pW, xIn - 8, yBot - 8, 16, 16);
+                    DrawArrow(g, new Pen(CIndigo, 3.2f), xIn, yTop + 18, xIn, yBot - 18, 14, 10);
+                    MathDraw.Draw(g, "$\\dot{U}_{" + ph + "1}$", 30, true, CIndigo, new RectangleF(xIn - 68, (yTop + yBot) / 2 - 22, 62, 44), 2);
+
+                    float curX = xIn + 8;
+                    if (hasCap)
+                    {
+                        g.DrawLine(pW, curX, yTop, curX + 44, yTop);
+                        curX += 44;
+                        // Capacitor C plates
+                        g.DrawLine(pA, curX, yTop - 26, curX, yTop + 26);
+                        g.DrawLine(pA, curX + 18, yTop - 26, curX + 18, yTop + 26);
+                        MathDraw.Draw(g, "$C$", 30, true, CAmber, new RectangleF(curX - 14, yTop + 30, 48, 38), 1);
+                        curX += 18;
+                        g.DrawLine(pW, curX, yTop, curX + 42, yTop);
+                        curX += 42;
+                    }
+                    else
+                    {
+                        g.DrawLine(pW, curX, yTop, curX + 104, yTop);
+                        curX += 104;
+                    }
+
+                    // Stator current arrow
+                    DrawArrow(g, pA, curX - 30, yTop + 24, curX + 16, yTop + 24, 12, 8);
+                    MathDraw.Draw(g, "$\\dot{I}_{" + ph + "1}$", 27, true, accent, new RectangleF(curX - 36, yTop + 30, 62, 38), 1);
+
+                    // Resistor r_sA / r_sB
+                    FillRound(g, new RectangleF(curX, yTop - 16, 92, 32), 4, Color.White, accent, 3.4f);
+                    MathDraw.Draw(g, "$r_{s" + ph + "}$", 29, true, CSlate, new RectangleF(curX, yTop - 56, 92, 38), 1);
+                    curX += 92;
+                    g.DrawLine(pW, curX, yTop, curX + 26, yTop); curX += 26;
+
+                    // Inductance x_sA / x_sB
+                    DrawCoil(g, pA, curX, yTop, curX + 104, yTop, 4);
+                    MathDraw.Draw(g, "$x_{s" + ph + "}$", 29, true, CSlate, new RectangleF(curX, yTop - 56, 104, 38), 1);
+                    curX += 104;
+                    g.DrawLine(pW, curX, yTop, xMid, yTop);
+
+                    // Magnetizing branch at xMid
+                    g.FillEllipse(new SolidBrush(CSlate), xMid - 5, yTop - 5, 10, 10);
+                    g.FillEllipse(new SolidBrush(CSlate), xMid - 5, yBot - 5, 10, 10);
+                    g.DrawLine(pW, xMid, yTop, xMid, yTop + 36);
+                    FillRound(g, new RectangleF(xMid - 16, yTop + 36, 32, 70), 4, Color.White, CIndigo, 3.2f);
+                    MathDraw.Draw(g, "$r_{m" + ph + "}$", 27, true, CIndigo, new RectangleF(xMid - 86, yTop + 54, 66, 38), 2);
+                    g.DrawLine(pW, xMid, yTop + 106, xMid, yTop + 132);
+                    DrawCoil(g, new Pen(CIndigo, 3.4f), xMid, yTop + 132, xMid, yTop + 218, 4);
+                    MathDraw.Draw(g, "$x_{m" + ph + "}$", 27, true, CIndigo, new RectangleF(xMid - 86, yTop + 158, 66, 38), 2);
+                    g.DrawLine(pW, xMid, yTop + 218, xMid, yBot);
+                    DrawArrow(g, new Pen(CIndigo, 2.8f), xMid + 28, yTop + 96, xMid + 28, yTop + 150, 12, 8);
+                    MathDraw.Draw(g, "$\\dot{I}_0$", 26, true, CIndigo, new RectangleF(xMid + 36, yTop + 106, 46, 36), 0);
+
+                    // Rotor branch: r'_r and x'_r
+                    g.DrawLine(pW, xMid, yTop, xMid + 84, yTop);
+                    DrawArrow(g, pA, xMid + 18, yTop + 24, xMid + 68, yTop + 24, 12, 8);
+                    MathDraw.Draw(g, "$\\dot{I}'_{2" + ph + "1}$", 27, true, accent, new RectangleF(xMid + 12, yTop + 30, 82, 38), 1);
+
+                    float rx = xMid + 84;
+                    FillRound(g, new RectangleF(rx, yTop - 16, 92, 32), 4, Color.White, accent, 3.4f);
+                    MathDraw.Draw(g, "$r'_{r" + ph + "}$", 29, true, CSlate, new RectangleF(rx, yTop - 56, 92, 38), 1);
+                    rx += 92;
+                    g.DrawLine(pW, rx, yTop, rx + 26, yTop); rx += 26;
+                    DrawCoil(g, pA, rx, yTop, rx + 104, yTop, 4);
+                    MathDraw.Draw(g, "$x'_{r" + ph + "}$", 29, true, CSlate, new RectangleF(rx, yTop - 56, 104, 38), 1);
+                    rx += 104;
+                    g.DrawLine(pW, rx, yTop, xEnd, yTop);
+
+                    // Vertical mechanical equivalent load resistor [(1-s1)/s1] * r'_r
+                    g.DrawLine(pW, xEnd, yTop, xEnd, yTop + 70);
+                    FillRound(g, new RectangleF(xEnd - 18, yTop + 70, 36, 108), 4, bgFill, accent, 3.6f);
+                    // Variable slider arrow indicating slip-dependent load
+                    DrawArrow(g, new Pen(CRed, 3f), xEnd + 42, yTop + 124, xEnd + 20, yTop + 124, 12, 8);
+                    g.DrawLine(new Pen(CRed, 3f), xEnd + 42, yTop + 124, xEnd + 42, yTop + 178);
+                    g.DrawLine(new Pen(CRed, 3f), xEnd + 42, yTop + 178, xEnd, yTop + 178);
+                    g.DrawLine(pW, xEnd, yTop + 178, xEnd, yBot);
+                    MathDraw.Draw(g, "$\\frac{1 - s_1}{s_1} r'_{r" + ph + "}$", 29, true, CRed, new RectangleF(xEnd + 50, yTop + 92, 176, 78), 0);
+
+                    // Bottom return rail
+                    g.DrawLine(pW, xIn + 8, yBot, xEnd, yBot);
+                }
+            };
+
+            drawPhaseCircuit(192f, false);
+            drawPhaseCircuit(594f, true);
+
+            FillRound(g, new RectangleF(796, 982, 1240, 82), 12, CTealLight, CTealDark, 2f);
+            MathDraw.Draw(g, "Khi chọn đúng tụ điện $C$ thỏa hệ phương trình điều kiện quay tròn (2.9) [2, tr. 20],\nthành phần thứ tự ngược triệt tiêu ($\\dot{I}_{A2} = \\dot{I}_{B2} = 0$) ⇒ máy vận hành với từ trường quay tròn tối ưu.",
+                24, true, CTealDark, new RectangleF(810, 990, 1212, 68), 1);
+
+            bmp.Save(outPath, System.Drawing.Imaging.ImageFormat.Png);
+        }
+    }
 }
