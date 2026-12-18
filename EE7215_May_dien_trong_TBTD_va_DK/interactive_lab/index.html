@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phòng Thí Nghiệm Tương Tác EE7215 — Động Cơ IM 1 Pha &amp; 8 Động Cơ Điều Khiển (Nhóm 5 — HaUI)</title>
+<style>
+  :root {
+    --navy: #0f2a56;
+    --navy-light: #1e4280;
+    --accent: #2563eb;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --crimson: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .math {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-style: italic;
+    font-size: 1.06em;
+  }
+  .math-rm {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-style: normal;
+  }
+  header {
+    background: linear-gradient(135deg, #0b1f42 0%, #173a75 60%, #1e4d94 100%);
+    color: #fff;
+    padding: 20px 28px 18px;
+    box-shadow: 0 4px 16px rgba(15, 42, 86, 0.25);
+  }
+  .header-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    letter-spacing: 0.2px;
+  }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.2px; }
+  header p { font-size: 13.5px; color: #cbd5e1; margin-top: 4px; }
+  .meta-box {
+    text-align: right;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.09);
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .tabs {
+    max-width: 1260px;
+    margin: 18px auto 0;
+    padding: 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    border-radius: 10px 10px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 -2px 10px rgba(15,42,86,0.15);
+  }
+  main {
+    max-width: 1260px;
+    margin: 0 auto 36px;
+    padding: 0 18px;
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 12px 12px 12px;
+    padding: 22px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  .panel.active { display: block; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #dbe4f0;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card h2 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  canvas {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: block;
+  }
+  .controls {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  .ctrl-row label { font-weight: 600; color: var(--navy); min-width: 195px; }
+  .ctrl-row input[type=range] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .val-pill {
+    min-width: 78px;
+    text-align: center;
+    font-family: 'Consolas', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    background: #e0ecff;
+    color: var(--navy);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .btn {
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid #94a3b8;
+    background: #fff;
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn:hover { background: #e0ecff; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #1d4ed8; }
+  .btn.danger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+  .btn.danger:hover { background: #fee2e2; }
+  .info-strip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    font-size: 13px;
+  }
+  .info-strip.warn { background: #fef2f2; border-left-color: var(--crimson); }
+  .info-strip.ok { background: #ecfdf5; border-left-color: var(--teal); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .kpi .k-label { font-size: 11.5px; color: var(--muted); }
+  .kpi .k-val { font-size: 15.5px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+  /* Tab 3: 8 motors */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .motor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .motor-card {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .motor-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,42,86,0.1); }
+  .motor-card.highlight { border-color: var(--accent); background: #f8fbff; }
+  .motor-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .motor-num {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .motor-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .motor-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .motor-svg {
+    width: 100%;
+    height: 112px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+  }
+  .motor-spec { font-size: 12.5px; color: #334155; }
+  .motor-spec b { color: var(--navy); }
+  .motor-eq {
+    background: #f1f5f9;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-family: 'Times New Roman', serif;
+    font-size: 13.5px;
+    text-align: center;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }
+  .motor-src { font-size: 11.5px; color: var(--muted); text-align: right; }
+  /* Tab 4: Quiz */
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #eff6ff;
+    border-radius: 10px;
+    border: 1px solid #bfdbfe;
+  }
+  .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+  .q-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; font-size: 14.5px; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { background: #eff6ff; border-color: var(--accent); }
+  .q-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-exp {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #fff;
+    border-left: 4px solid var(--teal);
+    font-size: 13px;
+    display: none;
+  }
+  .q-exp.show { display: block; }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 16px;
+    border-top: 1px solid #cbd5e1;
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="badge-row">
+        <span class="badge">Trường ĐH Công nghiệp Hà Nội (HaUI)</span>
+        <span class="badge">Cao học Kỹ thuật Điện (8520201)</span>
+        <span class="badge">Học phần EE7215</span>
+      </div>
+      <h1>Phòng Thí Nghiệm Tương Tác — Động Cơ KĐB Một Pha &amp; 8 Động Cơ Điều Khiển</h1>
+      <p>Mô phỏng trực quan định lý Ferraris, đặc tính cơ, điều chỉnh điện áp Stato, cấu tạo 8 động cơ và ngân hàng tự luyện chuẩn giáo trình [1]–[4].</p>
+    </div>
+    <div class="meta-box">
+      <b>Nhóm 5:</b> Nghiêm Đức Bình · Nguyễn Phi Hùng<br>
+      <b>GVHD:</b> TS. Phí Hoàng Nhã<br>
+      <b>Chế độ:</b> Chạy 100% Offline (Zero-Dependency)
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" onclick="switchTab(0)">1. Phân tích Ferraris &amp; Từ trường quay</button>
+  <button class="tab-btn" onclick="switchTab(1)">2. Đặc tính cơ M(s), r'₂ &amp; Điều chỉnh điện áp</button>
+  <button class="tab-btn" onclick="switchTab(2)">3. Đối chiếu Cấu tạo 8 Động cơ EE7215</button>
+  <button class="tab-btn" onclick="switchTab(3)">4. Tự luyện Trắc nghiệm (20 Câu)</button>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1 ==================== -->
+  <section class="panel active" id="tab-0">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Sóng đập mạch &amp; Hai sóng quay ngược chiều — CT (11-4a)</h2>
+        <p class="subtitle">
+          <span class="math">F</span><sub>1</sub>(<span class="math">x,t</span>) =
+          <span class="math">F<sub>m</sub></span> cos(<span class="math">&omega;t</span>) cos(&pi;<span class="math">x</span>/&tau;) =
+          <span style="color:#2563eb;font-weight:700">½<span class="math">F<sub>m</sub></span> cos(&omega;t &minus; &pi;x/&tau;)</span> +
+          <span style="color:#dc2626;font-weight:700">½<span class="math">F<sub>m</sub></span> cos(&omega;t + &pi;x/&tau;)</span>
+          <span class="math-rm">[1, tr. 169]</span>
+        </p>
+        <canvas id="cvFerraris" width="560" height="290"></canvas>
+        <div class="controls">
+          <div class="ctrl-row">
+            <label for="rngOmega">Góc pha thời gian &omega;t:</label>
+            <input type="range" id="rngOmega" min="0" max="360" value="0" oninput="manualPhase()">
+            <span class="val-pill" id="valOmega">0°</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="btnPlay" onclick="togglePlay()">⏸ Tạm dừng</button>
+            <button class="btn" onclick="setPhase(0)">0°</button>
+            <button class="btn" onclick="setPhase(45)">45°</button>
+            <button class="btn" onclick="setPhase(90)">90° (F₁ = 0)</button>
+            <button class="btn" onclick="setPhase(180)">180° (đảo chiều)</button>
+          </div>
+        </div>
+        <div class="info-strip">
+          <b>Ý nghĩa vật lý [1, tr. 169–170]:</b> Một dây quấn 1 pha cấp nguồn xoay chiều chỉ tạo ra <b>từ trường đập mạch đứng yên trong không gian</b> (đường đen), tương đương tổng của hai từ trường quay tròn cùng biên độ ½<span class="math">F<sub>m</sub></span>, cùng tốc độ đồng bộ <span class="math">n</span><sub>1</sub> = 60<span class="math">f</span>/<span class="math">p</span> nhưng quay ngược chiều nhau.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Quỹ tích STĐ khe hở không khí &amp; Điều kiện quay tròn</h2>
+        <p class="subtitle">Tổng hợp hai cuộn dây đặt lệch 90° không gian: <span class="math">F<sub>A</sub></span>(t) = <span class="math">F<sub>mA</sub></span> cos(&omega;t), <span class="math">F<sub>B</sub></span>(t) = <span class="math">F<sub>mB</sub></span> cos(&omega;t &minus; &psi;) [1, Hình 11-4, 11-5; 2, tr. 20]</p>
+        <canvas id="cvLocus" width="560" height="290"></canvas>
+        <div class="controls">
+          <div class="ctrl-row">
+            <label for="rngRatio">Tỷ số biên độ STĐ F<sub>B</sub> / F<sub>A</sub>:</label>
+            <input type="range" id="rngRatio" min="0" max="1.20" step="0.05" value="1.00" oninput="updateLocusInfo()">
+            <span class="val-pill" id="valRatio">1.00</span>
+          </div>
+          <div class="ctrl-row">
+            <label for="rngPsi">Góc lệch pha thời gian &psi;:</label>
+            <input type="range" id="rngPsi" min="0" max="120" step="1" value="90" oninput="updateLocusInfo()">
+            <span class="val-pill" id="valPsi">90°</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn danger" onclick="setLocusPreset(0, 0)">1 pha đập mạch</button>
+            <button class="btn" onclick="setLocusPreset(0.65, 30)">Khởi động điện trở (elip)</button>
+            <button class="btn primary" onclick="setLocusPreset(1.00, 90)">Từ trường quay tròn lý tưởng</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Biên độ thuận F<sub>+</sub></div><div class="k-val" id="kpiFp">1.000</div></div>
+          <div class="kpi"><div class="k-label">Biên độ nghịch F<sub>&minus;</sub></div><div class="k-val" id="kpiFm">0.000</div></div>
+          <div class="kpi"><div class="k-label">Hệ số tròn (F<sub>+</sub>&minus;F<sub>&minus;</sub>)/(F<sub>+</sub>+F<sub>&minus;</sub>)</div><div class="k-val" id="kpiRound">1.000</div></div>
+          <div class="kpi"><div class="k-label">Trạng thái từ trường</div><div class="k-val" id="kpiState">Quay tròn</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <section class="panel" id="tab-1">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Phân tách M(s) = M<sub>A</sub> &minus; M<sub>B</sub> &amp; Ảnh hưởng r'<sub>2</sub></h2>
+        <p class="subtitle">Đối chiếu [1, Hình 21-2, 21-3, tr. 320–321] và điều kiện chống tự chạy AC ServoMotor [3, Hình 3.15, tr. 51]</p>
+        <canvas id="cvTorque" width="560" height="310"></canvas>
+        <div class="controls">
+          <div class="ctrl-row">
+            <label for="rngSm">Độ trượt tới hạn s<sub>m</sub> (~ r'<sub>2</sub>):</label>
+            <input type="range" id="rngSm" min="0.10" max="4.00" step="0.05" value="0.20" oninput="drawTorque()">
+            <span class="val-pill" id="valSm">0.20</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="setSm(0.15)">IM thường (s<sub>m</sub>=0.15)</button>
+            <button class="btn" onclick="setSm(0.45)">3r'<sub>2</sub> (s<sub>m</sub>=0.45)</button>
+            <button class="btn" onclick="setSm(1.50)">10r'<sub>2</sub> (s<sub>m</sub>=1.50)</button>
+            <button class="btn danger" onclick="setSm(3.50)">AC ServoMotor (s<sub>m</sub>=3.50)</button>
+          </div>
+        </div>
+        <div class="info-strip" id="torqueStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Điều chỉnh tốc độ bằng điện áp Stato — CT (19-10)</h2>
+        <p class="subtitle">Ví dụ chuẩn giáo trình [1, Hình 19-14, tr. 297]: <span class="math">M</span><sub>max</sub>/<span class="math">M</span><sub>đm</sub> = 2, <span class="math">s</span><sub>đm</sub> = 0,04 &rArr; <span class="math">s<sub>m</sub></span> = 0,15; <span class="math">n</span> = <span class="math">n</span><sub>1</sub>(1 &minus; <span class="math">s</span>/<span class="math">x</span>²)</p>
+        <canvas id="cvVolt" width="560" height="310"></canvas>
+        <div class="controls">
+          <div class="ctrl-row">
+            <label for="rngVolt">Tỷ số điện áp x = U<sub>1</sub> / U<sub>đm</sub>:</label>
+            <input type="range" id="rngVolt" min="0.45" max="1.00" step="0.01" value="1.00" oninput="drawVolt()">
+            <span class="val-pill" id="valVolt">1.00</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" onclick="setVolt(1.00)">Định mức (x = 1.00)</button>
+            <button class="btn" onclick="setVolt(0.85)">Giảm áp (x = 0.85)</button>
+            <button class="btn danger" onclick="setVolt(0.71)">Giới hạn M<sub>đm</sub> (x = 0.707)</button>
+            <button class="btn" onclick="setVolt(0.55)">Chỉ chạy tải quạt (x = 0.55)</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">M<sub>max</sub>(x) / M<sub>đm</sub></div><div class="k-val" id="kpiMmax">2.00</div></div>
+          <div class="kpi"><div class="k-label">n / n<sub>1</sub> (tải M<sub>đm</sub>)</div><div class="k-val" id="kpiNconst">0.960</div></div>
+          <div class="kpi"><div class="k-label">n / n<sub>1</sub> (tải quạt n²)</div><div class="k-val" id="kpiNfan">0.960</div></div>
+          <div class="kpi"><div class="k-label">Ổn định tải M<sub>đm</sub></div><div class="k-val" id="kpiStab">Ổn định</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <section class="panel" id="tab-2">
+    <h2 style="color:var(--navy);margin-bottom:6px;font-size:18px;">Đối chiếu Cấu tạo 8 Động cơ Điều khiển — Học phần EE7215</h2>
+    <p class="subtitle">Trọng tâm nhận diện cấu trúc Stator – Rotor – Kích từ – Phương thức điều khiển, trích dẫn trực tiếp tài liệu [1]–[4].</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterMotors('all', this)">Tất cả (8 động cơ)</button>
+      <button class="filter-btn" onclick="filterMotors('cage', this)">Rôto lồng sóc / Đĩa / Cuộn dây</button>
+      <button class="filter-btn" onclick="filterMotors('pm', this)">Rôto Nam châm vĩnh cửu</button>
+      <button class="filter-btn" onclick="filterMotors('reluct', this)">Rôto Từ trở / Từ trễ (không dây quấn)</button>
+      <button class="filter-btn" onclick="filterMotors('linear', this)">Tịnh tiến trực tiếp / Không từ trường</button>
+    </div>
+    <div class="motor-grid" id="motorGrid"></div>
+  </section>
+
+  <!-- ==================== TAB 4 ==================== -->
+  <section class="panel" id="tab-3">
+    <div class="quiz-header">
+      <div>
+        <h2 style="color:var(--navy);font-size:17px;">Ngân hàng Tự luyện Thi Thạc sĩ EE7215 (20 Câu Trắc Nghiệm Chuẩn Giáo Trình)</h2>
+        <p style="font-size:13px;color:var(--muted);">Chọn đáp án để xem giải thích chi tiết kèm số trang trích dẫn từ [1] Vũ Gia Hanh, [2] Trần Vĩnh Thái, [3] Nguyễn Trọng Thắng, [4] EE4205.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="val-pill" style="font-size:15px;padding:6px 14px;" id="quizScore">Điểm: 0 / 20</span>
+        <button class="btn primary" onclick="resetQuiz()">Làm lại từ đầu</button>
+      </div>
+    </div>
+    <div class="quiz-list" id="quizList"></div>
+  </section>
+</main>
+
+<footer>
+  <b>Nhóm 5 — Cao học Kỹ thuật Điện (HaUI)</b> · Học phần EE7215 · Tài liệu đối chiếu: [1] Vũ Gia Hanh et al. (2006), [2] Trần Vĩnh Thái (2008), [3] Nguyễn Trọng Thắng (2006), [4] Giáo trình EE4205 HUST.
+</footer>
+
+<script>
+// ===================== TAB SWITCHING =====================
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  if (idx === 1) { drawTorque(); drawVolt(); }
+}
+
+// ===================== TAB 1: FERRARIS & LOCUS =====================
+let playing = true;
+let phaseDeg = 0;
+
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('btnPlay').textContent = playing ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+}
+function setPhase(deg) {
+  playing = false;
+  document.getElementById('btnPlay').textContent = '▶ Tiếp tục';
+  phaseDeg = deg;
+  document.getElementById('rngOmega').value = deg;
+  document.getElementById('valOmega').textContent = deg + '°';
+  drawFerraris();
+  drawLocus();
+}
+function manualPhase() {
+  playing = false;
+  document.getElementById('btnPlay').textContent = '▶ Tiếp tục';
+  phaseDeg = parseFloat(document.getElementById('rngOmega').value);
+  document.getElementById('valOmega').textContent = Math.round(phaseDeg) + '°';
+  drawFerraris();
+  drawLocus();
+}
+function setLocusPreset(ratio, psi) {
+  document.getElementById('rngRatio').value = ratio;
+  document.getElementById('rngPsi').value = psi;
+  updateLocusInfo();
+  drawLocus();
+}
+
+function updateLocusInfo() {
+  const r = parseFloat(document.getElementById('rngRatio').value);
+  const psiDeg = parseFloat(document.getElementById('rngPsi').value);
+  const psi = psiDeg * Math.PI / 180;
+  document.getElementById('valRatio').textContent = r.toFixed(2);
+  document.getElementById('valPsi').textContent = psiDeg + '°';
+
+  // Forward and backward rotating field amplitudes:
+  // F(t) = cos(wt) + j*r*cos(wt - psi) = F+ e^{j wt} + F- e^{-j wt}
+  // F+ = 0.5*(1 + r*sin(psi) + j*r*cos(psi))? Check:
+  // cos(wt) = 0.5(e^{jwt} + e^{-jwt}); j*r*cos(wt - psi) = 0.5*j*r*(e^{j(wt-psi)} + e^{-j(wt-psi)})
+  // Coeff of e^{jwt}: 0.5*(1 + j*r*e^{-j*psi}) = 0.5*(1 + r*sin(psi) + j*r*cos(psi))
+  // Coeff of e^{-jwt}: 0.5*(1 + j*r*e^{j*psi}) = 0.5*(1 - r*sin(psi) + j*r*cos(psi))
+  const Fp = 0.5 * Math.hypot(1 + r * Math.sin(psi), r * Math.cos(psi));
+  const Fm = 0.5 * Math.hypot(1 - r * Math.sin(psi), r * Math.cos(psi));
+  const roundness = (Fp + Fm > 1e-9) ? (Fp - Fm) / (Fp + Fm) : 0;
+
+  document.getElementById('kpiFp').textContent = Fp.toFixed(3);
+  document.getElementById('kpiFm').textContent = Fm.toFixed(3);
+  document.getElementById('kpiRound').textContent = roundness.toFixed(3);
+  let state = 'Từ trường elip';
+  if (r < 0.02 || psiDeg < 2) state = 'Đập mạch (1 pha)';
+  else if (Math.abs(r - 1) < 0.03 && Math.abs(psiDeg - 90) <= 2) state = 'Quay tròn lý tưởng';
+  document.getElementById('kpiState').textContent = state;
+}
+
+function drawFerraris() {
+  const cv = document.getElementById('cvFerraris');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 48, padR = 18, padT = 22, padB = 34;
+  const gw = W - padL - padR, gh = H - padT - padB;
+  const midY = padT + gh / 2;
+
+  // Grid & axes
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const x = padL + gw * i / 4;
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+  }
+  ctx.strokeStyle = '#94a3b8';
+  ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(W - padR, midY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.stroke();
+
+  const wt = phaseDeg * Math.PI / 180;
+  function plotWave(fn, color, lw, dash) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = lw;
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 0; i <= 240; i++) {
+      const u = i / 240; // x / (2*tau) in [0, 1]
+      const yVal = fn(u * 2 * Math.PI);
+      const px = padL + u * gw;
+      const py = midY - yVal * (gh * 0.43);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  plotWave(kx => 0.5 * Math.cos(wt - kx), '#2563eb', 2.0, [6, 4]);
+  plotWave(kx => 0.5 * Math.cos(wt + kx), '#dc2626', 2.0, [3, 3]);
+  plotWave(kx => Math.cos(wt) * Math.cos(kx), '#0f172a', 2.8, null);
+
+  // Peak markers for FA (+) and FB (-)
+  const uA = ((wt / (2 * Math.PI)) % 1 + 1) % 1;
+  const uB = ((-wt / (2 * Math.PI)) % 1 + 1) % 1;
+  ctx.fillStyle = '#2563eb';
+  ctx.beginPath(); ctx.arc(padL + uA * gw, midY - 0.5 * gh * 0.43, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath(); ctx.arc(padL + uB * gw, midY - 0.5 * gh * 0.43, 5, 0, Math.PI * 2); ctx.fill();
+
+  // Labels
+  ctx.fillStyle = '#334155'; ctx.font = '12px Segoe UI';
+  ctx.fillText('0', padL - 4, H - 14);
+  ctx.fillText('τ/2', padL + gw * 0.25 - 10, H - 14);
+  ctx.fillText('τ', padL + gw * 0.5 - 3, H - 14);
+  ctx.fillText('3τ/2', padL + gw * 0.75 - 12, H - 14);
+  ctx.fillText('2τ (x)', padL + gw - 26, H - 14);
+  ctx.fillText('+Fm', 10, padT + 14);
+  ctx.fillText('-Fm', 12, H - padB - 4);
+
+  // Legend
+  ctx.font = 'bold 11.5px Segoe UI';
+  ctx.fillStyle = '#0f172a'; ctx.fillText('━ F₁ (đập mạch)', padL + 10, 16);
+  ctx.fillStyle = '#2563eb'; ctx.fillText('┅ FA (thuận +x)', padL + 135, 16);
+  ctx.fillStyle = '#dc2626'; ctx.fillText('┈ FB (nghịch −x)', padL + 260, 16);
+}
+
+function drawLocus() {
+  const cv = document.getElementById('cvLocus');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2, R = 104;
+
+  // Reference circle & axes
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#94a3b8';
+  ctx.beginPath(); ctx.moveTo(cx - R - 35, cy); ctx.lineTo(cx + R + 35, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, cy - R - 20); ctx.lineTo(cx, cy + R + 20); ctx.stroke();
+
+  const r = parseFloat(document.getElementById('rngRatio').value);
+  const psi = parseFloat(document.getElementById('rngPsi').value) * Math.PI / 180;
+  const wt = phaseDeg * Math.PI / 180;
+
+  // Locus curve
+  ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 240; i++) {
+    const t = i / 240 * 2 * Math.PI;
+    const fx = Math.cos(t);
+    const fy = r * Math.cos(t - psi);
+    const px = cx + fx * R, py = cy - fy * R;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.stroke();
+
+  // Instantaneous vector F(t) = (FA, FB)
+  const fx = Math.cos(wt), fy = r * Math.cos(wt - psi);
+  const vx = cx + fx * R, vy = cy - fy * R;
+
+  // Component projections
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, cy); ctx.stroke();
+  ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, vy); ctx.stroke();
+  ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(vx, cy); ctx.lineTo(vx, vy); ctx.lineTo(cx, vy); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Resultant arrow
+  ctx.strokeStyle = '#0f2a56'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.stroke();
+  ctx.fillStyle = '#0f2a56';
+  ctx.beginPath(); ctx.arc(vx, vy, 5.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 12px Segoe UI';
+  ctx.fillText('Trục cuộn chính (FA)', cx + R + 12, cy - 6);
+  ctx.fillText('Trục cuộn phụ (FB, 90°)', cx + 8, cy - R - 8);
+}
+
+// ===================== TAB 2: TORQUE & VOLTAGE CONTROL =====================
+function setSm(v) {
+  document.getElementById('rngSm').value = v;
+  drawTorque();
+}
+
+function drawTorque() {
+  const sm = parseFloat(document.getElementById('rngSm').value);
+  document.getElementById('valSm').textContent = sm.toFixed(2);
+  const cv = document.getElementById('cvTorque');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const padL = 52, padR = 20, padT = 24, padB = 38;
+  const gw = W - padL - padR, gh = H - padT - padB;
+  const zeroY = padT + gh * 0.56;
+  const scaleY = gh * 0.44;
+
+  // Grid
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  for (let s = 0; s <= 2.0; s += 0.25) {
+    const x = padL + (s / 2.0) * gw;
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+  }
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(W - padR, zeroY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.stroke();
+
+  // s = 1 vertical line
+  const x1 = padL + gw * 0.5;
+  ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(x1, padT); ctx.lineTo(x1, H - padB); ctx.stroke();
+  ctx.setLineDash([]);
+
+  function kloss(s) { return 2.0 / (s / sm + sm / s); }
+
+  function plotCurve(fn, color, lw, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw;
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 1; i <= 399; i++) {
+      const s = i / 400 * 1.995;
+      const val = Math.max(-1.15, Math.min(1.15, fn(s)));
+      const px = padL + (s / 2.0) * gw;
+      const py = zeroY - val * scaleY;
+      if (i === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+
+  plotCurve(s => kloss(s), '#2563eb', 1.7, [6, 4]);
+  plotCurve(s => -kloss(2 - s), '#dc2626', 1.7, [6, 4]);
+  plotCurve(s => kloss(s) - kloss(2 - s), '#0f2a56', 2.8, null);
+
+  // s = 1 dot
+  ctx.fillStyle = '#dc2626';
+  ctx.beginPath(); ctx.arc(x1, zeroY, 5, 0, Math.PI * 2); ctx.fill();
+
+  // Compute max M in working region (0 < s < 1)
+  let maxM = -99, minM = 99;
+  for (let s = 0.01; s < 0.995; s += 0.005) {
+    const m = kloss(s) - kloss(2 - s);
+    if (m > maxM) maxM = m;
+    if (m < minM) minM = m;
+  }
+
+  ctx.fillStyle = '#334155'; ctx.font = '12px Segoe UI';
+  ctx.fillText('s = 0', padL - 10, H - 14);
+  ctx.fillText('s = 0.5', padL + gw * 0.25 - 16, H - 14);
+  ctx.fillText('s = 1 (M=0)', x1 - 30, H - 14);
+  ctx.fillText('s = 1.5', padL + gw * 0.75 - 16, H - 14);
+  ctx.fillText('s = 2', padL + gw - 24, H - 14);
+  ctx.fillText('+1.0', 14, zeroY - scaleY + 4);
+  ctx.fillText('0', 34, zeroY + 4);
+  ctx.fillText('-1.0', 14, zeroY + scaleY + 4);
+
+  ctx.font = 'bold 11.5px Segoe UI';
+  ctx.fillStyle = '#0f2a56'; ctx.fillText('━ M = MA − MB', padL + 8, 16);
+  ctx.fillStyle = '#2563eb'; ctx.fillText('┅ MA(s)', padL + 128, 16);
+  ctx.fillStyle = '#dc2626'; ctx.fillText('┅ −MB(s)', padL + 205, 16);
+
+  const st = document.getElementById('torqueStatus');
+  if (maxM <= 0.001) {
+    st.className = 'info-strip warn';
+    st.innerHTML = `<b>Trạng thái CHỐNG TỰ CHẠY (s<sub>m</sub> = ${sm.toFixed(2)} &gt; 1) [3, Hình 3.15]:</b> Trong toàn miền 0 &lt; s &lt; 1, mômen tổng hợp luôn âm (M<sub>min</sub> = ${minM.toFixed(3)} p.u., M<sub>max</sub> &le; 0) &rarr; Khi ngắt điện áp điều khiển, động cơ chấp hành 2 pha <b>hãm dừng ngay lập tức</b>, không tự chạy!`;
+  } else {
+    st.className = 'info-strip ok';
+    st.innerHTML = `<b>Trạng thái động cơ KĐB 1 pha (s<sub>m</sub> = ${sm.toFixed(2)}):</b> M<sub>kđ</sub>(s=1) = <b>0</b> (không tự khởi động), nhưng khi đã được đẩy quay, mômen cực đại đạt <b>+${maxM.toFixed(3)} M<sub>max</sub></b> (tự duy trì quay theo chiều ban đầu [1, tr. 320–321]).`;
+  }
+}
+
+function setVolt(v) {
+  document.getElementById('rngVolt').value = v;
+  drawVolt();
+}
+
+function drawVolt() {
+  const x = parseFloat(document.getElementById('rngVolt').value);
+  document.getElementById('valVolt').textContent = x.toFixed(2);
+  const cv = document.getElementById('cvVolt');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Exact textbook parameters [1, tr. 297]: km = 2, s_dm = 0.04 => sm = 0.04*(2+sqrt(3)) = 0.14928
+  const km = 2.0, s_dm = 0.04, sm = s_dm * (km + Math.sqrt(km * km - 1));
+  const padL = 52, padR = 20, padT = 24, padB = 38;
+  const gw = W - padL - padR, gh = H - padT - padB;
+  const maxM = 2.2;
+
+  // Grid
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  for (let m = 0; m <= 2.0; m += 0.5) {
+    const px = padL + (m / maxM) * gw;
+    ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, H - padB); ctx.stroke();
+  }
+  for (let n = 0; n <= 1.0; n += 0.25) {
+    const py = H - padB - n * gh;
+    ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+  }
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.stroke();
+
+  function drawChar(xv, color, lw, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw;
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 1; i <= 300; i++) {
+      const s = i / 300;
+      const n = 1 - s;
+      const M = xv * xv * (2 * km) / (s / sm + sm / s);
+      const px = padL + Math.min(M, maxM) / maxM * gw;
+      const py = H - padB - n * gh;
+      if (i === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+
+  // Reference rated curve (x = 1.0)
+  drawChar(1.0, '#94a3b8', 1.6, [5, 4]);
+  // Current curve
+  drawChar(x, '#2563eb', 2.8, null);
+
+  // Constant torque load M_c = 1.0
+  const xMc = padL + (1.0 / maxM) * gw;
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(xMc, padT); ctx.lineTo(xMc, H - padB); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Fan load M_c = (n / 0.96)^2
+  ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 2.0;
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const n = i / 200;
+    const Mf = Math.pow(n / (1 - s_dm), 2);
+    const px = padL + Math.min(Mf, maxM) / maxM * gw;
+    const py = H - padB - n * gh;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Stability line n = 1 - sm
+  const yStab = H - padB - (1 - sm) * gh;
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(padL, yStab); ctx.lineTo(W - padR, yStab); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Solve operating points
+  const MmaxCur = x * x * km;
+  let nConst = null;
+  if (MmaxCur >= 1.0) {
+    // 2*MmaxCur / (s/sm + sm/s) = 1 => s/sm + sm/s = 2*MmaxCur
+    const ratio = MmaxCur - Math.sqrt(Math.max(0, MmaxCur * MmaxCur - 1));
+    const sOp = sm * ratio;
+    nConst = 1 - sOp;
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.arc(xMc, H - padB - nConst * gh, 5.5, 0, Math.PI * 2); ctx.fill();
+  }
+  // Fan load intersection via bisection in s in (0.001, 0.99)
+  let lo = 0.001, hi = 0.99;
+  for (let it = 0; it < 40; it++) {
+    const mid = (lo + hi) / 2;
+    const Mm = x * x * (2 * km) / (mid / sm + sm / mid);
+    const Mf = Math.pow((1 - mid) / (1 - s_dm), 2);
+    if (Mm > Mf) hi = mid; else lo = mid;
+  }
+  const sFan = (lo + hi) / 2, nFan = 1 - sFan;
+  const MfOp = Math.pow(nFan / (1 - s_dm), 2);
+  ctx.fillStyle = '#0d9488';
+  ctx.beginPath(); ctx.arc(padL + (MfOp / maxM) * gw, H - padB - nFan * gh, 5.5, 0, Math.PI * 2); ctx.fill();
+
+  document.getElementById('kpiMmax').textContent = MmaxCur.toFixed(2);
+  document.getElementById('kpiNconst').textContent = nConst !== null ? nConst.toFixed(3) : 'Mất ổn định!';
+  document.getElementById('kpiNfan').textContent = nFan.toFixed(3);
+  document.getElementById('kpiStab').textContent = nConst !== null ? 'Ổn định (s ≤ 0.15)' : 'Động cơ dừng!';
+  document.getElementById('kpiStab').style.color = nConst !== null ? '#0d9488' : '#dc2626';
+
+  ctx.fillStyle = '#334155'; ctx.font = '12px Segoe UI';
+  ctx.fillText('0', padL - 3, H - 14);
+  ctx.fillText('Mđm (1.0)', xMc - 26, H - 14);
+  ctx.fillText('2.0 Mđm', padL + (2.0 / maxM) * gw - 26, H - 14);
+  ctx.fillText('n₁', 28, padT + 6);
+  ctx.fillText('0.85n₁', 8, yStab + 4);
+  ctx.fillText('0', 34, H - padB + 4);
+
+  ctx.font = 'bold 11.5px Segoe UI';
+  ctx.fillStyle = '#2563eb'; ctx.fillText('━ M(n) tại x·Uđm', padL + 8, 16);
+  ctx.fillStyle = '#dc2626'; ctx.fillText('┅ Tải Mđm', padL + 135, 16);
+  ctx.fillStyle = '#0d9488'; ctx.fillText('━ Tải quạt n²', padL + 225, 16);
+}
+
+// ===================== TAB 3: 8 MOTORS DATA & SVG =====================
+const MOTORS = [
+  {
+    id: 1, name: 'Động cơ KĐB Một pha (IM 1 pha)', group: 'cage', highlight: true,
+    tag: 'Trọng tâm tiểu luận', tagBg: '#dbeafe', tagColor: '#1d4ed8',
+    stator: 'Lá thép KTĐ, 1 cuộn chính + 1 cuộn phụ lệch 90° (hoặc vòng ngắn mạch cực xẻ).',
+    rotor: 'Rôto lồng sóc ngắn mạch (nhôm đúc / đồng), không chổi than.',
+    ctrl: 'Tụ khởi động/làm việc, đổi số đôi cực, biến tần, giảm áp Stato.',
+    eq: '<i>M</i> = <i>M</i><sub>A</sub> &minus; <i>M</i><sub>B</sub> ; &nbsp;<i>s</i><sub>A</sub> = <i>s</i>, &nbsp;<i>s</i><sub>B</sub> = 2 &minus; <i>s</i>',
+    src: '[1, Ch. 21]; [2, Ch. 1–2]',
+    svg: `<circle cx="144" cy="56" r="42" fill="#dbeafe" stroke="#1e40af" stroke-width="3"/>
+          <circle cx="144" cy="56" r="22" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <circle cx="144" cy="56" r="5.5" fill="#0f172a"/>
+          <rect x="136" y="15" width="16" height="8" rx="2" fill="#2563eb"/>
+          <rect x="136" y="89" width="16" height="8" rx="2" fill="#2563eb"/>
+          <rect x="103" y="48" width="8" height="16" rx="2" fill="#d97706"/>
+          <rect x="177" y="48" width="8" height="16" rx="2" fill="#d97706"/>
+          <text x="6" y="34" font-size="10" fill="#1e40af" font-weight="bold">Cuộn chính (A)</text>
+          <text x="6" y="52" font-size="10" fill="#b45309" font-weight="bold">Cuộn phụ (B, 90°)</text>
+          <text x="194" y="60" font-size="10.5" fill="#334155" font-weight="bold">Lồng sóc</text>`
+  },
+  {
+    id: 2, name: 'Động cơ Chấp hành 2 pha (AC Servo)', group: 'cage', highlight: false,
+    tag: 'Chống tự chạy', tagBg: '#fef3c7', tagColor: '#b45309',
+    stator: '2 cuộn kích thích (KT) và điều khiển (ĐK) đặt vuông góc 90° điện.',
+    rotor: 'Rôto lồng sóc điện trở rất lớn (<i>s</i><sub>m</sub> = 3,5) hoặc rôto cốc rỗng không từ tính.',
+    ctrl: 'Điều khiển biên độ, pha hoặc biên độ–pha điện áp cuộn ĐK.',
+    eq: '<i>s</i><sub>m</sub> &ge; 3,5 &rArr; <i>M</i>(<i>s</i>) &lt; 0 (chống tự chạy)',
+    src: '[3, Ch. 3, tr. 50–51]; [4, tr. 53]',
+    svg: `<circle cx="132" cy="56" r="42" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+          <circle cx="132" cy="56" r="25" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <circle cx="132" cy="56" r="15" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <text x="8" y="32" font-size="10" fill="#b45309" font-weight="bold">Stator KT &amp; ĐK</text>
+          <text x="182" y="48" font-size="10" fill="#dc2626" font-weight="bold">Rôto cốc rỗng</text>
+          <text x="182" y="63" font-size="9.5" fill="#475569">(lõi trong cố định)</text>`
+  },
+  {
+    id: 3, name: 'Động cơ Servo Một chiều (DC Servo)', group: 'cage', highlight: false,
+    tag: 'Đặc tính tuyến tính', tagBg: '#e0e7ff', tagColor: '#3730a3',
+    stator: 'Phần cảm kích từ độc lập (cuộn dây DC hoặc nam châm vĩnh cửu).',
+    rotor: 'Phần ứng có cổ góp–chổi than, rôto rỗng không dẫn từ hoặc hình đĩa mạch in.',
+    ctrl: 'Điều khiển điện áp phần ứng <i>U</i><sub>đk</sub> (tuyến tính &nu; = &alpha; &minus; <i>m</i>).',
+    eq: '<i>M</i> = <i>C</i><sub>M</sub>&Phi;<sub>t</sub><i>I</i><sub>ư</sub> ; &nbsp;&nu; = &alpha; &minus; <i>m</i>',
+    src: '[4, mục 2.3.1.2, tr. 47–48]',
+    svg: `<rect x="82" y="14" width="22" height="84" rx="4" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+          <rect x="148" y="14" width="22" height="84" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="88" y="60" font-size="12" fill="#7f1d1d" font-weight="bold">N</text>
+          <text x="155" y="60" font-size="12" fill="#1e3a8a" font-weight="bold">S</text>
+          <circle cx="126" cy="56" r="19" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <rect x="120" y="34" width="12" height="5" fill="#0f172a"/><rect x="120" y="73" width="12" height="5" fill="#0f172a"/>
+          <text x="178" y="48" font-size="10" fill="#334155" font-weight="bold">Cổ góp–chổi than</text>
+          <text x="178" y="64" font-size="9.5" fill="#475569">Rôto rỗng/đĩa</text>`
+  },
+  {
+    id: 4, name: 'Động cơ Bước (Stepper Motor)', group: 'reluct', highlight: false,
+    tag: 'Định vị vòng hở', tagBg: '#f3e8ff', tagColor: '#7e22ce',
+    stator: 'Nhiều cực lồi quấn dây tập trung (<i>m</i> pha) cấp xung vuông đơn/lưỡng cực.',
+    rotor: '3 dạng: Tác dụng (NCVC), Phản kháng (SR có răng không dây), hoặc Lai (Hybrid).',
+    ctrl: 'Bộ chuyển mạch xung số (bước đủ 1 pha, 2 pha, nửa bước), không cần phản hồi.',
+    eq: '&alpha; = 360° / <i>K</i> ; &nbsp;<i>K</i> = <i>m</i>&middot;<i>n</i><sub>1</sub>&middot;<i>n</i><sub>2</sub>&middot;<i>p</i>',
+    src: '[3, Hình 4.20, tr. 73]; [4, tr. 57–58]',
+    svg: `<circle cx="130" cy="56" r="41" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+          <polygon points="130,28 136,42 152,38 144,52 158,56 144,60 152,74 136,70 130,84 124,70 108,74 116,60 102,56 116,52 108,38 124,42" fill="#6b21a8"/>
+          <circle cx="130" cy="56" r="8" fill="#fff"/>
+          <text x="8" y="32" font-size="10" fill="#7e22ce" font-weight="bold">Xung vuông</text>
+          <text x="180" y="50" font-size="10" fill="#334155" font-weight="bold">Rôto có răng</text>
+          <text x="180" y="65" font-size="9.5" fill="#475569">Bước dứt khoát α</text>`
+  },
+  {
+    id: 5, name: 'Động cơ DC Không chổi than (BLDC)', group: 'pm', highlight: false,
+    tag: 'Chuyển mạch điện tử', tagBg: '#dcfce7', tagColor: '#15803d',
+    stator: 'Dây quấn nhiều pha đặt trên lõi thép tĩnh + IC chuyển mạch + cảm biến Hall.',
+    rotor: 'Gắn nam châm vĩnh cửu (NCVC), không chổi than, quán tính thấp.',
+    ctrl: 'Nghịch lưu chuyển mạch điện tử theo vị trí rôto (SĐĐ hình thang hoặc sin).',
+    eq: '<i>E</i> = 2<i>NlrB</i>&omega; ; &nbsp;<i>T</i> = 4<i>NrlBi</i> ; &nbsp;<i>n</i> = 60<i>f</i><sub>IC</sub>',
+    src: '[2, slides 59–74]; [4, tr. 77–78]',
+    svg: `<circle cx="132" cy="56" r="41" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+          <circle cx="132" cy="56" r="22" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+          <path d="M132,34 A22,22 0 0,1 154,56 L132,56 Z" fill="#ef4444"/>
+          <path d="M132,78 A22,22 0 0,1 110,56 L132,56 Z" fill="#ef4444"/>
+          <path d="M154,56 A22,22 0 0,1 132,78 L132,56 Z" fill="#3b82f6"/>
+          <path d="M110,56 A22,22 0 0,1 132,34 L132,56 Z" fill="#3b82f6"/>
+          <circle cx="132" cy="56" r="7" fill="#0f172a"/>
+          <text x="8" y="32" font-size="10" fill="#15803d" font-weight="bold">IC + Cảm biến</text>
+          <text x="182" y="58" font-size="10.5" fill="#b91c1c" font-weight="bold">Rôto NCVC</text>`
+  },
+  {
+    id: 6, name: 'Động cơ Đồng bộ NCVC (PMSM)', group: 'pm', highlight: false,
+    tag: 'Điều khiển FOC d–q', tagBg: '#ccfbf1', tagColor: '#0f766e',
+    stator: 'Dây quấn 3 pha phân bố tạo từ trường quay hình sin chuẩn.',
+    rotor: 'Nam châm vĩnh cửu: cực lồi cổ điển, gắn bề mặt (SPM), hoặc chìm (IPM, trục <i>d</i>–<i>q</i>).',
+    ctrl: 'Biến tần <i>V</i>/<i>f</i> hoặc điều khiển tựa từ thông rôto (FOC trên hệ trục <i>d</i>–<i>q</i>).',
+    eq: '<i>n</i> = <i>n</i><sub>1</sub> = 60<i>f</i> / <i>p</i> &nbsp;(đồng bộ tuyệt đối)',
+    src: '[2, slides 47–56]',
+    svg: `<circle cx="132" cy="56" r="41" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+          <circle cx="132" cy="56" r="24" fill="#e2e8f0" stroke="#0f766e" stroke-width="1.8"/>
+          <rect x="120" y="37" width="24" height="6" fill="#dc2626"/>
+          <rect x="120" y="69" width="24" height="6" fill="#dc2626"/>
+          <rect x="113" y="44" width="6" height="24" fill="#2563eb"/>
+          <rect x="145" y="44" width="6" height="24" fill="#2563eb"/>
+          <circle cx="132" cy="56" r="6" fill="#0f172a"/>
+          <text x="6" y="32" font-size="10" fill="#0f766e" font-weight="bold">Stator 3 pha sin</text>
+          <text x="182" y="52" font-size="10" fill="#334155" font-weight="bold">SPM / IPM</text>
+          <text x="182" y="66" font-size="9.5" fill="#475569">Trục d–q</text>`
+  },
+  {
+    id: 7, name: 'Động cơ Từ trở & Từ trễ (SRM / HTS)', group: 'reluct', highlight: false,
+    tag: 'Rôto không dây, không NC', tagBg: '#ffedd5', tagColor: '#c2410c',
+    stator: 'SRM: cực lồi quấn tập trung (6/4, 8/6). Từ trễ (HTS): dây quấn 1/3 pha tạo TT quay.',
+    rotor: 'SRM: khối sắt từ cực lồi (cách ly pha). HTS: vành hợp kim từ cứng trơn không rãnh (Vicalloy).',
+    ctrl: 'SRM: bộ chuyển mạch bán dẫn + cảm biến. HTS: tự khởi động dòng xoáy, chạy đồng bộ êm.',
+    eq: 'SRM: d<i>L</i>/d&theta; &ne; 0 &nbsp;|&nbsp; HTS: <i>M</i> = const (trễ &theta;)',
+    src: '[2, sl. 83–109]; [3, tr. 61]; [4, tr. 82–90]',
+    svg: `<circle cx="132" cy="56" r="41" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+          <rect x="124" y="25" width="16" height="62" rx="3" fill="#475569"/>
+          <rect x="101" y="48" width="62" height="16" rx="3" fill="#475569"/>
+          <circle cx="132" cy="56" r="9" fill="#fff"/>
+          <text x="6" y="32" font-size="10" fill="#c2410c" font-weight="bold">Cực lồi kép 6/4</text>
+          <text x="180" y="50" font-size="10" fill="#334155" font-weight="bold">Sắt từ khối</text>
+          <text x="180" y="65" font-size="9.5" fill="#475569">(hoặc vành từ trễ)</text>`
+  },
+  {
+    id: 8, name: 'Động cơ Tuyến tính (LSRM / Linear)', group: 'linear', highlight: false,
+    tag: 'Tịnh tiến trực tiếp', tagBg: '#fce7f3', tagColor: '#be185d',
+    stator: 'Trải phẳng Stator thành dải cực thẳng (<i>S</i><sub>1</sub>..<i>S</i><sub>9</sub>) quấn dây pha <i>a, b, c</i>.',
+    rotor: 'Phần ứng chuyển động tịnh tiến (Translator <i>T</i><sub>1</sub>..<i>T</i><sub>6</sub>) không cần vít me / bánh răng.',
+    ctrl: 'Chuyển mạch tuần tự cuộn dây tạo sóng lực chạy dọc hành trình thẳng.',
+    eq: '<i>v</i><sub>1</sub> = 2&tau;<i>f</i> &nbsp;(tốc độ đồng bộ tịnh tiến)',
+    src: '[2, slides 99–100]; [4, tr. 87, 91]',
+    svg: `<rect x="24" y="22" width="212" height="18" rx="3" fill="#be185d"/>
+          <rect x="40" y="40" width="22" height="10" fill="#be185d"/>
+          <rect x="90" y="40" width="22" height="10" fill="#be185d"/>
+          <rect x="140" y="40" width="22" height="10" fill="#be185d"/>
+          <rect x="190" y="40" width="22" height="10" fill="#be185d"/>
+          <line x1="24" y1="57" x2="236" y2="57" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <rect x="24" y="74" width="212" height="18" rx="3" fill="#1e3a8a"/>
+          <rect x="34" y="64" width="18" height="10" fill="#1e3a8a"/>
+          <rect x="74" y="64" width="18" height="10" fill="#1e3a8a"/>
+          <rect x="114" y="64" width="18" height="10" fill="#1e3a8a"/>
+          <rect x="154" y="64" width="18" height="10" fill="#1e3a8a"/>
+          <rect x="194" y="64" width="18" height="10" fill="#1e3a8a"/>
+          <text x="68" y="34" font-size="10.5" fill="#fff" font-weight="bold">Translator (T₁..T₆) ⇄</text>
+          <text x="78" y="87" font-size="10.5" fill="#fff" font-weight="bold">Stator phẳng (S₁..S₉)</text>`
+  }
+];
+
+function renderMotors(filter) {
+  const grid = document.getElementById('motorGrid');
+  grid.innerHTML = '';
+  MOTORS.filter(m => filter === 'all' || m.group === filter).forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'motor-card' + (m.highlight ? ' highlight' : '');
+    el.innerHTML = `
+      <div class="motor-head">
+        <span class="motor-num">#${m.id}</span>
+        <span class="motor-tag" style="background:${m.tagBg};color:${m.tagColor}">${m.tag}</span>
+      </div>
+      <div class="motor-title">${m.name}</div>
+      <svg class="motor-svg" viewBox="0 0 265 112">${m.svg}</svg>
+      <div class="motor-spec"><b>Stator:</b> ${m.stator}</div>
+      <div class="motor-spec"><b>Rotor:</b> ${m.rotor}</div>
+      <div class="motor-spec"><b>Điều khiển:</b> ${m.ctrl}</div>
+      <div class="motor-eq">${m.eq}</div>
+      <div class="motor-src">Nguồn: ${m.src}</div>`;
+    grid.appendChild(el);
+  });
+}
+function filterMotors(grp, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMotors(grp);
+}
+
+// ===================== TAB 4: 20-QUESTION MASTER'S QUIZ =====================
+const QUIZ = [
+  {
+    q: 'Theo định lý Ferraris [1, CT 11-4a], từ trường đập mạch 1 pha F₁(x,t) = Fm·cos(ωt)·cos(πx/τ) phân tích được thành:',
+    opts: [
+      'Hai từ trường quay ngược chiều nhau, cùng biên độ bằng 1/2 Fm và cùng tốc độ đồng bộ n₁',
+      'Hai từ trường quay cùng chiều nhau có biên độ bằng Fm',
+      'Một từ trường quay tròn duy nhất có biên độ Fm',
+      'Một từ trường không đổi theo thời gian và một từ trường đập mạch tần số 2f'
+    ],
+    ans: 0,
+    exp: 'CT (11-4a) [1, tr. 169]: F₁(x,t) = ½Fm·cos(ωt − πx/τ) + ½Fm·cos(ωt + πx/τ). Mỗi thành phần có biên độ bằng ½Fm, quay ngược chiều nhau với vận tốc n₁ = 60f/p.'
+  },
+  {
+    q: 'Nếu rôto đang quay cùng chiều từ trường thuận với hệ số trượt s_A = s, thì hệ số trượt s_B đối với từ trường quay ngược là:',
+    opts: ['s_B = 1 − s', 's_B = 2 − s', 's_B = 1 + s', 's_B = −s'],
+    ans: 1,
+    exp: 'Do từ trường nghịch quay tốc độ −n₁ nên s_B = (−n₁ − n)/(−n₁) = 1 + n/n₁ = 1 + (1 − s) = 2 − s [1, tr. 320].'
+  },
+  {
+    q: 'Tại sao động cơ KĐB 1 pha chỉ có 1 cuộn dây làm việc KHÔNG có mômen tự khởi động (M_kđ = 0)?',
+    opts: [
+      'Vì dòng điện Stato bằng 0 khi s = 1',
+      'Vì tại s = 1, s_A = s_B = 1 nên M_A(1) = M_B(1), dẫn đến M = M_A − M_B = 0',
+      'Vì điện trở rôto quá nhỏ nên không cảm ứng được sức điện động',
+      'Vì tần số dòng điện rôto bằng 0 khi rôto đứng yên'
+    ],
+    ans: 1,
+    exp: 'Khi rôto đứng yên (s = 1), cả hai từ trường thuận và nghịch đều cắt thanh dẫn rôto với tốc độ n₁ như nhau, tạo M_A(1) = M_B(1) ngược chiều nhau nên triệt tiêu: M(1) = 0 [1, Hình 21-2, tr. 320].'
+  },
+  {
+    q: 'Trong sơ đồ thay thế Hình 21-4 [1, tr. 322], điện trở quy đổi rôto của nhánh từ trường thuận và nhánh từ trường nghịch lần lượt là:',
+    opts: [
+      'r\'₂/s và r\'₂/(2−s)',
+      '0,5·r\'₂/s và 0,5·r\'₂/(2−s)',
+      '2·r\'₂/s và 2·r\'₂/(2−s)',
+      '0,5·r\'₂/(1−s) và 0,5·r\'₂/(1+s)'
+    ],
+    ans: 1,
+    exp: 'Sơ đồ thay thế chính xác Hình 21-4 [1, tr. 322] có hệ số 1/2 cho cả hai khối song song thuận (0,5·Zm // 0,5·Z\'2A) và nghịch (0,5·Zm // 0,5·Z\'2B), với điện trở là 0,5·r\'₂/s và 0,5·r\'₂/(2−s).'
+  },
+  {
+    q: 'Tổn hao đồng rôto do từ trường quay ngược gây ra trong động cơ KĐB 1 pha được tính theo công thức [1, CT 21-6]:',
+    opts: ['p_Cu2B = s · P_đtB', 'p_Cu2B = (1 − s) · P_đtB', 'p_Cu2B = (2 − s) · P_đtB', 'p_Cu2B = 2 · P_đtB'],
+    ans: 2,
+    exp: 'Vì độ trượt đối với từ trường ngược là s_B = 2 − s, tổn hao đồng rôto ngược bằng p_Cu2B = (2 − s)·P_đtB [1, CT 21-6, tr. 324], lớn hơn rất nhiều so với tổn hao do từ trường thuận ở gần không tải!'
+  },
+  {
+    q: 'Công suất cơ điện từ tổng hợp P_cơ trong động cơ KĐB 1 pha [1, CT 21-7] bằng:',
+    opts: [
+      'P_cơ = (1 − s)(P_đtA + P_đtB)',
+      'P_cơ = (1 − s)(P_đtA − P_đtB)',
+      'P_cơ = s(P_đtA − P_đtB)',
+      'P_cơ = (1 − s)P_đtA − (2 − s)P_đtB'
+    ],
+    ans: 1,
+    exp: 'Công suất cơ do từ trường thuận là (1−s)P_đtA, do từ trường ngược là −(1−s)P_đtB (hãm lại), nên P_cơ = (1−s)(P_đtA − P_đtB) [1, CT 21-7, tr. 324].'
+  },
+  {
+    q: 'Theo hệ phương trình điều kiện từ trường quay tròn [2, tr. 20]: αk²x_A1 + αx_C + kr_A1 = 0, phần tử x_C nối tiếp cuộn phụ phải thỏa mãn:',
+    opts: [
+      'x_C > 0 (cuộn cảm thuần)',
+      'x_C = 0 (điện trở thuần)',
+      'x_C < 0 (phần tử điện dung — tụ điện)',
+      'x_C bất kỳ miễn là r_C = 0'
+    ],
+    ans: 2,
+    exp: 'Vì α, k, r_A1, x_A1 đều dương, từ αx_C = −αk²x_A1 − kr_A1 < 0 suy ra bắt buộc x_C < 0, tức phải mắc nối tiếp tụ điện vào dây quấn phụ [2, tr. 20].'
+  },
+  {
+    q: 'Khi tăng điện trở rôto r\'₂ của động cơ KĐB 1 pha lên rất lớn (s_m ≫ 1, cụ thể s_m = 3,5 ở AC ServoMotor), đặc tính M(s) trong miền 0 < s < 1 sẽ:',
+    opts: [
+      'Luôn dương và tăng gấp đôi mômen cực đại',
+      'Trở thành âm (M < 0) trong toàn miền 0 < s < 1, triệt tiêu hiện tượng tự chạy',
+      'Bằng 0 trên toàn trục s',
+      'Trở thành đường thẳng song song trục hoành'
+    ],
+    ans: 1,
+    exp: 'Khi s_m ≥ 3,5 [3, Hình 3.15, tr. 51], mômen hãm M_B lớn hơn M_A trên toàn miền 0 < s < 1 nên M(s) < 0: động cơ chấp hành 2 pha sẽ tự hãm dừng ngay khi mất tín hiệu điều khiển.'
+  },
+  {
+    q: 'Ở động cơ vòng ngắn mạch (cực từ xẻ), chiều quay của rôto luôn hướng:',
+    opts: [
+      'Từ phần cực có vòng ngắn mạch sang phần cực không có vòng ngắn mạch',
+      'Từ phần cực không có vòng ngắn mạch sang phần cực có vòng ngắn mạch',
+      'Tùy thuộc chiều đấu nguồn lưới 1 pha',
+      'Ngẫu nhiên theo đà đẩy ban đầu'
+    ],
+    ans: 1,
+    exp: 'Dòng điện cảm ứng trong vòng ngắn mạch làm từ thông Φ_II chậm pha so với Φ_I ở phần không vòng, nên từ trường dịch chuyển từ phần không vòng sang phần có vòng ngắn mạch [1, tr. 327].'
+  },
+  {
+    q: 'Nhược điểm lớn nhất của động cơ khởi động bằng điện trở phụ (Split-phase) so với loại dùng tụ điện là:',
+    opts: [
+      'Góc lệch pha chỉ đạt khoảng 25°–35°, mômen khởi động nhỏ hơn và dòng mở máy lớn',
+      'Không thể tự khởi động được',
+      'Bắt buộc phải dùng cổ góp và chổi than',
+      'Chỉ chạy được với nguồn một chiều DC'
+    ],
+    ans: 0,
+    exp: 'Cuộn phụ có r lớn / x nhỏ chỉ tạo góc lệch pha nhỏ hơn nhiều so với 90° của tụ điện, nên từ trường elip mạnh, dòng mở máy lớn và mômen mở máy kém hơn động cơ tụ khởi động [1, tr. 325–326].'
+  },
+  {
+    q: 'Khi điều chỉnh tốc độ động cơ KĐB bằng giảm điện áp Stato U₁ = x·U_đm (CT 19-10 [1, tr. 297]) ở tải mômen không đổi M_c = M_đm, với M_max/M_đm = 2 và s_đm = 0,04, phạm vi điều chỉnh tốc độ cực đại là:',
+    opts: ['Khoảng 50% (xuống đến 0,5·n₁)', 'Khoảng 15% (giới hạn tại s_m ≈ 0,15, U_min ≈ 0,707·U_đm)', 'Khoảng 80%', 'Vô hạn từ 0 đến n₁'],
+    ans: 1,
+    exp: 'Ví dụ chuẩn giáo trình [1, tr. 297]: M_max/M_đm = 2, s_đm = 0,04 ⇒ s_m = 0,15; hạ áp đến x = 1/√2 = 0,707 thì chạm đỉnh tới hạn nên dải điều chỉnh cho tải mômen không đổi chỉ ~15%, chỉ phù hợp tải quạt gió (M_c ∝ n²).'
+  },
+  {
+    q: 'Điều kiện làm việc ổn định tĩnh tại giao điểm đặc tính cơ động cơ M(s) và đặc tính cơ tải M_c(s) [1, tr. 251] là:',
+    opts: ['dM/ds < dM_c/ds', 'dM/ds > dM_c/ds', 'dM/ds = 0', 'M = M_max'],
+    ans: 1,
+    exp: 'Tại điểm cân bằng, khi s tăng nhẹ (tốc độ giảm), mômen động cơ phải tăng nhanh hơn mômen cản để kéo máy trở lại cân bằng: dM/ds > dM_c/ds (tương đương dM_c/dn > dM/dn) [1, tr. 251].'
+  },
+  {
+    q: 'Trong phương pháp quy đổi rôto lồng sóc 3 pha sang Stato [1, tr. 242], số vòng dây hiệu dụng của một pha rôto lồng sóc được tính là:',
+    opts: ['w₂ = Z₂', 'w₂ = 1/2 (với m₂ = Z₂, k_dq2 = 1)', 'w₂ = Z₂ / (2p)', 'w₂ = 1'],
+    ans: 1,
+    exp: 'Mỗi thanh dẫn lồng sóc xem như 1 pha có 1/2 vòng dây (m₂ = Z₂, w₂ = 1/2, k_dq2 = 1), từ đó k_e = 2w₁k_dq1 và hệ số quy đổi tổng trở k = (4m₁/Z₂)(w₁k_dq1)² [1, tr. 242].'
+  },
+  {
+    q: 'Phương pháp mở máy tốt nhất cho động cơ KĐB 1 pha cần đồng thời mômen khởi động rất lớn và làm việc êm, hiệu suất cao là:',
+    opts: [
+      'Động cơ vòng ngắn mạch cực xẻ',
+      'Động cơ tụ khởi động + tụ làm việc (hai trị số tụ điện)',
+      'Động cơ khởi động điện trở phụ',
+      'Động cơ 1 pha không có cuộn phụ'
+    ],
+    ans: 1,
+    exp: 'Dùng song song tụ khởi động dung lượng lớn (ngắt bằng công tắc ly tâm sau khi mở máy) và tụ làm việc (duy trì thường trực) giúp tối ưu cả lúc mở máy lẫn chế độ định mức [1, tr. 326–327; 2, tr. 20].'
+  },
+  {
+    q: 'Công thức tính góc bước α của động cơ bước (Stepper Motor) theo [4, tr. 58] là:',
+    opts: [
+      'α = 360° / (m · n₁ · n₂ · p)',
+      'α = 180° / (m · p)',
+      'α = 60 · f / p',
+      'α = 360° · p / m'
+    ],
+    ans: 0,
+    exp: '[4, tr. 58]: α = 360°/K với K = m·n₁·n₂·p (m: số cuộn dây điều khiển; n₁ = 1 đối xứng / 2 không đối xứng; n₂ = 1 xung đơn cực / 2 xung lưỡng cực; p: số đôi cực rôto).'
+  },
+  {
+    q: 'Theo tài liệu [2, slide 71 & 74], biểu thức sức điện động và mômen điện từ của động cơ BLDC (từ cảm B, bán kính r, chiều dài l, N vòng, dòng i) là:',
+    opts: [
+      'E = 2NlrBω và T = 4NrlBi',
+      'E = 4,44 f w Φ và T = K I²',
+      'E = NlrBω và T = 2NrlBi',
+      'E = 2πfNΦ và T = P/s'
+    ],
+    ans: 0,
+    exp: 'Đối chiếu trực tiếp [2, slide 71 & 74]: E = 2NlrBω và T = (4N/π)·Brl·πi = 4NrlBi; tốc độ theo [4, tr. 77] là n = 60·f_IC.'
+  },
+  {
+    q: 'Trong các kiểu cấu tạo rôto của động cơ PMSM [2, slide 47–48], kiểu nào đặt nam châm vĩnh cửu chìm bên trong lõi thép rôto (tạo thêm thành phần mômen từ trở trục d–q)?',
+    opts: ['SPM (Surface-mounted PM)', 'IPM (Interior PM)', 'Rôto lồng sóc nhôm đúc', 'Rôto cốc rỗng không từ tính'],
+    ans: 1,
+    exp: 'Rôto IPM (Interior Permanent Magnet) gắn nam châm chìm trong lõi thép nên có sự chênh lệch điện cảm trục d và q (L_d ≠ L_q), chịu lực ly tâm tốt ở tốc độ cao [2, slide 47–48].'
+  },
+  {
+    q: 'Ưu điểm ĐỘC NHẤT về cấu tạo điện–từ của động cơ từ trở chuyển mạch (SRM) được nhấn mạnh trong [4, tr. 88] là:',
+    opts: [
+      'Không cần bộ biến đổi bán dẫn công suất',
+      'Hoàn toàn không có gợn sóng mômen và chạy cực êm',
+      'Các dây quấn pha tách biệt nhau về điện và từ, sự cố một pha không ảnh hưởng các pha khác',
+      'Có hệ số công suất bằng 1,0 ở mọi tải'
+    ],
+    ans: 2,
+    exp: '[4, tr. 88] khẳng định: các dây quấn SRM tách biệt về điện và liên kết hỗ cảm không đáng kể nên sự cố điện ở 1 pha không lan sang pha khác; tổn hao tập trung ở Stator nên dễ làm mát.'
+  },
+  {
+    q: 'Đặc điểm nổi bật về cấu tạo rôto và đặc tính cơ M = f(s) của động cơ từ trễ (Hysteresis Motor) [3, tr. 61; 4, tr. 89–90] là:',
+    opts: [
+      'Rôto cực lồi có rãnh sâu, đặc tính M(s) có đỉnh cực đại nhọn',
+      'Rôto trụ trơn không răng rãnh làm bằng hợp kim từ cứng vòng từ trễ rộng (Vicalloy), đặc tính M = f(s) là đường thẳng song song trục hoành',
+      'Rôto gắn nam châm đất hiếm NdFeB và có cảm biến Hall',
+      'Rôto dây quấn nối ra vành trượt – chổi than'
+    ],
+    ans: 1,
+    exp: '[3, Hình 4.9, tr. 61] & [4, tr. 89–90]: Rôto từ trễ trơn không răng rãnh, không dây quấn, khởi động bằng dòng xoáy và chạy đồng bộ cực êm nhờ mômen từ trễ không đổi theo s, nhưng công suất chỉ bằng 1/4 IM cùng kích thước và cosφ thấp (0,3–0,45).'
+  },
+  {
+    q: 'Theo [4, tr. 78], xu hướng công nghệ nổi bật trong hệ thống HVAC (điều hòa không khí, quạt) hiện nay đối với động cơ IM 1 pha vòng ngắn mạch và tụ thường trực (PSC) là:',
+    opts: [
+      'Thay thế dần bằng động cơ DC có chổi than',
+      'Thay thế dần bằng động cơ BLDC tích hợp vi xử lý nhằm giảm mạnh công suất tiêu thụ và chạy êm hơn',
+      'Thay thế bằng động cơ từ trễ công suất lớn',
+      'Loại bỏ hoàn toàn tụ điện để chạy 1 pha thuần không cuộn phụ'
+    ],
+    ans: 1,
+    exp: '[4, tr. 78] nêu rõ: trong ngành HVAC, động cơ BLDC tích hợp vi xử lý đang thay thế dần động cơ cực xẻ và động cơ điện dung (PSC) nhờ giảm đáng kể điện năng tiêu thụ, kiểm soát luồng khí linh hoạt và chạy êm.'
+  }
+];
+
+let answered = new Array(QUIZ.length).fill(false);
+let score = 0;
+
+function renderQuiz() {
+  const box = document.getElementById('quizList');
+  box.innerHTML = '';
+  QUIZ.forEach((item, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const optsHtml = item.opts.map((o, oi) =>
+      `<button class="q-opt" id="q${qi}_o${oi}" onclick="pickAnswer(${qi},${oi})"><b>${String.fromCharCode(65+oi)}.</b> ${o}</button>`
+    ).join('');
+    card.innerHTML = `
+      <div class="q-title">Câu ${qi + 1}: ${item.q}</div>
+      <div class="q-opts">${optsHtml}</div>
+      <div class="q-exp" id="q${qi}_exp"><b>Giải thích:</b> ${item.exp}</div>`;
+    box.appendChild(card);
+  });
+}
+
+function pickAnswer(qi, oi) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+  const item = QUIZ[qi];
+  const btns = [];
+  for (let i = 0; i < item.opts.length; i++) {
+    const b = document.getElementById(`q${qi}_o${i}`);
+    b.disabled = true;
+    btns.push(b);
+  }
+  if (oi === item.ans) {
+    btns[oi].classList.add('correct');
+    score++;
+  } else {
+    btns[oi].classList.add('wrong');
+    btns[item.ans].classList.add('correct');
+  }
+  document.getElementById(`q${qi}_exp`).classList.add('show');
+  document.getElementById('quizScore').textContent = `Điểm: ${score} / ${QUIZ.length}`;
+}
+
+function resetQuiz() {
+  answered.fill(false);
+  score = 0;
+  document.getElementById('quizScore').textContent = `Điểm: 0 / ${QUIZ.length}`;
+  renderQuiz();
+}
+
+// ===================== INIT & ANIMATION LOOP =====================
+updateLocusInfo();
+renderMotors('all');
+renderQuiz();
+drawFerraris();
+drawLocus();
+drawTorque();
+drawVolt();
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.has('tab')) {
+  const t = parseInt(urlParams.get('tab'), 10);
+  if (t >= 0 && t <= 3) switchTab(t);
+}
+
+function animLoop() {
+  if (playing) {
+    phaseDeg = (phaseDeg + 1.2) % 360;
+    document.getElementById('rngOmega').value = Math.round(phaseDeg);
+    document.getElementById('valOmega').textContent = Math.round(phaseDeg) + '°';
+    drawFerraris();
+    drawLocus();
+  }
+  requestAnimationFrame(animLoop);
+}
+requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>
