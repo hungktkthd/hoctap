@@ -29,7 +29,7 @@ Write-Output "[OK] Checked $linkCount relative Markdown links/images across $($m
 
 Write-Output '=== 2. CHECKING PUBLIC REPO HYGIENE (NO COPYRIGHTED TEXTBOOK PDFs) ==='
 $forbidden = Get-ChildItem -Path $repoRoot -Filter '*.pdf' -Recurse | Where-Object {
-    $_.Name -notmatch '^(Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI|Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5)\.pdf$'
+    $_.Name -notmatch '^(Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI|Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5|To_Tom_Tat_On_Thi_EE7215_Nhom5)\.pdf$'
 }
 if ($forbidden.Count -gt 0) {
     foreach ($fb in $forbidden) { Write-Output "[ERROR] Unexpected third-party PDF in public repo: $($fb.FullName)"; $errors++ }
@@ -44,7 +44,8 @@ if (Test-Path $desktop) {
         @('Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx', 'Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx'),
         @('Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf',  'Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf'),
         @('nhóm 5_da_sua33.pptx',                                'Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx'),
-        @('Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf',       'Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf')
+        @('Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf',       'Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf'),
+        @('To_Tom_Tat_On_Thi_EE7215_Nhom5.pdf',                  'To_Tom_Tat_On_Thi_EE7215_Nhom5.pdf')
     )
     foreach ($p in $pairs) {
         $dFile = Join-Path $desktop $p[0]
