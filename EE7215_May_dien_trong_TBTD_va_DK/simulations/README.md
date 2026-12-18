@@ -28,3 +28,17 @@ octave --persist sim1_two_revolving_field.m
 octave --persist sim2_equivalent_circuit_pu.m
 octave --persist sim3_phase_splitter_design.m
 ```
+
+---
+
+## Đồ thị Kết quả Kiểm chứng Số học (`expected_outputs/`)
+
+### 1. Phân tích mômen $M(s) = M_A - M_B$ & Ảnh hưởng $r'_2$ / Chống tự chạy AC ServoMotor (`sim1`)
+![Kết quả mô phỏng Sim1](./expected_outputs/sim1_output.png)
+
+### 2. Mạch điện thay thế phức Hình 21-4 & Bảo toàn tổn hao đồng rôto (`sim2`)
+![Kết quả mô phỏng Sim2](./expected_outputs/sim2_output.png)
+
+### 3. Quỹ tích STĐ khe hở không khí & Đồ thị vectơ khởi động dùng tụ tối ưu (`sim3`)
+![Kết quả mô phỏng Sim3](./expected_outputs/sim3_output.png)
+

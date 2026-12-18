@@ -15,6 +15,7 @@
 | [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf) | Bản PDF vector chuẩn in A4 đồng bộ chính xác 1-1: 2 trang bìa + 10 trang La Mã (`i–x`) + 52 trang Ả Rập (`1–52`) khớp tuyệt đối 97/97 mục | 64 trang A4 đã kiểm tra trực quan |
 | [**Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx**](./Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx) | Bài thuyết trình **32 slide** đồng bộ 100% ký hiệu *Times New Roman*, tích hợp đủ **32 ghi chú thuyết trình (Speaker Notes)** phân vai Nghiêm Đức Bình – Nguyễn Phi Hùng (18–20 phút) | 32/32 slide & notes đã kiểm tra |
 | [**Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf**](./Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf) | Bản PDF trình chiếu 32 trang xuất trực tiếp từ PowerPoint, thuận tiện trình chiếu nhanh & in phát tay bảo vệ | 32 trang chuẩn 16:9 |
+| [**KICH_BAN_THUYET_TRINH_NHOM5.md**](./KICH_BAN_THUYET_TRINH_NHOM5.md) | Kịch bản phân vai thuyết trình 32 slide (`18–20 phút`, Nghiêm Đức Bình Slide 1–14 & Nguyễn Phi Hùng Slide 15–32) kèm 6 câu phản biện dự kiến | Đồng bộ 32/32 Speaker Notes |
 | [**CONG_THUC_TOM_TAT.md**](./CONG_THUC_TOM_TAT.md) | Bảng tra nhanh **33 công thức LaTeX/KaTeX** & quy luật ghi nhớ 8 động cơ hiển thị trực tiếp trên GitHub | Đồng bộ 100% V5 |
 | [**simulations/**](./simulations/) | **3 kịch bản MATLAB / GNU Octave** (`sim1` Ferraris & chống tự chạy $s_m=3{,}5$; `sim2` Mạch thay thế Hình 21-4 & giảm áp CT 19-10; `sim3` Điều kiện từ trường quay tròn $x_C<0$) | Tự kiểm chứng sai số $< 10^{-12}$ |
 | [**interactive_lab/index.html**](./interactive_lab/index.html) | **Phòng thí nghiệm tương tác HTML5 chạy 100% offline** (4 mô-đun: Hoạt hình sóng Ferraris & quỹ tích STĐ, Thanh trượt $r'_2$/$U_1$, Đối chiếu SVG 8 động cơ, Trắc nghiệm 20 câu) | Không phụ thuộc mạng/CDN |
@@ -76,4 +77,4 @@
 Thư mục [`scripts/`](./scripts/) chứa toàn bộ mã nguồn C# (.NET Framework — không cần cài thêm thư viện ngoài) cùng kịch bản 1-click [`build_and_validate.ps1`](./scripts/build_and_validate.ps1) dùng để:
 - Vẽ hệ thống 23 sơ đồ kỹ thuật chuẩn phông *Times New Roman* (`MathDraw.cs`, `GenDocxFigs.cs`, `GenExtraFigs.cs`).
 - Sinh tệp Word `.docx` chuẩn OpenXML kèm 33 công thức OMML và trường `PAGEREF` (`DocxOoxmlEngine.cs`, `ThesisContentPart1.cs`, `ThesisContentPart2.cs`).
-- Ghép PDF vector giữ nguyên đánh số trang HaUI (`SimplePdfMerger.cs`) và kiểm định tự động đạt `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`).
+- Ghép PDF vector giữ nguyên đánh số trang HaUI (`SimplePdfMerger.cs`), kiểm định OpenXML đạt `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`) và kiểm định toàn vẹn liên kết – SHA-256 kho lưu trữ ([`verify_repo_integrity.ps1`](./scripts/verify_repo_integrity.ps1)).
