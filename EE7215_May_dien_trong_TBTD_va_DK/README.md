@@ -22,6 +22,7 @@
 | [**simulations/**](./simulations/) | **3 kịch bản MATLAB / GNU Octave** (`sim1` Ferraris & chống tự chạy $s_m=3{,}5$; `sim2` Mạch thay thế Hình 21-4 & giảm áp CT 19-10; `sim3` Điều kiện từ trường quay tròn $x_C<0$) | Tự kiểm chứng sai số $< 10^{-12}$ |
 | [**interactive_lab/index.html**](./interactive_lab/index.html) | **Phòng thí nghiệm tương tác HTML5 chạy 100% offline** (4 mô-đun: Hoạt hình sóng Ferraris & quỹ tích STĐ, Thanh trượt $r'_2$/$U_1$, Đối chiếu SVG 8 động cơ, Trắc nghiệm 20 câu) | Không phụ thuộc mạng/CDN |
 | [**study_notes/**](./study_notes/) | **Kho ghi chú ôn thi Cao học EE7215** gồm 6 bài chuyên sâu bao phủ trọn vẹn 8 loại động cơ + **Ngân hàng 30 câu hỏi ôn tập & đáp án** chuẩn `[1]`–`[4]` | 6/6 bài đầy đủ công thức KaTeX |
+| [**TIEN_DO_VA_BAN_GIAO_AI.md**](../TIEN_DO_VA_BAN_GIAO_AI.md) | **Hồ sơ tiến độ & bàn giao toàn bộ dự án (V1→V6)** kèm Prompt mẫu dùng ngay cho phiên ChatGPT / AI khác | Đồng bộ 100% V6 |
 
 ---
 

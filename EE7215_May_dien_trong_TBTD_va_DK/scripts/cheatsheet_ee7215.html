@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tờ Tóm Tắt Ôn Thi &amp; Bảo Vệ EE7215 — Nhóm 5 (HaUI)</title>
+<style>
+  @page { size: A4 portrait; margin: 0.72cm 0.85cm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 8.55pt;
+    line-height: 1.21;
+    color: #0f172a;
+  }
+  .page {
+    width: 100%;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .banner {
+    background: #0f2a56;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .banner h1 { font-size: 11.8pt; font-weight: bold; letter-spacing: 0.2px; }
+  .banner .sub { font-size: 8.2pt; color: #dbeafe; }
+  .banner .meta { text-align: right; font-size: 8pt; color: #e2e8f0; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .box {
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 5px 7px;
+    margin-bottom: 5.5px;
+    background: #fff;
+  }
+  .box h2 {
+    font-size: 9.2pt;
+    color: #0f2a56;
+    border-bottom: 1.1px solid #0f2a56;
+    padding-bottom: 1.5px;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+  .box ul { padding-left: 13px; }
+  .box li { margin-bottom: 2px; text-align: justify; }
+  .eq {
+    background: #f1f5f9;
+    border-left: 3px solid #2563eb;
+    padding: 2.5px 5px;
+    margin: 2.5px 0;
+    font-size: 8.7pt;
+    text-align: center;
+  }
+  .eq-warn {
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    padding: 3px 5.5px;
+    margin: 2.5px 0;
+    font-size: 8.4pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.1pt;
+    margin-top: 2.5px;
+  }
+  th, td {
+    border: 0.7px solid #64748b;
+    padding: 2.3px 4px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th { background: #e2e8f0; color: #0f2a56; font-weight: bold; text-align: center; }
+  .c { text-align: center; }
+  .hl { background: #eff6ff; font-weight: bold; }
+  i { font-style: italic; }
+  .foot {
+    margin-top: 4px;
+    border-top: 0.8px solid #cbd5e1;
+    padding-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #475569;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== MẶT 1: TRỌNG TÂM ĐỘNG CƠ IM 1 PHA ==================== -->
+<div class="page">
+  <div class="banner">
+    <div>
+      <h1>TỜ TÓM TẮT ÔN THI &amp; BẢO VỆ HỌC PHẦN EE7215 (MẶT 1/2)</h1>
+      <div class="sub">Trọng tâm: Động cơ Không đồng bộ Một pha (IM 1 pha) — Chuẩn hóa 100% từ giáo trình [1]–[4]</div>
+    </div>
+    <div class="meta">
+      <b>Cao học KTĐ (HaUI) · Nhóm 5</b><br>
+      Nghiêm Đức Bình · Nguyễn Phi Hùng<br>
+      GVHD: TS. Phí Hoàng Nhã
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- Cột trái Mặt 1 -->
+    <div>
+      <div class="box">
+        <h2>1. Cấu tạo &amp; Thông số chuẩn [1, tr. 226–228, 319; 2]</h2>
+        <ul>
+          <li><b>Bản chất:</b> Máy điện 2 pha bất đối xứng đấu lưới 1 pha 220 V – 50 Hz. Cùng kích thước chỉ đạt <b>70%</b> công suất lý thuyết và <b>40 ÷ 50%</b> thực tế so với ĐC 3 pha (trừ loại tụ làm việc) [1, tr. 319].</li>
+          <li><b>Lõi thép Stato:</b> Ghép lá thép KTĐ dày <b>0,35 ÷ 0,5 mm</b> phủ sơn cách điện 2 mặt giảm tổn hao Foucault &amp; từ trễ [1, tr. 226].</li>
+          <li><b>Dây quấn 2 pha lệch 90° điện:</b> Cuộn chính <i>W<sub>A</sub></i> chiếm <b>2/3 rãnh</b> (đáy rãnh, dây lớn); cuộn phụ <i>W<sub>B</sub></i> chiếm <b>1/3 rãnh</b>. Sơ đồ 24 rãnh (2<i>p</i> = 2): góc bước rãnh &alpha;<sub>es</sub> = 15°, lệch nhau đúng <b>6 rãnh</b> [2, tr. 17].</li>
+          <li><b>Rôto lồng sóc:</b> Nhôm/đồng đúc, không cổ góp–chổi than; <b>rãnh vát nghiêng ~1 bước răng</b> để triệt hài răng, giảm ồn, chống dính từ [1, tr. 228, 251].</li>
+          <li><b>Khe hở không khí &delta;:</b> Rất nhỏ &amp; đều, <b>&delta; = 0,2 ÷ 1,0 mm</b> [1, tr. 228] để giảm <i>I</i><sub>0</sub> và tăng cos&phi;.</li>
+          <li><b>Công tắc ly tâm (CTLT):</b> Ngắt nhánh phụ ở <b>75 ÷ 80% <i>n</i><sub>1</sub></b> [1, tr. 319, 324].</li>
+          <li><b>Stato cực lồi vòng ngắn mạch:</b> Vòng đồng <i>F</i> ôm <b>~1/3 mặt cực</b> [1, Hình 21-7].</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>2. Thuyết 2 Từ trường Quay (Ferraris) [1, tr. 169, 320]</h2>
+        <div class="eq">
+          <i>F</i>(&alpha;, <i>t</i>) = <i>F<sub>m</sub></i> sin&omega;<i>t</i> cos&alpha; = ½<i>F<sub>m</sub></i> sin(&omega;<i>t</i> &minus; &alpha;) + ½<i>F<sub>m</sub></i> sin(&omega;<i>t</i> + &alpha;) = <i>F</i><sub>1</sub> + <i>F</i><sub>2</sub> &nbsp; (2.3) [1]
+        </div>
+        <div class="eq">
+          <i>n</i><sub>1</sub> = 60<i>f</i><sub>1</sub>/<i>p</i> ; <i>s<sub>A</sub></i> = <i>s</i> ; <i>s<sub>B</sub></i> = 2 &minus; <i>s</i> ; <i>f</i><sub>2<i>A</i></sub> = <i>sf</i><sub>1</sub> ; <i>f</i><sub>2<i>B</i></sub> = (2 &minus; <i>s</i>)<i>f</i><sub>1</sub> &nbsp; (2.1)–(2.6) [1]
+        </div>
+        <ul>
+          <li><b>Tại sao không tự mở máy?</b> Lúc <i>s</i> = 1: <i>s<sub>A</sub></i> = <i>s<sub>B</sub></i> = 1 &rArr; <i>M<sub>A</sub></i>(1) = <i>M<sub>B</sub></i>(1) &rArr; <b><i>M</i><sub>kđ</sub> = 0</b>.</li>
+          <li><b>Điều kiện từ trường quay tròn (<i>F</i><sub>2</sub> = 0) [2, tr. 18]:</b> <i>I<sub>A</sub>k</i><sub>dq<i>A</i></sub><i>W<sub>A</sub></i> = <i>I<sub>B</sub>k</i><sub>dq<i>B</i></sub><i>W<sub>B</sub></i> và &theta; = &beta; = 90° (&theta; + &beta; = 180°).</li>
+          <li><b>Hệ chọn tụ điện [2, tr. 20, slide 39]:</b>
+            <div class="eq">
+              &alpha;<i>k</i>²<i>r</i><sub><i>A</i>1</sub> + &alpha;<i>r<sub>C</sub></i> &minus; <i>kx</i><sub><i>A</i>1</sub> = 0 ; &alpha;<i>k</i>²<i>x</i><sub><i>A</i>1</sub> + &alpha;<i>x<sub>C</sub></i> + <i>kr</i><sub><i>A</i>1</sub> = 0 &rArr; <b><i>x<sub>C</sub></i> &lt; 0</b> &nbsp; (2.9) [2]
+            </div>
+          </li>
+          <li><b>ĐC vòng ngắn mạch [1, Hình 21-8]:</b> &Phi;̇<sub><i>f</i></sub> = &Phi;̇'<sub><i>c</i></sub> + &Phi;̇<sub><i>n</i></sub> trễ pha &rArr; quay từ phần <b>không vòng &rarr; có vòng đồng <i>F</i></b> (không đảo chiều điện được).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>3. Điều tốc &amp; Đổi ĐC 3 pha sang 1 pha [1, tr. 294–297, 326]</h2>
+        <ul>
+          <li><b>Thay đổi tần số <i>f</i><sub>1</sub> (Biến tần):</b> <i>M</i><sub>max</sub> = <i>C</i>(<i>U</i><sub>1</sub>/<i>f</i><sub>1</sub>)²; tải <i>M</i> = const giữ <i>U</i>'<sub>1</sub>/<i>f</i>'<sub>1</sub> = <i>U</i><sub>1</sub>/<i>f</i><sub>1</sub>. <b>Không chạy tần số thấp với loại có CTLT!</b></li>
+          <li><b>Giảm điện áp <i>U</i><sub>1</sub> = <i>xU</i><sub>đm</sub> [CT 19-10, tr. 297]:</b>
+            <div class="eq"><i>M</i> = <i>x</i>²<i>M</i><sub>đm</sub> &nbsp;;&nbsp; <i>n</i> = <i>n</i><sub>1</sub>(1 &minus; <i>s</i>/<i>x</i>²) &nbsp; (3.4)–(3.5) [1]</div>
+            <i>Ví dụ chuẩn [1, tr. 297]:</i> <i>M</i><sub>max</sub>/<i>M</i><sub>đm</sub> = 2, <i>s</i><sub>đm</sub> = 0,04 &rArr; <i>s<sub>m</sub></i> &approx; 0,15, <i>U</i><sub>1min</sub> = 0,707<i>U</i><sub>đm</sub> &rArr; dải chỉnh tải <i>M</i><sub>đm</sub> chỉ <b>~15%</b> &rarr; chỉ hợp <b>tải quạt (<i>M<sub>c</sub></i> &propto; <i>n</i>²)</b>.</li>
+          <li><b>Đấu ĐC 3 pha sang lưới 1 pha [1, Hình 21-9, tr. 326]:</b> Pha 3 nối tụ <i>C</i> (kiểu Y/&Delta;); chỉ khuyến nghị khi <b><i>P</i><sub>đm</sub> &le; 1,7 kW</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cột phải Mặt 1 -->
+    <div>
+      <div class="box">
+        <h2>4. Mạch điện thay thế Hình 21-4 &amp; Năng lượng [1, tr. 321–323]</h2>
+        <div class="eq">
+          <i>U̇</i><sub>1</sub> = &minus;<i>Ė</i><sub>1<i>A</i></sub> &minus; <i>Ė</i><sub>1<i>B</i></sub> + <i>İ</i><sub>1</sub>(<i>r</i><sub>1</sub> + <i>jx</i><sub>1</sub>) ; <i>Ė</i><sub>1<i>A</i></sub> = &minus;<i>İ</i><sub>0<i>A</i></sub><i>Z<sub>m</sub></i> ; <i>Ė</i><sub>1<i>B</i></sub> = &minus;<i>İ</i><sub>0<i>B</i></sub><i>Z<sub>m</sub></i> &nbsp; (4.1)–(4.2) [1]
+        </div>
+        <div class="eq">
+          <i>Ė</i><sub>1<i>A</i></sub> = <i>İ</i><sub>1</sub>/(1/<i>Z<sub>m</sub></i> + 1/<i>Z</i>'<sub>2<i>A</i></sub>) &nbsp;;&nbsp; <i>Ė</i><sub>1<i>B</i></sub> = <i>İ</i><sub>1</sub>/(1/<i>Z<sub>m</sub></i> + 1/<i>Z</i>'<sub>2<i>B</i></sub>) &nbsp; (4.6) [1]
+        </div>
+        <div class="eq">
+          <i>M</i> = <i>M<sub>A</sub></i> &minus; <i>M<sub>B</sub></i> = (1/&omega;<sub>1</sub>)[<i>I</i>'²<sub>2<i>A</i></sub>(<i>r</i>'<sub>2</sub>/<i>s</i>) &minus; <i>I</i>'²<sub>2<i>B</i></sub>(<i>r</i>'<sub>2</sub>/(2 &minus; <i>s</i>))] &nbsp; (4.8) [1]
+        </div>
+        <div class="eq">
+          <i>p</i><sub>Cu2,<i>A</i></sub> = <i>sP</i><sub>đt,<i>A</i></sub> ; <i>p</i><sub>Cu2,<i>B</i></sub> = (2 &minus; <i>s</i>)<i>P</i><sub>đt,<i>B</i></sub> ; <i>P</i><sub>cơ</sub> = (1 &minus; <i>s</i>)(<i>P</i><sub>đt,<i>A</i></sub> &minus; <i>P</i><sub>đt,<i>B</i></sub>) &nbsp; (4.13)–(4.14) [1]
+        </div>
+        <ul>
+          <li><b>Quy đổi lồng sóc [1, tr. 242]:</b> <i>m</i><sub>2</sub> = <i>Z</i><sub>2</sub>, <i>w</i><sub>2</sub> = ½, <i>k</i><sub>dq2</sub> = 1 &rArr; <i>k<sub>e</sub></i> = 2<i>w</i><sub>1</sub><i>k</i><sub>dq1</sub>, <i>k</i> = (4<i>m</i><sub>1</sub>/<i>Z</i><sub>2</sub>)(<i>w</i><sub>1</sub><i>k</i><sub>dq1</sub>)².</li>
+          <li><b>Phân tích chế độ:</b> <i>s</i> = 1 &rArr; <i>Z</i>'<sub>2<i>A</i></sub> = <i>Z</i>'<sub>2<i>B</i></sub> &rArr; &Phi;<sub><i>A</i></sub> = &Phi;<sub><i>B</i></sub> (đập mạch). <i>s</i> &lt; 1 &rArr; |<i>Z</i>'<sub>2<i>B</i></sub>| &lt; |<i>Z</i>'<sub>2<i>A</i></sub>| &rArr; <i>E</i><sub>1<i>A</i></sub> &gt; <i>E</i><sub>1<i>B</i></sub> &rArr; &Phi;<sub><i>A</i></sub> &gt; &Phi;<sub><i>B</i></sub> (quay elip).</li>
+          <li><b>Bản chất nhánh ngược (B):</b> Vì 2 &minus; <i>s</i> &gt; 1 nên <i>p</i><sub>Cu2,<i>B</i></sub> &gt; <i>P</i><sub>đt,<i>B</i></sub> &rArr; từ trường ngược hãm trục rôto, biến cả điện năng lẫn cơ năng thành nhiệt &amp; gây rung tần số <b>2<i>f</i><sub>1</sub> = 100 Hz</b>.</li>
+          <li><b>Klôx &amp; Ổn định tĩnh [1, tr. 250–251]:</b> <i>M</i>/<i>M</i><sub>max</sub> = 2/(<i>s</i>/<i>s<sub>m</sub></i> + <i>s<sub>m</sub></i>/<i>s</i>); ổn định khi <b>d<i>M</i>/d<i>s</i> &gt; d<i>M<sub>c</sub></i>/d<i>s</i></b> (0 &lt; <i>s</i> &lt; <i>s<sub>m</sub></i>).</li>
+        </ul>
+        <div class="eq-warn">
+          <b>Khác biệt then chốt với ĐC 3 pha [1, Hình 21-3; 3, Hình 3.15]:</b> Tăng <i>r</i>'<sub>2</sub> làm <b>giảm <i>M</i><sub>max</sub></b> ở ĐC 1 pha (vì <i>M<sub>B</sub></i> tăng tại <i>s<sub>Am</sub></i> lớn). Khi tăng đến <b><i>s<sub>m</sub></i> = 3 ÷ 4 &gt; 1</b> (rôto cốc rỗng AC ServoMotor) &rArr; <i>M</i>(<i>s</i>) &lt; 0 trên toàn (0,1), <b>triệt tiêu tự chạy</b>!
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>5. So sánh 5 Phương pháp Mở máy [1, tr. 324; 2, tr. 21–23]</h2>
+        <table>
+          <thead>
+            <tr><th style="width:23%">Kiểu mở máy</th><th style="width:18%">CTLT</th><th style="width:21%"><i>M</i><sub>kđ</sub> (%<i>M</i><sub>đm</sub>)</th><th style="width:38%">Đặc trưng &amp; Ứng dụng</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1. Pha điện trở (<i>R<sub>k</sub></i>)</b></td><td class="c">Có (75–80%)</td><td class="c">150 ÷ 170%</td><td>Góc pha nhỏ, dòng KĐ lớn, rẻ. Quạt nhỏ, máy mài.</td></tr>
+            <tr><td><b>2. Tụ khởi động (CS)</b></td><td class="c">Có (75–80%)</td><td class="c"><b>340 ÷ 350%</b></td><td><i>M</i><sub>kđ</sub> <b>lớn nhất</b>, dòng KĐ nhỏ. Máy nén khí, bơm piston.</td></tr>
+            <tr><td><b>3. Tụ thường trực (PSC)</b></td><td class="c"><b>Không</b></td><td class="c">55 ÷ 60%</td><td>Từ trường gần tròn, êm, bền, cos&phi; cao. Quạt dân dụng.</td></tr>
+            <tr><td><b>4. Tụ kép (CSR)</b></td><td class="c">Cắt <i>C<sub>k</sub></i>, giữ <i>C<sub>lv</sub></i></td><td class="c">190 ÷ 200%</td><td><b>Toàn diện nhất</b> (<i>M</i><sub>kđ</sub> lớn + &eta;, cos&phi; cao). Điều hòa.</td></tr>
+            <tr><td><b>5. Vòng ngắn mạch</b></td><td class="c"><b>Không</b></td><td class="c">30 ÷ 40%</td><td>Rẻ &amp; bền nhất, không đảo chiều. Quạt mini, máy sấy.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Tiểu luận V6 (62 tr., 21 hình gốc [1]–[4], 34 CT OMML) — 0 ERRORS, 0 WARNINGS</span>
+    <span>Kho mở &amp; Lab HTML5: https://hungktkthd.github.io/hoctap/ — Trang 1/2</span>
+  </div>
+</div>
+
+<!-- ==================== MẶT 2: ĐỐI CHIẾU 8 ĐỘNG CƠ & 6 PHẢN BIỆN ==================== -->
+<div class="page">
+  <div class="banner">
+    <div>
+      <h1>TỜ TÓM TẮT ÔN THI &amp; BẢO VỆ HỌC PHẦN EE7215 (MẶT 2/2)</h1>
+      <div class="sub">Đối chiếu Cấu tạo 8 Động cơ Chính (+ SRM/Từ trễ) &amp; Hỏi – Đáp Phản biện Nhanh [1]–[4]</div>
+    </div>
+    <div class="meta">
+      <b>Học phần EE7215 (03 TC)</b><br>
+      Kịch bản bảo vệ 18–20 phút<br>
+      Hà Nội, năm 2026
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>6. Ma trận Đối chiếu Cấu tạo &amp; Công thức 8 Loại Động cơ Chính EE7215 [1]–[4]</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%">Loại động cơ</th>
+          <th style="width:21%">Cấu tạo Stato (Tĩnh)</th>
+          <th style="width:22%">Cấu tạo Rôto (Động)</th>
+          <th style="width:20%">Đặc thù nhận diện</th>
+          <th style="width:21%">Công thức &amp; Ghi nhớ thi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. ĐC Bước</b><br><i>(Stepper)</i> [3, 4]</td>
+          <td>Cực lồi nhiều răng, dây quấn tập trung <i>m</i> pha cấp xung vuông đơn/lưỡng cực.</td>
+          <td>3 dạng: Tác dụng (NCVC), Phản kháng (SR răng sắt không dây), hoặc Lai (Hybrid).</td>
+          <td>Định vị <b>vòng hở</b>, không cần Encoder, không tích lũy sai số bước.</td>
+          <td>&alpha; = 360°/<i>K</i> ; <i>K</i> = <i>m</i>&middot;<i>n</i><sub>1</sub>&middot;<i>n</i><sub>2</sub>&middot;<i>p</i> [4, tr. 58]. Bước đủ 1/2 pha, nửa bước [3, tr. 73].</td>
+        </tr>
+        <tr>
+          <td><b>2. ĐC Servo</b><br><i>(DC / AC)</i> [3, 4]</td>
+          <td>DC kích từ độc lập (cuộn DC/NCVC); AC 2 pha (KT–ĐK 90°) hoặc PMSM/BLDC.</td>
+          <td>DC: rôto rỗng không từ tính / đĩa mạch in; AC 2 pha: <b>cốc rỗng</b>; Servo CN: NCVC quán tính nhỏ.</td>
+          <td><b>Encoder / Resolver</b> gắn đuôi trục phản hồi vòng kín. Chống tự chạy!</td>
+          <td>DC: <i>M</i> = <i>C<sub>M</sub></i>&Phi;<sub><i>t</i></sub><i>I</i><sub>ư</sub> ; &nu; = &alpha; &minus; <i>m</i> [4, tr. 48]. AC 2 pha: <i>s<sub>m</sub></i> = 3÷4 [3, tr. 50].</td>
+        </tr>
+        <tr>
+          <td><b>3. ĐC BLDC</b><br>[2, sl. 59–74; 4]</td>
+          <td>Dây quấn 3 pha trên lõi thép tĩnh (SĐĐ hình thang hoặc sin).</td>
+          <td>Gắn <b>nam châm vĩnh cửu (NCVC)</b>, bỏ hoàn toàn cổ góp–chổi than.</td>
+          <td><b>Cảm biến Hall + IC chuyển mạch điện tử</b>. Tản nhiệt tốt.</td>
+          <td><i>E</i> = 2<i>NlrB</i>&omega; ; <i>T</i> = 4<i>NrlBi</i> [2, sl. 74]; <i>n</i> = 60<i>f</i><sub>IC</sub> [4, tr. 77]. Thay quạt HVAC [4, tr. 78].</td>
+        </tr>
+        <tr>
+          <td><b>4. ĐC PMSM</b><br>[2, sl. 47–56]</td>
+          <td>Dây quấn 3 pha phân bố tạo từ trường quay hình sin chuẩn.</td>
+          <td>NCVC cực lồi cổ điển, <b>gắn bề mặt (SPM)</b> hoặc <b>đặt chìm (IPM, <i>L<sub>d</sub></i> &ne; <i>L<sub>q</sub></i>)</b>.</td>
+          <td>Tối ưu cho <b>điều khiển vectơ FOC</b> trên hệ trục quay <i>d</i>–<i>q</i>.</td>
+          <td><i>n</i> = <i>n</i><sub>1</sub> = 60<i>f</i>/<i>p</i> (đồng bộ tuyệt đối); IPM tận dụng thêm mômen từ trở.</td>
+        </tr>
+        <tr class="hl">
+          <td><b>5. ĐC IM 1 pha</b><br><i>(Trọng tâm N5)</i></td>
+          <td>Lá thép KTĐ 0,5 mm, 2 cuộn <i>W<sub>A</sub></i> (2/3), <i>W<sub>B</sub></i> (1/3) lệch 90° (hoặc cực lồi + vòng <i>F</i>).</td>
+          <td><b>Rôto lồng sóc</b> nhôm/đồng đúc vát nghiêng; <b>không NCVC, không cổ góp</b>.</td>
+          <td><b>Tụ <i>C<sub>k</sub></i>/<i>C<sub>lv</sub></i>, <i>R<sub>k</sub></i>, CTLT</b> đấu thẳng lưới 1 pha 220 V – 50 Hz.</td>
+          <td><i>M</i> = <i>M<sub>A</sub></i> &minus; <i>M<sub>B</sub></i> ; <i>s<sub>B</sub></i> = 2 &minus; <i>s</i> ; &delta; = 0,2÷1,0 mm. Rẻ &amp; phổ biến nhất dân dụng [1, Ch. 21].</td>
+        </tr>
+        <tr>
+          <td><b>6. ĐC Giảm tốc (DD)</b> [2, 4]</td>
+          <td>Đường kính lớn, thân ngắn, <b>rất nhiều đôi cực <i>p</i></b>, kết cấu trục rỗng.</td>
+          <td>Vành rôto đường kính lớn gắn nhiều cực <b>NCVC mật độ cao</b>.</td>
+          <td><b>Nối thẳng tải — bỏ hộp số cơ khí</b> (triệt tiêu rơ răng backlash).</td>
+          <td><i>n</i><sub>1</sub> = 60<i>f</i>/<i>p</i> nhỏ nhờ <i>p</i> rất lớn &rarr; mômen lớn trực tiếp ở tốc độ thấp.</td>
+        </tr>
+        <tr>
+          <td><b>7. ĐC Siêu âm</b><br><i>(Ultrasonic)</i> [3, 4]</td>
+          <td>Vòng đàn hồi kim loại dán <b>gốm áp điện</b> kích tần siêu âm (&gt; 20 kHz).</td>
+          <td>Đĩa rôto phủ lớp ma sát ép chặt tiếp xúc trực tiếp lên Stato.</td>
+          <td><b>KHÔNG lõi thép, KHÔNG dây quấn</b>; truyền lực bằng ma sát!</td>
+          <td>Sóng uốn chạy siêu âm; tự giữ vị trí khi mất điện, không nhiễu từ. Ống kính máy ảnh.</td>
+        </tr>
+        <tr>
+          <td><b>8. ĐC Tuyến tính</b><br><i>(Linear/LSRM)</i></td>
+          <td>Cắt dọc &amp; <b>trải phẳng</b> Stato thành dải cực thẳng (LSRM: <i>S</i><sub>1</sub>..<i>S</i><sub>9</sub>).</td>
+          <td>Ray trượt thứ cấp (Translator <i>T</i><sub>1</sub>..<i>T</i><sub>6</sub>) chạy thẳng song song Stato.</td>
+          <td><b>Không trục quay — bỏ vít me bi / dây đai</b> biến đổi quay–thẳng.</td>
+          <td><i>v</i><sub>1</sub> = 2&tau;<i>f</i> (tốc độ đồng bộ tịnh tiến) [2, sl. 99–100; 4, tr. 87]. CNC tốc độ cao, tàu đệm từ.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:4px;font-size:8.9pt;">
+      <b>Hai kết cấu rôto bổ trợ không dây quấn, không NCVC trong [2]–[4]:</b>
+      (i) <b>ĐC Từ trở chuyển mạch (SRM 6/4, 8/6):</b> Cực lồi kép; ưu điểm <i>độc nhất</i> là các pha cách ly nhau về điện–từ (sự cố 1 pha không ảnh hưởng pha khác), tổn hao trên Stato dễ làm mát; nhược điểm: gợn sóng mômen, ồn, cần bộ biến đổi [4, tr. 87–88].
+      (ii) <b>ĐC Từ trễ (Hysteresis — HTS):</b> Rôto trụ trơn không răng rãnh làm bằng hợp kim từ cứng (Vicalloy); đặc tính <i>M</i> = const phẳng song song trục hoành [3, Hình 4.9d], chạy cực êm, nhưng công suất chỉ bằng <b>1/4</b> IM cùng cỡ và <b>cos&phi; = 0,3 ÷ 0,45</b> [4, tr. 89–90].
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>7. Quy luật Tương đồng &amp; Khác biệt Cốt lõi (Slide 31)</h2>
+      <ul>
+        <li><b>Tương đồng (7/8):</b> Trừ ĐC Siêu âm (áp điện–ma sát), cả 7/8 động cơ đều vận hành theo nguyên lý điện từ với lõi thép KTĐ + dây quấn và phần động cách nhau khe hở không khí.</li>
+        <li><b>Nhận diện nhanh qua Rôto:</b> Lồng sóc cảm ứng (<i>IM 1 pha</i>) · Nam châm vĩnh cửu (<i>BLDC, PMSM, Servo AC, DD</i>) · Răng sắt không dây (<i>Bước, SRM</i>) · Vành từ cứng trơn (<i>Từ trễ</i>) · Đĩa ma sát (<i>Siêu âm</i>).</li>
+        <li><b>Xu hướng công nghệ [4, tr. 78]:</b> Trong hệ thống HVAC hiện đại, BLDC tích hợp vi xử lý đang thay thế dần quạt vòng ngắn mạch &amp; PSC để giảm điện năng tiêu thụ và chạy êm hơn.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>8. Giải đáp nhanh 6 Câu hỏi Phản biện Trọng tâm</h2>
+      <ul>
+        <li><b>Q1 (Tại sao phải dùng tụ <i>C</i>?):</b> Hệ [2, tr. 20] cho <i>x<sub>C</sub></i> = &minus;<i>k</i>²<i>x</i><sub><i>A</i>1</sub> &minus; (<i>k</i>/&alpha;)<i>r</i><sub><i>A</i>1</sub> &lt; 0 luôn âm (dung kháng) mới triệt được <i>F</i><sub>2</sub> = 0.</li>
+        <li><b>Q2 (Tăng <i>r</i>'<sub>2</sub> khác gì 3 pha?):</b> ĐC 3 pha giữ nguyên <i>M</i><sub>max</sub>; ĐC 1 pha bị giảm mạnh <i>M</i><sub>max</sub> do <i>M<sub>B</sub></i> tăng tại vùng trượt lớn [1, Hình 21-3].</li>
+        <li><b>Q3 (Nhánh ngược tiêu thụ gì?):</b> <i>p</i><sub>Cu2,<i>B</i></sub> = (2 &minus; <i>s</i>)<i>P</i><sub>đt,<i>B</i></sub> &gt; <i>P</i><sub>đt,<i>B</i></sub> &rarr; tiêu thụ cả điện năng lưới lẫn cơ năng trục rôto để sinh nhiệt.</li>
+        <li><b>Q4 (Chống tự chạy AC Servo?):</b> Đẩy <i>s<sub>m</sub></i> = 3 ÷ 4 &gt; 1 (rôto cốc rỗng) để <i>M</i> &lt; 0 trên toàn miền (0, 1) khi mất <i>U</i><sub>đk</sub> [3, Hình 3.15].</li>
+        <li><b>Q5 (Giới hạn biến tần IM 1 pha?):</b> Tránh chạy tần số thấp ở loại CS/CSR vì dưới 75% <i>n</i><sub>1</sub> CTLT đóng lại gây cháy cuộn phụ.</li>
+        <li><b>Q6 (4 câu ôn tập Chương 21 [1, tr. 326]):</b> Cấu tạo &amp; 40–50% công suất · Thuyết 2 TT quay · 5 kiểu mở máy · Đổi ĐC 3 pha &le; 1,7 kW.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Tài liệu đối chiếu: [1] Vũ Gia Hanh (2006) · [2] Trần Vĩnh Thái (2008) · [3] Nguyễn Trọng Thắng (2006) · [4] EE4205 HUST</span>
+    <span>In 2 mặt trên 01 tờ A4 — Trang 2/2</span>
+  </div>
+</div>
+
+</body>
+</html>
