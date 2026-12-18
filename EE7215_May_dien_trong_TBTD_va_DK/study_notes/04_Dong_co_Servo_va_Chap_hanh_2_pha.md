@@ -41,7 +41,7 @@
 
 ## 3. Động cơ Chấp hành Không đồng bộ Hai pha (AC ServoMotor) `[3, tr. 49–51]`
 
-![Kết cấu rôto cốc rỗng và đặc tính chống tự quay AC ServoMotor](../assets/fig4_4_ac_servomotor.png)
+![Kết cấu rôto cốc rỗng và đặc tính chống tự quay nguyên bản AC ServoMotor](../assets/fig4_5_ac_servo.png)
 
 ### 3.1. Cấu tạo chống quán tính và tăng điện trở rôto `[3, Hình 3.14, tr. 49]`
 - **Công suất đặc trưng:** Nhỏ, khoảng `0,1 ÷ 300 W`.

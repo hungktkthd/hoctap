@@ -120,12 +120,28 @@ namespace HaUIThesis
                 ok("Verified 3 Word Sections: A4, HaUI margins (3.5/3.0/3.5/2.0 cm), Cover double border, lowerRoman front & decimal main page numbers.");
             }
 
-            // 4. Verify OMML Equations
+            // 4. Verify OMML Equations AND every equation carries a bibliography reference tag [1]-[4]
             var oMaths = doc.SelectNodes("//m:oMath", nsm);
             int emptyMath = 0;
-            foreach (XmlNode om in oMaths) if (string.IsNullOrWhiteSpace(om.InnerText)) emptyMath++;
+            int missingRefTag = 0;
+            foreach (XmlNode om in oMaths)
+            {
+                if (string.IsNullOrWhiteSpace(om.InnerText)) emptyMath++;
+                XmlNode tr = om.ParentNode;
+                while (tr != null && tr.LocalName != "tr") tr = tr.ParentNode;
+                if (tr != null)
+                {
+                    var tcs = tr.SelectNodes("w:tc", nsm);
+                    string tagTxt = (tcs != null && tcs.Count >= 2) ? tcs[1].InnerText.Trim() : "";
+                    if (!Regex.IsMatch(tagTxt, @"^\(\d+\.\d+\)\s+\[\d+\](?:,\s*\[\d+\])*$"))
+                    {
+                        missingRefTag++;
+                        err("Equation missing textbook reference tag '[N]' next to equation number: '" + tagTxt + "'");
+                    }
+                }
+            }
             if (emptyMath > 0) err("Found " + emptyMath + " empty <m:oMath> elements");
-            ok("Verified " + oMaths.Count + " native Word OMML <m:oMath> equations (0 empty).");
+            ok("Verified " + oMaths.Count + " native Word OMML <m:oMath> equations (0 empty, " + (oMaths.Count - missingRefTag) + "/" + oMaths.Count + " tagged with bibliography refs [1]-[4]).");
 
             // 5. Verify Fonts & Forbidden Unicode Subscripts / Leaked Markup
             var rFonts = doc.SelectNodes("//w:rFonts", nsm);

@@ -21,7 +21,7 @@
 
 ## 2. Nguyên lý hoạt động & Thuyết hai từ trường quay (Ferraris)
 
-![Thuyết hai từ trường quay Ferraris](../assets/fig2_2_two_field_torque.png)
+![Đặc tính mômen nguyên bản Hình 21-2](../assets/fig2_2_torque_split.png)
 
 1. **Phân tích STĐ đập mạch `[1, CT (11-4a), tr. 169]`:**
    $$F(\alpha, t) = F_m \sin\omega t \cos\alpha = \frac{1}{2} F_m \sin(\omega t - \alpha) + \frac{1}{2} F_m \sin(\omega t + \alpha) = F_1 + F_2$$

@@ -572,11 +572,11 @@ namespace HaUIThesis
             _docBody.Append("<w:tbl><w:tblPr><w:tblW w:w=\"8788\" w:type=\"dxa\"/><w:jc w:val=\"center\"/><w:tblBorders>");
             foreach (var b in new[] { "top", "left", "bottom", "right", "insideH", "insideV" })
                 _docBody.Append("<w:").Append(b).Append(" w:val=\"none\" w:sz=\"0\" w:space=\"0\" w:color=\"auto\"/>");
-            _docBody.Append("</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w=\"7688\"/><w:gridCol w:w=\"1100\"/></w:tblGrid>");
+            _docBody.Append("</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w=\"7088\"/><w:gridCol w:w=\"1700\"/></w:tblGrid>");
             _docBody.Append("<w:tr><w:trPr><w:cantSplit/></w:trPr>");
 
             // Left cell: native OMML equation
-            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"7688\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
+            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"7088\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
             _docBody.Append("<w:p><w:pPr>");
             if (keepWithNext) _docBody.Append("<w:keepNext/>");
             _docBody.Append("<w:spacing w:before=\"80\" w:after=\"80\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
@@ -586,7 +586,7 @@ namespace HaUIThesis
             // Right cell: right-aligned equation number (X.Y)
             string wNum, hNum;
             ParseInline(eqNum, 26, false, false, "000000", out wNum, out hNum);
-            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"1100\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
+            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"1700\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
             _docBody.Append("<w:p><w:pPr>");
             if (keepWithNext) _docBody.Append("<w:keepNext/>");
             _docBody.Append("<w:spacing w:before=\"80\" w:after=\"80\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"right\"/></w:pPr>");
@@ -1116,8 +1116,8 @@ namespace HaUIThesis
   /* Equations — True Times New Roman italic math vars matching Word Cambria Math OMML */
   .eq-tbl { width: 100%; border-collapse: collapse; margin: 5pt 0 7pt 0; break-inside: avoid; }
   .eq-tbl td { border: none; padding: 2pt 0; vertical-align: middle; }
-  .eq-math { width: 88%; text-align: center; font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.25; }
-  .eq-num { width: 12%; text-align: right; font-family: 'Times New Roman', serif; font-size: 13pt; }
+  .eq-math { width: 81%; text-align: center; font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.25; }
+  .eq-num { width: 19%; text-align: right; font-family: 'Times New Roman', serif; font-size: 12.5pt; white-space: nowrap; }
   .mn { font-style: normal; }
   .mo { font-style: normal; }
   .mfrac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin: 0 2pt; line-height: 1.1; text-align: center; }
