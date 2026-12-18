@@ -112,7 +112,7 @@
   .panel.active { display: block; }
   .grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
     gap: 20px;
   }
   .card {
@@ -218,7 +218,7 @@
   .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .motor-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
     gap: 16px;
   }
   .motor-card {
@@ -290,7 +290,7 @@
     padding: 14px 16px;
   }
   .q-title { font-weight: 700; color: var(--navy); margin-bottom: 10px; font-size: 14.5px; }
-  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 8px; }
   .q-opt {
     text-align: left;
     padding: 9px 12px;
@@ -321,6 +321,19 @@
     padding: 16px;
     border-top: 1px solid #cbd5e1;
     background: #fff;
+  }
+  @media (max-width: 640px) {
+    header { padding: 16px 14px; }
+    header h1 { font-size: 18px; }
+    .meta-box { width: 100%; text-align: left; }
+    .tabs { padding: 0 10px; gap: 6px; }
+    .tab-btn { flex: 1 1 100%; border-radius: 8px; padding: 9px 12px; font-size: 13px; text-align: left; }
+    main { padding: 0 10px; }
+    .panel { padding: 14px 12px; border-radius: 10px; }
+    .card { padding: 12px; }
+    .ctrl-row { flex-wrap: wrap; }
+    .ctrl-row label { min-width: 100%; font-size: 13px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
