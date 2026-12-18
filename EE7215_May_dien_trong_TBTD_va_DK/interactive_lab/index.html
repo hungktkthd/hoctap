@@ -1102,24 +1102,24 @@ const QUIZ = [
     exp: 'Khi rôto đứng yên (s = 1), cả hai từ trường thuận và nghịch đều cắt thanh dẫn rôto với tốc độ n₁ như nhau, tạo M_A(1) = M_B(1) ngược chiều nhau nên triệt tiêu: M(1) = 0 [1, Hình 21-2, tr. 320].'
   },
   {
-    q: 'Trong sơ đồ thay thế Hình 21-4 [1, tr. 322], điện trở quy đổi rôto của nhánh từ trường thuận và nhánh từ trường nghịch lần lượt là:',
+    q: 'Trong mạch điện thay thế Hình 21-4 [1, tr. 322], điện trở quy đổi rôto của nhánh từ trường thuận (A) và nhánh từ trường nghịch (B) lần lượt là:',
     opts: [
-      'r\'₂/s và r\'₂/(2−s)',
-      '0,5·r\'₂/s và 0,5·r\'₂/(2−s)',
-      '2·r\'₂/s và 2·r\'₂/(2−s)',
-      '0,5·r\'₂/(1−s) và 0,5·r\'₂/(1+s)'
+      'r\'₂/s và r\'₂/(2 − s)',
+      'r\'₂·s và r\'₂·(2 − s)',
+      'r\'₂/(1 − s) và r\'₂/(1 + s)',
+      '2·r\'₂/s và 2·r\'₂/(2 − s)'
     ],
-    ans: 1,
-    exp: 'Sơ đồ thay thế chính xác Hình 21-4 [1, tr. 322] có hệ số 1/2 cho cả hai khối song song thuận (0,5·Zm // 0,5·Z\'2A) và nghịch (0,5·Zm // 0,5·Z\'2B), với điện trở là 0,5·r\'₂/s và 0,5·r\'₂/(2−s).'
+    ans: 0,
+    exp: 'Đối chiếu nguyên bản Hình 21-4 và CT (21-5), (21-7) [1, tr. 322]: tổng trở nhánh rôto thuận là Z\'₂A = r\'₂/s + jx\'₂ và nhánh rôto nghịch là Z\'₂B = r\'₂/(2−s) + jx\'₂ (quy ước tham số mỗi nhánh từ trường).'
   },
   {
-    q: 'Tổn hao đồng rôto do từ trường quay ngược gây ra trong động cơ KĐB 1 pha được tính theo công thức [1, CT 21-6]:',
+    q: 'Tổn hao đồng rôto do từ trường quay ngược gây ra trong động cơ KĐB 1 pha được tính theo biểu thức:',
     opts: ['p_Cu2B = s · P_đtB', 'p_Cu2B = (1 − s) · P_đtB', 'p_Cu2B = (2 − s) · P_đtB', 'p_Cu2B = 2 · P_đtB'],
     ans: 2,
-    exp: 'Vì độ trượt đối với từ trường ngược là s_B = 2 − s, tổn hao đồng rôto ngược bằng p_Cu2B = (2 − s)·P_đtB [1, CT 21-6, tr. 324], lớn hơn rất nhiều so với tổn hao do từ trường thuận ở gần không tải!'
+    exp: 'Vì độ trượt đối với từ trường ngược là s_B = 2 − s nên với P_đtB = I\'²₂B·r\'₂/(2−s) [1, CT 21-8, tr. 323], tổn hao đồng rôto ngược p_Cu2B = I\'²₂B·r\'₂ = (2 − s)·P_đtB, lớn hơn rất nhiều so với tổn hao do từ trường thuận ở gần không tải!'
   },
   {
-    q: 'Công suất cơ điện từ tổng hợp P_cơ trong động cơ KĐB 1 pha [1, CT 21-7] bằng:',
+    q: 'Công suất cơ điện từ tổng hợp P_cơ trong động cơ KĐB 1 pha (suy từ [1, CT 21-8, tr. 323]) bằng:',
     opts: [
       'P_cơ = (1 − s)(P_đtA + P_đtB)',
       'P_cơ = (1 − s)(P_đtA − P_đtB)',
@@ -1127,7 +1127,7 @@ const QUIZ = [
       'P_cơ = (1 − s)P_đtA − (2 − s)P_đtB'
     ],
     ans: 1,
-    exp: 'Công suất cơ do từ trường thuận là (1−s)P_đtA, do từ trường ngược là −(1−s)P_đtB (hãm lại), nên P_cơ = (1−s)(P_đtA − P_đtB) [1, CT 21-7, tr. 324].'
+    exp: 'Từ bảo toàn năng lượng: P_cơ = (P_đtA + P_đtB) − [s·P_đtA + (2−s)·P_đtB] = (1 − s)(P_đtA − P_đtB) = M·ω [1, tr. 323].'
   },
   {
     q: 'Theo hệ phương trình điều kiện từ trường quay tròn [2, tr. 20]: αk²x_A1 + αx_C + kr_A1 = 0, phần tử x_C nối tiếp cuộn phụ phải thỏa mãn:',

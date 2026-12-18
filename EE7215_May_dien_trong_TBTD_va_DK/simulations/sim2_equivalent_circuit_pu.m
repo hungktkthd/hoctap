@@ -3,12 +3,14 @@
 %  Hoc phan: EE7215 - May dien trong thiet bi tu dong va dieu khien (HaUI)
 %  Nhom 5  : Nghiem Duc Binh, Nguyen Phi Hung | GVHD: TS. Phi Hoang Nha
 %  Co so ly thuyet (doi chieu 100% giao trinh [1] Vu Gia Hanh et al., 2006):
-%    - Hinh 21-4, CT (21-3) .. (21-8), tr. 322-324:
-%        Z_vao = Z_1 + 0.5*Z_A + 0.5*Z_B
+%    - Hinh 21-4, CT (21-3) .. (21-8), tr. 322-323:
+%        Z_vao = Z_1 + Z_A + Z_B  (theo quy uoc [1, tr. 322], moi nhanh
+%        thuan/nghich mang gia tri quy doi Z_m, r'_2/s, r'_2/(2-s) da tinh
+%        he so 1/2 cho tung tu truong quay)
 %        Z_A   = Z_m || (r'_2/s + j*x'_2)
 %        Z_B   = Z_m || (r'_2/(2-s) + j*x'_2)
 %        P_dt  = P_dtA - P_dtB ;  P_co = (1 - s)*(P_dtA - P_dtB)
-%        p_Cu2 = s*P_dtA + (2 - s)*P_dtB
+%        p_Cu2 = s*P_dtA + (2 - s)*P_dtB ;  M = (1/omega_1)*(P_dtA - P_dtB)
 %    - Hinh 19-14, CT (19-10), tr. 297 (Vi du chuan giao trinh):
 %        n = n_1 * (1 - s / x^2),  x = U_1 / U_dm
 %        Voi M_max/M_dm = 2, s_dm = 0.04 => s_m = 0.15, pham vi dieu chinh 15%.
@@ -19,15 +21,16 @@
 %% =========================================================================
 clear; clc; close all;
 
-%% 1. GIAI SO DO THAY THE PHUC IM 1 PHA [1, Hinh 21-4, CT 21-3..21-8]
-%  Tham so minh hoa he don vi tuong doi (p.u.) cho dong co KDB 1 pha dien hinh:
+%% 1. GIAI SO DO THAY THE PHUC IM 1 PHA [1, Hinh 21-4, CT 21-3..21-8, tr. 322-323]
+%  Tham so minh hoa he don vi tuong doi (p.u.) theo dung Hinh 21-4 [1, tr. 322]
+%  (moi khoi thuan A / nghich B mang Z_m = r_m + j*x_m va Z'_2A, Z'_2B):
 U1  = 1.0;        % Dien ap pha dinh muc (p.u.)
 r1  = 0.05;       % Dien tro day quan stato (p.u.)
 x1  = 0.08;       % Dien khang tan stato (p.u.)
-r2p = 0.06;       % Dien tro ro-to quy doi (p.u.)
-x2p = 0.08;       % Dien khang tan ro-to quy doi (p.u.)
-rm  = 0.10;       % Dien tro ton hao thep nhanh tu hoa (p.u.)
-xm  = 2.20;       % Dien khang tu hoa chinh (p.u.)
+r2p = 0.03;       % Dien tro ro-to quy doi moi nhanh tu truong (p.u.)
+x2p = 0.04;       % Dien khang tan ro-to quy doi moi nhanh (p.u.)
+rm  = 0.05;       % Dien tro ton hao thep nhanh tu hoa (p.u.)
+xm  = 1.10;       % Dien khang tu hoa chinh moi nhanh (p.u.)
 
 Z1 = r1 + 1j * x1;
 Zm = rm + 1j * xm;
@@ -47,39 +50,39 @@ for k = 1:N
     Z2A = r2p / s + 1j * x2p;
     Z2B = r2p / (2 - s) + 1j * x2p;
 
-    % Mach song song Z_m || Z_2A va Z_m || Z_2B (he so 0.5 trong Hinh 21-4)
+    % Mach song song Z_m || Z'_2A va Z_m || Z'_2B (dung Hinh 21-4, CT 21-7)
     ZA = (Zm * Z2A) / (Zm + Z2A);
     ZB = (Zm * Z2B) / (Zm + Z2B);
 
-    Z_in = Z1 + 0.5 * ZA + 0.5 * ZB;
+    Z_in = Z1 + ZA + ZB;
     I1   = U1 / Z_in;
 
-    % Dien ap nhanh thuan E_1A va nghich E_1B (theo Hinh 21-4)
-    E1A = I1 * (0.5 * ZA);
-    E1B = I1 * (0.5 * ZB);
+    % Sdd nhanh thuan -E_1A va nghich -E_1B (theo Hinh 21-4, CT 21-7)
+    E1A = I1 * ZA;
+    E1B = I1 * ZB;
 
-    % Dong dien ro-to quy doi trong nhanh 0.5*Z_2A va 0.5*Z_2B
-    I2A = E1A / (0.5 * Z2A);
-    I2B = E1B / (0.5 * Z2B);
-    ImA = E1A / (0.5 * Zm);
-    ImB = E1B / (0.5 * Zm);
+    % Dong dien ro-to quy doi I'_2A, I'_2B va dong tu hoa I_0A, I_0B
+    I2A = E1A / Z2A;
+    I2B = E1B / Z2B;
+    ImA = E1A / Zm;
+    ImB = E1B / Zm;
 
-    % Cong suat dien tu (CT 21-3, 21-4): P_dtA = I2A^2 * (0.5*r2p/s)
-    P_dtA = abs(I2A)^2 * (0.5 * r2p / s);
-    P_dtB = abs(I2B)^2 * (0.5 * r2p / (2 - s));
+    % Cong suat dien tu (CT 21-8, tr. 323): P_dtA = I'_2A^2 * (r'_2/s)
+    P_dtA = abs(I2A)^2 * (r2p / s);
+    P_dtB = abs(I2B)^2 * (r2p / (2 - s));
 
-    % Ton hao dong ro-to (CT 21-5, 21-6)
+    % Ton hao dong ro-to
     p_cu2A = s * P_dtA;
     p_cu2B = (2 - s) * P_dtB;
 
-    % Cong suat co dien tu (CT 21-7): P_co = (1 - s) * (P_dtA - P_dtB)
+    % Cong suat co dien tu: P_co = (1 - s) * (P_dtA - P_dtB)
     P_co = (1 - s) * (P_dtA - P_dtB);
 
     % Cong suat dau vao & kiem chung bao toan nang luong:
     % P1 = p_Cu1 + p_FeA + p_FeB + P_dtA + P_dtB
     P1    = real(U1 * conj(I1));
     p_Cu1 = abs(I1)^2 * r1;
-    p_Fe  = (abs(ImA)^2 + abs(ImB)^2) * (0.5 * rm);
+    p_Fe  = (abs(ImA)^2 + abs(ImB)^2) * rm;
     bal_err = abs(P1 - (p_Cu1 + p_Fe + P_dtA + P_dtB));
     bal_err2 = abs((P_dtA + P_dtB) - (p_cu2A + p_cu2B + P_co));
     max_balance_err = max([max_balance_err, bal_err, bal_err2]);
