@@ -14,6 +14,7 @@
 | [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) | Tiểu luận Thạc sĩ bản Word gốc chuẩn HaUI (**60 trang A4**, 2 bìa khung đôi, Tóm tắt song ngữ Việt–Anh, **21 hình vẽ vector**, **8 bảng biểu**, **32 công thức OMML native**, Mục lục/Danh mục có trường `PAGEREF` sống, Phụ lục giải đáp ôn tập & phản biện) | `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`) |
 | [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf) | Bản PDF vector chuẩn in A4 đồng bộ chính xác số trang không đánh số (bìa), La Mã (`i–x`) và Ả Rập (`1–48`) khớp 100% Mục lục | 60 trang A4 đã kiểm tra trực quan |
 | [**Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx**](./Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx) | Bài thuyết trình **32 slide** đồng bộ 100% ký hiệu *Times New Roman*, đã chuẩn hóa chiều mũi tên mạch thay thế Hình 21-4 (Slide 27) và bảng so sánh giải phẫu mã hóa màu 8 động cơ (Slide 31) | Đã đối chiếu giáo trình & xuất ảnh kiểm tra |
+| [**CONG_THUC_TOM_TAT.md**](./CONG_THUC_TOM_TAT.md) | Bảng tóm tắt **32 công thức LaTeX/KaTeX** & sơ đồ ghi nhớ nhanh 8 động cơ hiển thị trực tiếp trên web/di động GitHub phục vụ ôn tập bảo vệ `EE7215` | Đồng bộ 100% với tiểu luận và 04 giáo trình gốc |
 
 ---
 
