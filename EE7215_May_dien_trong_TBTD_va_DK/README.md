@@ -7,44 +7,62 @@
 
 ---
 
-## 1. Tài liệu bàn giao chính thức
+## 1. Tài liệu bàn giao chính thức & Học liệu đi kèm
 
-| Tài liệu | Mô tả chi tiết | Trạng thái kiểm định |
+| Tài liệu / Thư mục | Mô tả chi tiết | Trạng thái kiểm định |
 |---|---|---|
-| [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) | Tiểu luận Thạc sĩ bản Word gốc chuẩn HaUI (**60 trang A4**, 2 bìa khung đôi, Tóm tắt song ngữ Việt–Anh, **21 hình vẽ vector**, **8 bảng biểu**, **32 công thức OMML native**, Mục lục/Danh mục có trường `PAGEREF` sống, Phụ lục giải đáp ôn tập & phản biện) | `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`) |
-| [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf) | Bản PDF vector chuẩn in A4 đồng bộ chính xác số trang không đánh số (bìa), La Mã (`i–x`) và Ả Rập (`1–48`) khớp 100% Mục lục | 60 trang A4 đã kiểm tra trực quan |
-| [**Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx**](./Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx) | Bài thuyết trình **32 slide** đồng bộ 100% ký hiệu *Times New Roman*, đã chuẩn hóa chiều mũi tên mạch thay thế Hình 21-4 (Slide 27) và bảng so sánh giải phẫu mã hóa màu 8 động cơ (Slide 31) | Đã đối chiếu giáo trình & xuất ảnh kiểm tra |
-| [**CONG_THUC_TOM_TAT.md**](./CONG_THUC_TOM_TAT.md) | Bảng tóm tắt **32 công thức LaTeX/KaTeX** & sơ đồ ghi nhớ nhanh 8 động cơ hiển thị trực tiếp trên web/di động GitHub phục vụ ôn tập bảo vệ `EE7215` | Đồng bộ 100% với tiểu luận và 04 giáo trình gốc |
+| [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) | Tiểu luận Thạc sĩ bản Word gốc chuẩn HaUI **Phiên bản V5** (**64 trang A4**, 2 bìa khung đôi, Tóm tắt song ngữ Việt–Anh, **23 sơ đồ kỹ thuật**, **8 bảng biểu**, **33 công thức OMML native**, Mục lục/Danh mục có trường `PAGEREF` sống, Phụ lục A–B–C) | `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`) |
+| [**Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf**](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf) | Bản PDF vector chuẩn in A4 đồng bộ chính xác 1-1: 2 trang bìa + 10 trang La Mã (`i–x`) + 52 trang Ả Rập (`1–52`) khớp tuyệt đối 97/97 mục | 64 trang A4 đã kiểm tra trực quan |
+| [**Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx**](./Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx) | Bài thuyết trình **32 slide** đồng bộ 100% ký hiệu *Times New Roman*, tích hợp đủ **32 ghi chú thuyết trình (Speaker Notes)** phân vai Nghiêm Đức Bình – Nguyễn Phi Hùng (18–20 phút) | 32/32 slide & notes đã kiểm tra |
+| [**Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf**](./Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf) | Bản PDF trình chiếu 32 trang xuất trực tiếp từ PowerPoint, thuận tiện trình chiếu nhanh & in phát tay bảo vệ | 32 trang chuẩn 16:9 |
+| [**CONG_THUC_TOM_TAT.md**](./CONG_THUC_TOM_TAT.md) | Bảng tra nhanh **33 công thức LaTeX/KaTeX** & quy luật ghi nhớ 8 động cơ hiển thị trực tiếp trên GitHub | Đồng bộ 100% V5 |
+| [**simulations/**](./simulations/) | **3 kịch bản MATLAB / GNU Octave** (`sim1` Ferraris & chống tự chạy $s_m=3{,}5$; `sim2` Mạch thay thế Hình 21-4 & giảm áp CT 19-10; `sim3` Điều kiện từ trường quay tròn $x_C<0$) | Tự kiểm chứng sai số $< 10^{-12}$ |
+| [**interactive_lab/index.html**](./interactive_lab/index.html) | **Phòng thí nghiệm tương tác HTML5 chạy 100% offline** (4 mô-đun: Hoạt hình sóng Ferraris & quỹ tích STĐ, Thanh trượt $r'_2$/$U_1$, Đối chiếu SVG 8 động cơ, Trắc nghiệm 20 câu) | Không phụ thuộc mạng/CDN |
+| [**study_notes/**](./study_notes/) | **Kho ghi chú ôn thi Cao học EE7215** gồm 6 bài chuyên sâu bao phủ trọn vẹn 8 loại động cơ + **Ngân hàng 30 câu hỏi ôn tập & đáp án** chuẩn `[1]`–`[4]` | 6/6 bài đầy đủ công thức KaTeX |
 
 ---
 
-## 2. Cấu trúc nội dung tiểu luận (60 trang A4)
+## 2. Kho Ghi chú Ôn thi Cao học EE7215 (`study_notes/`)
 
-- **Phần đầu (`i–x`)**: Bìa chính & Phụ bìa HaUI, Lời cam đoan, Lời cảm ơn, Tóm tắt tiểu luận & Abstract song ngữ, Mục lục, Danh mục ký hiệu & chữ viết tắt, Danh mục bảng biểu, Danh mục hình vẽ.
+1. [Bài 01 — Động cơ Không đồng bộ Một pha (IM 1 pha)](./study_notes/01_Dong_co_IM_1_pha.md)
+2. [Bài 02 — Động cơ Bước (Stepper), Từ trở (SRM / SynRM) và Từ trễ (Hysteresis)](./study_notes/02_Dong_co_Buoc_va_Tu_tre.md)
+3. [Bài 03 — Động cơ Không chổi than (BLDC) và Đồng bộ NCVC (PMSM)](./study_notes/03_Dong_co_BLDC_va_PMSM.md)
+4. [Bài 04 — Động cơ Servo (DC Servo & AC ServoMotor Chấp hành 2 pha)](./study_notes/04_Dong_co_Servo_va_Chap_hanh_2_pha.md)
+5. [Bài 05 — Động cơ Giảm tốc (DD), Siêu âm, Tuyến tính (LSRM) & Đối chiếu 8 Động cơ](./study_notes/05_Dong_co_DD_Sieu_am_va_Tuyen_tinh.md)
+6. [Bài 06 — Ngân hàng 30 Câu hỏi Ôn tập & Phản biện Cao học EE7215](./study_notes/06_Ngan_hang_cau_hoi_on_tap_EE7215.md)
+
+---
+
+## 3. Cấu trúc nội dung Tiểu luận Thạc sĩ V5 (64 trang A4)
+
+- **Phần đầu (`i–x`)**: Bìa chính & Phụ bìa HaUI, Lời cam đoan, Lời cảm ơn, Tóm tắt tiểu luận & Abstract song ngữ, Mục lục, Danh mục ký hiệu & chữ viết tắt, Danh mục bảng biểu (`8 bảng`), Danh mục hình vẽ (`23 hình`).
 - **Mở đầu (`1–2`)**: Tính cấp thiết, mục tiêu – nhiệm vụ, đối tượng – phạm vi, phương pháp nghiên cứu và bố cục.
-- **Chương 1 (`3–12`) — Tổng quan và cấu tạo động cơ IM 1 pha**: Đặc điểm năng lượng (công suất vài W đến vài trăm W; 70% lý thuyết / 40–50% thực tế so với 3 pha), lõi thép KTĐ dày `0,5 mm`, hệ dây quấn 2 pha $W_A$ (`2/3` rãnh) – $W_B$ (`1/3` rãnh) lệch $90^\circ$ điện, sơ đồ trải đồng tâm 24 rãnh, rôto lồng sóc vát nghiêng, khe hở $\delta = 0{,}2 \div 1{,}0\text{ mm}$, bộ phận phụ trợ mở máy (CTLT ngắt ở `75 ÷ 80%` $n_1$) và Stato cực lồi vòng đồng ngắn mạch $F$ ôm `1/3` cực từ.
-- **Chương 2 (`13–21`) — Nguyên lý hoạt động và lý thuyết từ trường quay**: Tốc độ đồng bộ, bảng tốc độ/tần số lưới `50 Hz`, thuyết hai từ trường quay Ferraris (CT 11-4a), điều kiện quay tròn hai pha, hệ phương trình chọn phần tử dịch pha chứng minh dung kháng tối ưu ($x_C < 0$), đồ thị vectơ tụ điện & vòng ngắn mạch và chu trình 4 giai đoạn.
-- **Chương 3 (`22–28`) — Đánh giá đặc tính, phương pháp mở máy và điều chỉnh tốc độ**: Ưu/nhược điểm, so sánh 5 phương pháp mở máy (`CS`, `CSR`, pha điện trở, `PSC`, vòng ngắn mạch), nguyên tắc đảo chiều và 3 phương pháp điều chỉnh tốc độ ($f_1, p, U_1$).
-- **Chương 4 (`29–37`) — Mô hình toán học, mạch điện thay thế và quan hệ năng lượng**: Đầy đủ hệ phương trình CT (21-3)–(21-8), hệ số quy đổi rôto lồng sóc, mở rộng thành phần đối xứng hai pha, biểu thức Klôx, ảnh hưởng điện trở rôto $r'_2$ lên $M_{\max}$ (Hình 21-3), giản đồ dòng năng lượng hai nhánh thuận – ngược và điều kiện chống tự quay ($s_m = 3 \div 4$) của động cơ chấp hành KĐB 2 pha (AC ServoMotor).
-- **Chương 5 (`38–42`) — Ứng dụng thực tiễn và so sánh cấu tạo tám loại động cơ chính**: Phân nhóm tải, 4 sơ đồ chuyển đổi ĐC 3 pha sang lưới 1 pha ($\le 1{,}7\text{ kW}$, Hình 21-9), sơ đồ giải phẫu mã hóa màu và bảng đối chiếu chi tiết 8 động cơ chính (Bước, Servo, BLDC, PMSM, IM 1 pha, Giảm tốc DD, Siêu âm, Tuyến tính).
-- **Kết luận, Tài liệu tham khảo & Phụ lục (`43–48`)**: Tổng kết kết quả, 3 kiến nghị kỹ thuật/nghiên cứu, 4 tài liệu tham khảo chuẩn IEEE và Phụ lục giải đáp đầy đủ 4 câu hỏi ôn tập Chương 21 + 6 câu hỏi phản biện bảo vệ học phần `EE7215`.
+- **Chương 1 (`3–12`) — Tổng quan và cấu tạo động cơ IM 1 pha**: Đặc điểm năng lượng (`70%` lý thuyết / `40–50%` thực tế so với 3 pha), lõi thép KTĐ dày `0,5 mm`, hệ dây quấn 2 pha $W_A$ (`2/3` rãnh) – $W_B$ (`1/3` rãnh) lệch $90^\circ$ điện, sơ đồ trải đồng tâm 24 rãnh, rôto lồng sóc vát nghiêng, khe hở $\delta = 0{,}2 \div 1{,}0\text{ mm}$, phụ trợ mở máy (CTLT ngắt ở `75 ÷ 80%` $n_1$) và Stato cực lồi vòng đồng ngắn mạch $F$.
+- **Chương 2 (`13–21`) — Nguyên lý hoạt động và lý thuyết từ trường quay**: Tốc độ đồng bộ, thuyết hai từ trường quay Ferraris (CT 11-4a), điều kiện quay tròn hai pha, hệ phương trình chọn tụ điện chứng minh $x_C < 0$, đồ thị vectơ vòng ngắn mạch và chu trình 4 giai đoạn.
+- **Chương 3 (`22–29`) — Đánh giá đặc tính, phương pháp mở máy và điều chỉnh tốc độ**: Ưu/nhược điểm, so sánh 5 phương pháp mở máy (`CS`, `CSR`, pha điện trở, `PSC`, vòng ngắn mạch), đảo chiều quay, 3 phương pháp điều chỉnh tốc độ ($f_1, p, U_1$), **ví dụ định lượng chuẩn giáo trình CT (19-10)** (`15%` với tải $M_{\text{đm}}$) và **Hình 3.2** (Biến tần Hình 19-13, Đặc tính giảm áp Hình 19-14 & Bộ điều áp Thyristor Hình 19-15).
+- **Chương 4 (`30–39`) — Mô hình toán học, mạch điện thay thế và quan hệ năng lượng**: Hệ phương trình CT (21-3)–(21-8), quy đổi rôto lồng sóc, **Hình 4.2** (Sơ đồ thay thế hai pha thành phần đối xứng Pha A & Pha B mang tụ $C$ `[2, tr. 19]`), biểu thức Klôx, tiêu chuẩn ổn định tĩnh $\mathrm{d}M/\mathrm{d}s > \mathrm{d}M_c/\mathrm{d}s$, sóng điều hòa bậc cao, ảnh hưởng $r'_2$ lên $M_{\max}$ (Hình 4.3), giản đồ năng lượng hai nhánh (Hình 4.4) và điều kiện chống tự quay $s_m = 3 \div 4$ của AC ServoMotor (Hình 4.5).
+- **Chương 5 (`40–45`) — Ứng dụng thực tiễn và so sánh cấu tạo tám loại động cơ chính**: Phân nhóm tải, 4 sơ đồ vận hành ĐC 3 pha trên lưới 1 pha ($\le 1{,}7\text{ kW}$), sơ đồ giải phẫu mã hóa màu và bảng đối chiếu chi tiết 8 động cơ chính (kèm mở rộng SRM & Từ trễ HTS).
+- **Kết luận, Tài liệu tham khảo & Phụ lục (`46–52`)**: Kết luận, 3 kiến nghị, 4 tài liệu tham khảo chuẩn IEEE và Phụ lục gồm **Phần A** (4 câu hỏi Chương 21), **Phần B** (6 câu hỏi phản biện Cao học) và **Phần C** (Hướng dẫn khai thác bộ mô phỏng MATLAB/Octave & Phòng thí nghiệm HTML5).
 
 ---
 
-## 3. Minh họa trực quan tiêu biểu (chuẩn giáo trình)
+## 4. Minh họa kỹ thuật tiêu biểu (thuần phông *Times New Roman*)
+
+### Điều chỉnh tốc độ bằng biến tần & thay đổi điện áp Stato (Hình 3.2 — đối chiếu Hình 19-13..19-15, `[1, tr. 296–297]`)
+![Điều chỉnh tốc độ bằng biến tần và giảm áp Stato](./assets/fig3_2_speed_control_voltage_vfd.png)
+
+### Sơ đồ thay thế hai pha thành phần đối xứng Pha A – Pha B mang tụ $C$ (Hình 4.2 — đối chiếu `[2, tr. 19]`)
+![Mô hình thành phần đối xứng 2 pha](./assets/fig4_2_two_phase_sym_model.png)
 
 ### Mạch điện thay thế ĐC KĐB 1 pha (Hình 4.1 — đối chiếu Hình 21-4, `[1, tr. 322]`)
 ![Mạch điện thay thế ĐC KĐB 1 pha](./assets/fig4_1_equiv_circuit.png)
-
-### Giản đồ dòng năng lượng hai nhánh thuận – ngược (Hình 4.3 — mở rộng Hình 16-7a, `[1, tr. 243]`)
-![Giản đồ cân bằng công suất](./assets/fig4_3_energy_flow.png)
 
 ### So sánh cấu tạo giải phẫu 8 loại động cơ chính (Hình 5.2 & Slide 31)
 ![So sánh cấu tạo 8 động cơ chính](./assets/fig5_1_compare8_anatomy.png)
 
 ---
 
-## 4. Nguồn tài liệu đối chiếu học thuật
+## 5. Nguồn tài liệu đối chiếu học thuật
 
 1. **[1]** Vũ Gia Hanh (Chủ biên), Trần Khánh Hà, Phan Tử Thụ và Nguyễn Văn Sáu, *Máy điện — Tập 1* (In lần thứ 6, có sửa chữa và bổ sung). Hà Nội: Nhà xuất bản Khoa học và Kỹ thuật, 2006.
 2. **[2]** Trần Vĩnh Thái, *Bài giảng Máy điện trong điều khiển tự động*. Bộ môn Thiết bị điện – Điện tử, Trường Đại học Bách khoa Hà Nội, 2008.
@@ -53,9 +71,9 @@
 
 ---
 
-## 5. Mã nguồn tái lập tài liệu (`scripts/`)
+## 6. Mã nguồn tái lập tài liệu (`scripts/`)
 
-Thư mục [`scripts/`](./scripts/) chứa toàn bộ mã nguồn C# (.NET Framework — không cần cài thêm thư viện ngoài) dùng để:
-- Vẽ hệ thống 21 sơ đồ kỹ thuật chuẩn phông *Times New Roman* (`MathDraw.cs`, `GenDocxFigs.cs`, `GenExtraFigs.cs`).
-- Sinh tệp Word `.docx` chuẩn OpenXML kèm công thức OMML và trường `PAGEREF` (`DocxOoxmlEngine.cs`, `ThesisContentPart1.cs`, `ThesisContentPart2.cs`).
-- Ghép PDF vector giữ nguyên đánh số trang HaUI (`SimplePdfMerger.cs`) và kiểm định tự động (`ValidateDocx.cs`).
+Thư mục [`scripts/`](./scripts/) chứa toàn bộ mã nguồn C# (.NET Framework — không cần cài thêm thư viện ngoài) cùng kịch bản 1-click [`build_and_validate.ps1`](./scripts/build_and_validate.ps1) dùng để:
+- Vẽ hệ thống 23 sơ đồ kỹ thuật chuẩn phông *Times New Roman* (`MathDraw.cs`, `GenDocxFigs.cs`, `GenExtraFigs.cs`).
+- Sinh tệp Word `.docx` chuẩn OpenXML kèm 33 công thức OMML và trường `PAGEREF` (`DocxOoxmlEngine.cs`, `ThesisContentPart1.cs`, `ThesisContentPart2.cs`).
+- Ghép PDF vector giữ nguyên đánh số trang HaUI (`SimplePdfMerger.cs`) và kiểm định tự động đạt `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`).
