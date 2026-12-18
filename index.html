@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kho Học Tập Thạc Sĩ Kỹ Thuật Điện (HaUI) — Học phần EE7215</title>
+<style>
+  :root {
+    --navy: #0b1f42;
+    --navy-mid: #173a75;
+    --accent: #2563eb;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 58%, #1e4d94 100%);
+    color: #fff;
+    padding: 46px 24px 40px;
+    text-align: center;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    font-size: 12.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+  }
+  .hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 10px; }
+  .hero p { font-size: 15.5px; color: #dbeafe; max-width: 780px; margin: 0 auto 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 14.5px;
+    padding: 11px 20px; border-radius: 9px; transition: all 0.16s;
+  }
+  .btn-primary { background: #10b981; color: #fff; box-shadow: 0 4px 14px rgba(16,185,129,0.35); }
+  .btn-primary:hover { background: #059669; transform: translateY(-1px); }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { background: #e2e8f0; }
+  .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.6); }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+  .container { max-width: 1120px; margin: 28px auto 48px; padding: 0 20px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px; margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+  }
+  .stat .num { font-size: 26px; font-weight: 800; color: var(--navy); }
+  .stat .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  h2.sec-title { font-size: 20px; color: var(--navy); margin: 26px 0 14px; border-left: 4px solid var(--accent); padding-left: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .card h3 { font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+  .card p { font-size: 13.5px; color: var(--muted); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .link-chip {
+    text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 5px 11px;
+    border-radius: 7px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .link-chip:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .link-chip.teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+  .link-chip.teal:hover { background: #0d9488; color: #fff; border-color: #0d9488; }
+
+  .preview-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; margin-top: 16px; text-align: center;
+  }
+  .preview-box img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .preview-cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  footer {
+    text-align: center; padding: 20px; font-size: 13px; color: var(--muted);
+    background: #fff; border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="pills">
+      <span class="pill">Trường Đại học Công nghiệp Hà Nội (HaUI)</span>
+      <span class="pill">Cao học Kỹ thuật Điện (8520201)</span>
+      <span class="pill">Học phần EE7215 · Nhóm 5</span>
+    </div>
+    <h1>Kho Học Tập Thạc Sĩ — Kỹ Thuật Điện (HaUI)</h1>
+    <div style="font-size:20px;font-weight:700;color:#93c5fd;margin-bottom:10px;">Động Cơ KĐB Một Pha &amp; 8 Động Cơ Điều Khiển (Học phần EE7215)</div>
+    <p>Tiểu luận Thạc sĩ chuẩn HaUI (V5 — 64 trang, 0 lỗi kiểm định), Slide thuyết trình 32 trang kèm ghi chú bảo vệ, Bộ mô phỏng MATLAB/Octave, Phòng thí nghiệm tương tác HTML5 và Kho 6 bài ôn thi Cao học.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./EE7215_May_dien_trong_TBTD_va_DK/interactive_lab/index.html">⚡ Mở Phòng Thí Nghiệm Tương Tác HTML5</a>
+      <a class="btn btn-light" href="./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf">📄 Xem Tiểu luận PDF (64 trang)</a>
+      <a class="btn btn-outline" href="https://github.com/hungktkthd/hoctap">💻 Xem mã nguồn trên GitHub</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="stats">
+    <div class="stat"><div class="num">64</div><div class="lbl">Trang Tiểu luận V5 chuẩn HaUI</div></div>
+    <div class="stat"><div class="num">23</div><div class="lbl">Sơ đồ kỹ thuật Times New Roman</div></div>
+    <div class="stat"><div class="num">33</div><div class="lbl">Công thức toán gốc OMML</div></div>
+    <div class="stat"><div class="num">32</div><div class="lbl">Slide PPTX + Speaker Notes</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">Lỗi kiểm định (0 Errors / 0 Warnings)</div></div>
+  </div>
+
+  <h2 class="sec-title">1. Tài liệu Bàn giao Chính thức (EE7215 — Nhóm 5)</h2>
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h3>Tiểu luận Thạc sĩ HaUI — Phiên bản V5</h3>
+        <p>Đầy đủ 2 bìa khung đôi, Tóm tắt song ngữ Việt–Anh, 5 chương chuyên sâu, 23 sơ đồ, 8 bảng biểu, 33 công thức OMML, 4 tài liệu tham khảo chuẩn IEEE [1]–[4] và Phụ lục A–B–C.</p>
+      </div>
+      <div class="card-links">
+        <a class="link-chip" href="./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf">Tải bản in PDF</a>
+        <a class="link-chip" href="./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx">Tải Word (.docx)</a>
+        <a class="link-chip teal" href="https://github.com/hungktkthd/hoctap/blob/main/EE7215_May_dien_trong_TBTD_va_DK/BAO_CAO_DOI_CHIEU_GIAO_TRINH.md">Bảng đối chiếu giáo trình</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Slide Thuyết trình &amp; Kịch bản Bảo vệ (32 Slide)</h3>
+        <p>Đồng bộ 100% ký hiệu toán học với tiểu luận và giáo trình gốc, tích hợp đủ 32 ghi chú thuyết trình phân vai Nghiêm Đức Bình (Slide 1–14) &amp; Nguyễn Phi Hùng (Slide 15–32).</p>
+      </div>
+      <div class="card-links">
+        <a class="link-chip" href="./EE7215_May_dien_trong_TBTD_va_DK/Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf">Xem Slide PDF</a>
+        <a class="link-chip" href="./EE7215_May_dien_trong_TBTD_va_DK/Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx">Tải PowerPoint</a>
+        <a class="link-chip teal" href="https://github.com/hungktkthd/hoctap/blob/main/EE7215_May_dien_trong_TBTD_va_DK/KICH_BAN_THUYET_TRINH_NHOM5.md">Kịch bản 18–20 phút</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Phòng Thí Nghiệm HTML5 &amp; Bộ Mô Phỏng MATLAB</h3>
+        <p>Mô phỏng trực tiếp định lý Ferraris, quỹ tích từ trường quay tròn, ảnh hưởng <i>r'</i><sub>2</sub>, điều kiện chống tự chạy AC ServoMotor (<i>s</i><sub>m</sub> = 3,5), điều chỉnh điện áp CT (19-10) và 20 câu trắc nghiệm.</p>
+      </div>
+      <div class="card-links">
+        <a class="link-chip teal" href="./EE7215_May_dien_trong_TBTD_va_DK/interactive_lab/index.html">Chạy Lab HTML5 ngay</a>
+        <a class="link-chip" href="https://github.com/hungktkthd/hoctap/tree/main/EE7215_May_dien_trong_TBTD_va_DK/simulations">3 kịch bản MATLAB/Octave</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-title">2. Kho Ôn Thi Cao Học 8 Động Cơ &amp; Tra Cứu Nhanh</h2>
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h3>6 Bài Ghi chú Ôn thi Toàn học phần EE7215</h3>
+        <p>Tổng hợp trọn vẹn cấu tạo, phương trình KaTeX và đáp án cho 30 câu hỏi tự luận – phản biện bao phủ ĐC IM 1 pha, Bước, SRM/Từ trễ, BLDC, PMSM, Servo, Giảm tốc DD, Siêu âm và Tuyến tính.</p>
+      </div>
+      <div class="card-links">
+        <a class="link-chip" href="https://github.com/hungktkthd/hoctap/tree/main/EE7215_May_dien_trong_TBTD_va_DK/study_notes">Mở 6 bài ôn thi</a>
+        <a class="link-chip teal" href="https://github.com/hungktkthd/hoctap/blob/main/EE7215_May_dien_trong_TBTD_va_DK/study_notes/06_Ngan_hang_cau_hoi_on_tap_EE7215.md">30 Câu hỏi &amp; Đáp án</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Bảng Tra Nhanh 33 Công thức &amp; Tái lập Mã nguồn</h3>
+        <p>Hiển thị trực tiếp 33 công thức cốt lõi bằng KaTeX trên điện thoại/máy tính, kèm kịch bản 1-click dựng lại tệp Word .docx và kiểm định toàn vẹn tự động bằng .NET Framework C#.</p>
+      </div>
+      <div class="card-links">
+        <a class="link-chip" href="https://github.com/hungktkthd/hoctap/blob/main/EE7215_May_dien_trong_TBTD_va_DK/CONG_THUC_TOM_TAT.md">33 Công thức KaTeX</a>
+        <a class="link-chip teal" href="https://github.com/hungktkthd/hoctap/tree/main/EE7215_May_dien_trong_TBTD_va_DK/scripts">Mã nguồn C# &amp; Validator</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-title">3. Sơ đồ Trọng tâm Đối chiếu Cấu tạo 8 Động cơ Chính</h2>
+  <div class="preview-box">
+    <img src="./EE7215_May_dien_trong_TBTD_va_DK/assets/fig5_1_compare8_anatomy.png" alt="So sánh cấu tạo giải phẫu 8 loại động cơ chính EE7215">
+    <div class="preview-cap">Hình 5.2 (Tiểu luận V5, tr. 42) &amp; Slide 31 — Phân nhóm cấu tạo giải phẫu mã hóa màu 8 loại động cơ điều khiển [1]–[4].</div>
+  </div>
+</main>
+
+<footer>
+  <b>Nhóm 5:</b> Nghiêm Đức Bình · Nguyễn Phi Hùng — <b>GVHD:</b> TS. Phí Hoàng Nhã — Trường Đại học Công nghiệp Hà Nội (HaUI), 2026.
+</footer>
+
+</body>
+</html>

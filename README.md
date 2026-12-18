@@ -2,6 +2,8 @@
 
 Kho lưu trữ tài liệu học tập, tiểu luận chuyên đề, bài thuyết trình, mô phỏng kỹ thuật, phòng thí nghiệm tương tác HTML5, kho ghi chú ôn thi và mã nguồn tự động hóa tài liệu học thuật thuộc **Chương trình đào tạo trình độ Thạc sĩ — Ngành Kỹ thuật điện (Mã ngành: 8520201)** tại **Trường Đại học Công nghiệp Hà Nội (HaUI)**.
 
+> 🌐 **Cổng học liệu trực tuyến (GitHub Pages):** [https://hungktkthd.github.io/hoctap/](https://hungktkthd.github.io/hoctap/) · **Phòng thí nghiệm tương tác HTML5:** [Mở trực tiếp trên trình duyệt](https://hungktkthd.github.io/hoctap/EE7215_May_dien_trong_TBTD_va_DK/interactive_lab/index.html)
+
 ---
 
 ## Danh mục học phần đã lưu trữ
