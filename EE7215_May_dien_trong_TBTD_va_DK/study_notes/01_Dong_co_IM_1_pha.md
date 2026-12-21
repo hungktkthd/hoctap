@@ -9,11 +9,11 @@
 
 ![Cấu tạo tổng thể động cơ IM 1 pha](../assets/fig1_01_overview_dktd.png)
 
-- **Lõi thép Stato:** Ghép từ lá thép kỹ thuật điện (KTĐ) dày `0,35 ÷ 0,5 mm` phủ sơn cách điện 2 mặt để giảm tổn hao dòng xoáy Foucault và từ trễ `[1, tr. 226]`.
+- **Lõi thép Stato:** Ghép từ lá thép kỹ thuật điện (KTĐ) dày `0,5 mm` phủ sơn cách điện để giảm tổn hao dòng xoáy Foucault và từ trễ (`D_ngoài < 990 mm` dùng tấm tròn nguyên) `[1, tr. 226]`.
 - **Dây quấn Stato 2 pha lệch $90^\circ$ điện:**
-  - **Cuộn chính ($W_A$ — làm việc):** Chiếm `2/3` số rãnh Stato, đặt ở đáy rãnh, dây tiết diện lớn ($r_A$ nhỏ, $x_A$ lớn), nối lưới liên tục.
-  - **Cuộn phụ ($W_B$ — mở máy):** Chiếm `1/3` số rãnh Stato, đặt lệch $90^\circ$ điện so với $W_A$ (ví dụ 24 rãnh, $2p=2 \Rightarrow$ góc bước rãnh $\alpha_{es} = 15^\circ$, lệch trục đúng `6 rãnh` `[2, tr. 17]`).
-- **Rôto lồng sóc:** Thanh dẫn nhôm/đồng đúc nối tắt 2 đầu bằng 2 vành ngắn mạch kèm cánh quạt; rãnh vát nghiêng khoảng `~1 bước răng Stato` để triệt tiêu sóng điều hòa răng, giảm tiếng ồn và chống dính từ `[1, tr. 228, 251–252]`.
+  - **Cuộn chính ($W_A$ — làm việc):** Sơ đồ 24 rãnh ($2p=2$) chiếm `16/24` (`2/3`) số rãnh Stato, nối lưới liên tục `[2, tr. 17]`.
+  - **Cuộn phụ ($W_B$ — mở máy):** Chiếm `8/24` (`1/3`) số rãnh Stato, đặt lệch $90^\circ$ điện so với $W_A$ (góc bước rãnh $\alpha_{es} = 2\pi/24 = 15^\circ$, lệch trục đúng `6 rãnh` `[2, tr. 17]`).
+- **Rôto lồng sóc:** Thanh dẫn nhôm đúc hoặc đồng nối tắt 2 đầu bằng 2 vành ngắn mạch; máy cỡ nhỏ làm **rãnh chéo một bước răng** để làm yếu sóng điều hòa răng, trừ khử mômen phụ và giảm tạp âm `[1, tr. 227–228, 253–254]`.
 - **Khe hở không khí ($\delta$):** Đồng đều và rất nhỏ `δ = 0,2 ÷ 1,0 mm` `[1, tr. 228]` giúp giảm từ trở mạch từ, giảm dòng từ hóa $I_0$ và nâng cao $\cos\varphi$.
 - **So sánh mật độ công suất với ĐC 3 pha cùng kích thước `[1, tr. 319]`:** Đạt tối đa `70%` về lý thuyết và `40 ÷ 50%` trong thực tế (trừ loại điện dung).
 
@@ -28,8 +28,9 @@
 2. **Hệ số trượt và tần số rôto hai nhánh `[1, CT (21-1)–(21-2), tr. 320]`:**
    $$s_A = s = \frac{n_1 - n}{n_1}, \qquad s_B = 2 - s, \qquad f_{2A} = s f_1, \qquad f_{2B} = (2 - s) f_1$$
 3. **Tại sao không tự khởi động?** Khi $n = 0$ ($s = 1$), $s_A = s_B = 1 \Rightarrow M_A(1) = M_B(1) \Rightarrow M = M_A - M_B = 0$.
-4. **Điều kiện tạo từ trường quay tròn lý tưởng (`F_2 = 0`) `[2, tr. 18–20]`:**
-   $$I_A k_{dqA} W_A = I_B k_{dqB} W_B, \qquad \theta = \beta = 90^\circ$$
+4. **Biên độ sóng thuận/ngược & Điều kiện tạo từ trường quay tròn lý tưởng (`F_2 = 0`) `[1, tr. 171]`, `[2, tr. 18–20]`:**
+   $$F_1 = \frac{1}{2}\sqrt{F_A^2 + F_B^2 + 2 F_A F_B \cos(\theta - \beta)}, \qquad F_2 = \frac{1}{2}\sqrt{F_A^2 + F_B^2 + 2 F_A F_B \cos(\theta + \beta)}$$
+   $$F_2 = 0 \iff I_A k_{dqA} W_A = I_B k_{dqB} W_B \quad \text{và} \quad \theta + \beta = 180^\circ \; (\theta = \beta = 90^\circ)$$
    Hệ phương trình chọn phần tử dịch pha $Z_C = r_C + jx_C$ `[2, tr. 20, slide 39]`:
    $$\begin{cases} \alpha k^2 r_{A1} + \alpha r_C - k x_{A1} = 0 \\ \alpha k^2 x_{A1} + \alpha x_C + k r_{A1} = 0 \end{cases} \implies x_C = -k^2 x_{A1} - \frac{k}{\alpha} r_{A1} < 0 \quad (\text{bắt buộc dùng tụ điện } C)$$
 
@@ -39,11 +40,11 @@
 
 | Loại động cơ IM 1 pha | Công tắc ly tâm (CTLT) | Mômen mở máy $M_{\text{kđ}}$ `[2, tr. 21–23]` | Đặc điểm & Ứng dụng |
 | :--- | :--- | :--- | :--- |
-| **1. Pha điện trở ($R_k$)** | Ngắt ở `75 ÷ 80%` $n_1$ | `≈ 150 ÷ 170%` $M_{\text{đm}}$ | Kết cấu đơn giản, dòng mở máy lớn; quạt nhỏ, máy mài |
-| **2. Tụ khởi động (CS)** | Ngắt ở `75 ÷ 80%` $n_1$ | **`≈ 340 ÷ 350%` $M_{\text{đm}}$** | Mômen mở máy rất lớn; máy nén khí, bơm piston |
-| **3. Tụ thường trực (PSC)** | **Không CTLT** | `≈ 55 ÷ 60%` $M_{\text{đm}}$ | Chạy êm, bền, $\cos\varphi$ cao; quạt dân dụng, bơm nhỏ |
-| **4. Tụ kép (CSR)** | Ngắt $C_k$, giữ $C_{lv}$ | `≈ 190 ÷ 200%` $M_{\text{đm}}$ | **Chất lượng tổng hợp cao nhất**; điều hòa, máy nén lạnh |
-| **5. Vòng ngắn mạch ($F$)** | **Không CTLT** | `≈ 30 ÷ 40%` $M_{\text{đm}}$ | Rẻ & bền nhất, không đảo chiều điện được; quạt mini |
+| **1. Pha điện trở ($R_k$)** | Ngắt ở `75 ÷ 80%` $n_1$ | `≈ 150 ÷ 170%` $M_{\text{đm}}$ | Kết cấu đơn giản, không dùng tụ; xác lập chạy dây quấn chính `[1, tr. 324]` |
+| **2. Tụ khởi động (CS)** | Ngắt ở `75 ÷ 80%` $n_1$ | **`≈ 340 ÷ 350%` $M_{\text{đm}}$** | Mômen mở máy lớn nhất nhờ lệch pha gần $90^\circ$; tải mở máy nặng `[1, tr. 324]` |
+| **3. Tụ thường trực (PSC)** | **Không CTLT** | `≈ 55 ÷ 60%` $M_{\text{đm}}$ | Từ trường gần tròn, $\eta$ & $\cos\varphi$ cao, độ tin cậy cơ khí cao; quạt gió `[1, tr. 324]` |
+| **4. Tụ kép (CSR)** | Ngắt $C_k$, giữ $C_{lv}$ | `≈ 190 ÷ 200%` $M_{\text{đm}}$ (đỉnh `240%`) | **Chất lượng tổng hợp cao nhất** ($M_{\text{kđ}}$ lớn + $\eta, \cos\varphi$ cao); tủ lạnh, tải nặng `[1, tr. 324]` |
+| **5. Vòng ngắn mạch ($F$)** | **Không CTLT** | `≈ 35 ÷ 40%` $M_{\text{đm}}$ | Đơn giản nhất, tổn hao vòng $F$ lớn, không đảo chiều điện được; tải không tải/nhẹ `[1, tr. 325]` |
 
 - **Điều chỉnh tốc độ bằng điện áp Stato `[1, Hình 19-14 & 19-15, CT (19-10), tr. 297]`:**
   $$M = x^2 M_{\text{đm}}, \qquad n = n_1\left(1 - \frac{s}{x^2}\right) \quad \left(x = \frac{U_1}{U_{\text{đm}}}\right)$$
