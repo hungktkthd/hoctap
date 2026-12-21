@@ -21,7 +21,7 @@ namespace HaUIThesis
             if (!File.Exists(docxPath)) { err("File not found: " + docxPath); return 1; }
 
             var entries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            string docXmlStr = null, relsXmlStr = null, stylesXmlStr = null, settingsXmlStr = null;
+            string docXmlStr = null, relsXmlStr = null, settingsXmlStr = null;
 
             using (var zip = ZipFile.OpenRead(docxPath))
             {
@@ -33,18 +33,10 @@ namespace HaUIThesis
                         using (var sr = new StreamReader(e.Open(), Encoding.UTF8))
                         {
                             string xml = sr.ReadToEnd();
-                            try
-                            {
-                                var xd = new XmlDocument();
-                                xd.LoadXml(xml);
-                            }
-                            catch (Exception ex)
-                            {
-                                err("Malformed XML in " + e.FullName + ": " + ex.Message);
-                            }
+                            try { var xd = new XmlDocument(); xd.LoadXml(xml); }
+                            catch (Exception ex) { err("Malformed XML in " + e.FullName + ": " + ex.Message); }
                             if (e.FullName == "word/document.xml") docXmlStr = xml;
                             if (e.FullName == "word/_rels/document.xml.rels") relsXmlStr = xml;
-                            if (e.FullName == "word/styles.xml") stylesXmlStr = xml;
                             if (e.FullName == "word/settings.xml") settingsXmlStr = xml;
                         }
                     }
@@ -52,7 +44,6 @@ namespace HaUIThesis
             }
             ok("ZIP package opened: " + entries.Count + " entries, all XML parts well-formed.");
 
-            // 1. Verify Relationships
             var relsDoc = new XmlDocument();
             relsDoc.LoadXml(relsXmlStr);
             var relMap = new Dictionary<string, string>();
@@ -67,7 +58,6 @@ namespace HaUIThesis
             }
             ok("Verified " + relMap.Count + " document relationships (0 broken).");
 
-            // Parse document.xml
             var doc = new XmlDocument();
             doc.LoadXml(docXmlStr);
             var nsm = new XmlNamespaceManager(doc.NameTable);
@@ -92,32 +82,38 @@ namespace HaUIThesis
                 if (cx > 5580000) err("Image width exceeds A4 HaUI printable width 15.5 cm: " + (cx / 360000.0).ToString("0.00") + " cm");
                 if (cx <= 0 || cy <= 0) err("Invalid image extent: " + cx + "x" + cy);
             }
-            ok("Verified " + blips.Count + " embedded figures, all within A4 HaUI printable width (<= 15.5 cm).");
+            ok("Verified " + blips.Count + " embedded images (1 official HaUI cover logo + " + (blips.Count - 1) + " original textbook figures), all within <= 15.5 cm.");
 
-            // 3. Verify HaUI Sections & Margins
+            // 3. Verify Exact 2-Section HaUI Course Essay Structure (matching both sample files!)
             var sectPrs = doc.SelectNodes("//w:sectPr", nsm);
-            if (sectPrs.Count != 3) err("Expected 3 Word sections (Cover, Front, Main), found: " + sectPrs.Count);
+            if (sectPrs.Count != 2) err("Expected 2 Word sections (Cover + Continuous Content), found: " + sectPrs.Count);
             else
             {
-                for (int s = 0; s < 3; s++)
+                for (int s = 0; s < 2; s++)
                 {
                     var pgSz = sectPrs[s].SelectSingleNode("w:pgSz", nsm);
                     var pgMar = sectPrs[s].SelectSingleNode("w:pgMar", nsm);
                     if (pgSz.Attributes["w:w"].Value != "11906" || pgSz.Attributes["w:h"].Value != "16838")
                         err("Section " + (s + 1) + " is not A4 (11906x16838)");
-                    if (s >= 1)
+                    if (s == 0)
                     {
-                        if (pgMar.Attributes["w:top"].Value != "1984" || pgMar.Attributes["w:bottom"].Value != "1701" ||
-                            pgMar.Attributes["w:left"].Value != "1984" || pgMar.Attributes["w:right"].Value != "1134")
-                            err("Section " + (s + 1) + " margins do not match HaUI 3.5/3.0/3.5/2.0 cm");
+                        if (pgMar.Attributes["w:top"].Value != "1134" || pgMar.Attributes["w:bottom"].Value != "1134" ||
+                            pgMar.Attributes["w:left"].Value != "1701" || pgMar.Attributes["w:right"].Value != "1134")
+                            err("Cover Section margins do not match HaUI sample template (2.0/2.0/3.0/2.0 cm)");
+                        if (sectPrs[0].SelectSingleNode("w:pgBorders", nsm) == null)
+                            err("Cover Section missing official HaUI thinThickSmallGap border");
+                    }
+                    else
+                    {
+                        if (pgMar.Attributes["w:top"].Value != "1418" || pgMar.Attributes["w:bottom"].Value != "1134" ||
+                            pgMar.Attributes["w:left"].Value != "1985" || pgMar.Attributes["w:right"].Value != "1134")
+                            err("Body Section margins do not match HaUI sample template (2.5/2.0/3.5/2.0 cm)");
+                        var num = sectPrs[1].SelectSingleNode("w:pgNumType", nsm);
+                        if (num == null || num.Attributes["w:fmt"].Value != "decimal" || num.Attributes["w:start"].Value != "2")
+                            err("Body Section missing decimal page numbering starting at 2");
                     }
                 }
-                var fmNum = sectPrs[1].SelectSingleNode("w:pgNumType", nsm);
-                var mainNum = sectPrs[2].SelectSingleNode("w:pgNumType", nsm);
-                if (fmNum == null || fmNum.Attributes["w:fmt"].Value != "lowerRoman") err("Section 2 missing lowerRoman page numbering");
-                if (mainNum == null || mainNum.Attributes["w:fmt"].Value != "decimal" || mainNum.Attributes["w:start"].Value != "1") err("Section 3 missing decimal page numbering starting at 1");
-                if (sectPrs[0].SelectSingleNode("w:pgBorders", nsm) == null) err("Section 1 missing HaUI cover page border");
-                ok("Verified 3 Word Sections: A4, HaUI margins (3.5/3.0/3.5/2.0 cm), Cover double border, lowerRoman front & decimal main page numbers.");
+                ok("Verified 2 Word Sections matching HaUI sample templates: Cover (2.0/2.0/3.0/2.0 cm + thinThickSmallGap border) & Body (2.5/2.0/3.5/2.0 cm, decimal start=2).");
             }
 
             // 4. Verify OMML Equations AND every equation carries a bibliography reference tag [1]-[4]
@@ -143,7 +139,7 @@ namespace HaUIThesis
             if (emptyMath > 0) err("Found " + emptyMath + " empty <m:oMath> elements");
             ok("Verified " + oMaths.Count + " native Word OMML <m:oMath> equations (0 empty, " + (oMaths.Count - missingRefTag) + "/" + oMaths.Count + " tagged with bibliography refs [1]-[4]).");
 
-            // 5. Verify Fonts & Forbidden Unicode Subscripts / Leaked Markup
+            // 5. Verify Fonts & Forbidden Unicode Subscripts / Leaked Markup / Zero PPT/GitHub jargon
             var rFonts = doc.SelectNodes("//w:rFonts", nsm);
             foreach (XmlNode rf in rFonts)
             {
@@ -172,10 +168,13 @@ namespace HaUIThesis
                     err("Leaked inline markup token in text: " + t);
                 }
             }
+            string allStr = fullText.ToString();
+            if (Regex.IsMatch(allStr, @"\b(PowerPoint|PPTX|github\.com|interactive_lab|sim1_two_revolving)\b", RegexOptions.IgnoreCase))
+                err("Essay still contains PPT/GitHub/repo references!");
             if (badSubCount == 0 && leakedMarkup == 0)
-                ok("Verified 100% Times New Roman (body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup.");
+                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 PPT/GitHub references.");
 
-            // 6. Verify HaUI Heading Hierarchy (>=2 siblings per parent, <=4 levels)
+            // 6. Verify Heading Hierarchy (>=2 siblings per parent)
             var h2Map = new Dictionary<string, int>();
             var h3Map = new Dictionary<string, int>();
             var paras = doc.SelectNodes("//w:p", nsm);
@@ -208,9 +207,9 @@ namespace HaUIThesis
                     }
                 }
             }
-            foreach (var kv in h2Map) if (kv.Value < 2) err("HaUI rule violation: Chapter " + kv.Key + " has only " + kv.Value + " H2 heading (<2)");
-            foreach (var kv in h3Map) if (kv.Value < 2) err("HaUI rule violation: Section " + kv.Key + " has only " + kv.Value + " H3 heading (<2)");
-            ok("Verified HaUI heading hierarchy: all " + h2Map.Count + " chapters & " + h3Map.Count + " H2 parents have >=2 sibling subheadings.");
+            foreach (var kv in h2Map) if (kv.Value < 2) err("Heading rule violation: Chapter " + kv.Key + " has only " + kv.Value + " H2 heading (<2)");
+            foreach (var kv in h3Map) if (kv.Value < 2) err("Heading rule violation: Section " + kv.Key + " has only " + kv.Value + " H3 heading (<2)");
+            ok("Verified heading hierarchy: all " + h2Map.Count + " chapters & " + h3Map.Count + " H2 parents have >=2 sibling subheadings.");
 
             // 7. Verify Tables & Figures are referenced in prose BEFORE appearing
             var figCaptions = new List<Tuple<int, string>>();
@@ -222,9 +221,9 @@ namespace HaUIThesis
             for (int i = mainStartIdx; i < bodyParagraphTexts.Count; i++)
             {
                 string t = bodyParagraphTexts[i];
-                var mf = Regex.Match(t, @"^(Hình \d+\.\d+)\.");
+                var mf = Regex.Match(t, @"^(Hình \d+\.\d+)[:.]");
                 if (mf.Success) figCaptions.Add(Tuple.Create(i, mf.Groups[1].Value));
-                var mt = Regex.Match(t, @"^(Bảng \d+\.\d+)\.");
+                var mt = Regex.Match(t, @"^(Bảng \d+\.\d+)[:.]");
                 if (mt.Success) tblCaptions.Add(Tuple.Create(i, mt.Groups[1].Value));
             }
             foreach (var fc in figCaptions)
@@ -243,17 +242,15 @@ namespace HaUIThesis
             }
             ok("Verified " + figCaptions.Count + " Figures & " + tblCaptions.Count + " Tables — ALL cited in prose before appearing.");
 
-            // 8. Bi-directional Reference Check [1]..[4] (isolate TÀI LIỆU THAM KHẢO even when PHỤ LỤC follows!)
-            string allStr = fullText.ToString();
+            // 8. Bi-directional Reference Check [1]..[4]
             int refIdx = allStr.LastIndexOf("TÀI LIỆU THAM KHẢO");
-            int appIdx = refIdx > 0 ? allStr.IndexOf("PHỤ LỤC", refIdx) : -1;
-            string refsBlock = refIdx > 0 ? (appIdx > refIdx ? allStr.Substring(refIdx, appIdx - refIdx) : allStr.Substring(refIdx)) : "";
-            string bodyAndApp = refIdx > 0 ? (allStr.Substring(0, refIdx) + (appIdx > refIdx ? " " + allStr.Substring(appIdx) : "")) : allStr;
+            string refsBlock = refIdx > 0 ? allStr.Substring(refIdx) : "";
+            string bodyOnly = refIdx > 0 ? allStr.Substring(0, refIdx) : allStr;
             var definedRefs = new HashSet<int>();
             foreach (Match m in Regex.Matches(refsBlock, @"\[(\d+)\]")) definedRefs.Add(int.Parse(m.Groups[1].Value));
             var citedRefs = new HashSet<int>();
-            foreach (Match m in Regex.Matches(bodyAndApp, @"\[(\d+)(?:,\s*[^\]]+)?\]")) citedRefs.Add(int.Parse(m.Groups[1].Value));
-            foreach (Match m in Regex.Matches(bodyAndApp, @"\[(\d+)\]–\[(\d+)\]"))
+            foreach (Match m in Regex.Matches(bodyOnly, @"\[(\d+)(?:,\s*[^\]]+)?\]")) citedRefs.Add(int.Parse(m.Groups[1].Value));
+            foreach (Match m in Regex.Matches(bodyOnly, @"\[(\d+)\]–\[(\d+)\]"))
             {
                 int a = int.Parse(m.Groups[1].Value), b2 = int.Parse(m.Groups[2].Value);
                 for (int k = a; k <= b2; k++) citedRefs.Add(k);

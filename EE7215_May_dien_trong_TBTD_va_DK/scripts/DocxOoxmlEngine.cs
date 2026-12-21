@@ -15,20 +15,19 @@ namespace HaUIThesis
         public int Level; // 0=Front/Unnumbered H1, 1=Chapter H1, 2=H2, 3=H3
         public string BookmarkId;
         public string Title;
-        public string SectionKind; // "front" or "main"
         public string PageStr;
     }
 
     public class CaptionEntry
     {
-        public string Kind; // "Bảng" or "Hình"
-        public string Label; // e.g. "Bảng 1.1."
+        public string Kind;  // "Bảng" or "Hình"
+        public string Label; // e.g. "Bảng 1.1:" or "Hình 1.1:"
         public string Title;
         public string BookmarkId;
         public string PageStr;
     }
 
-    // Native OOXML OMML + synchronized HTML Math representation
+    // Native OOXML OMML + synchronized HTML Math representation (14pt Cambria Math / Times New Roman)
     public class MathExpr
     {
         public string Omml;
@@ -46,21 +45,21 @@ namespace HaUIThesis
         public static MathExpr Var(string s)
         {
             string e = Esc(s);
-            string omml = "<m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\" w:cs=\"Cambria Math\"/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/></w:rPr><m:t>" + e + "</m:t></m:r>";
+            string omml = "<m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\" w:cs=\"Cambria Math\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr><m:t>" + e + "</m:t></m:r>";
             return new MathExpr(omml, "<i>" + e + "</i>");
         }
 
         public static MathExpr Txt(string s)
         {
             string e = Esc(s);
-            string omml = "<m:r><m:rPr><m:nor/></m:rPr><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\" w:cs=\"Cambria Math\"/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/></w:rPr><m:t xml:space=\"preserve\">" + e + "</m:t></m:r>";
+            string omml = "<m:r><m:rPr><m:nor/></m:rPr><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\" w:cs=\"Cambria Math\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr><m:t xml:space=\"preserve\">" + e + "</m:t></m:r>";
             return new MathExpr(omml, "<span class=\"mn\">" + e + "</span>");
         }
 
         public static MathExpr Op(string s)
         {
             string e = Esc(s);
-            string omml = "<m:r><m:rPr><m:sty m:val=\"p\"/></m:rPr><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\" w:cs=\"Cambria Math\"/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/></w:rPr><m:t xml:space=\"preserve\">" + e + "</m:t></m:r>";
+            string omml = "<m:r><m:rPr><m:sty m:val=\"p\"/></m:rPr><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\" w:cs=\"Cambria Math\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr><m:t xml:space=\"preserve\">" + e + "</m:t></m:r>";
             string h = e;
             if (s == "=" || s == "+" || s == "−" || s == "-" || s == ">" || s == "<" || s == "≈" || s == "⇒" || s == "⇔" || s == "≤" || s == "≥" || s == "≫" || s == "∝" || s == "÷")
                 h = " " + e + " ";
@@ -95,7 +94,6 @@ namespace HaUIThesis
 
         public static MathExpr Dot(MathExpr b)
         {
-            // Native Word OMML accent U+0307 / U+02D9 dot above
             string omml = "<m:acc><m:accPr><m:chr m:val=\"\u02D9\"/></m:accPr><m:e>" + b.Omml + "</m:e></m:acc>";
             return new MathExpr(omml, "<span class=\"mdot\">" + b.Html + "</span>");
         }
@@ -150,7 +148,6 @@ namespace HaUIThesis
             return new MathExpr(sbO.ToString(), sbH.ToString());
         }
 
-        // Convenience shorthands — clean SubSup alignment for primed phasors!
         public static MathExpr DotSub(string ch, string sub, bool prime = false, bool subRoman = false)
         {
             if (prime)
@@ -176,10 +173,6 @@ namespace HaUIThesis
 
     public class HaUIDocxBuilder
     {
-        const string W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-        const string R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-        const string M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math";
-
         readonly StringBuilder _docBody = new StringBuilder();
         readonly StringBuilder _htmlBody = new StringBuilder();
         readonly List<Tuple<string, string>> _media = new List<Tuple<string, string>>(); // (relId, fullPath)
@@ -191,10 +184,8 @@ namespace HaUIThesis
         int _nextBookmarkId = 1;
         int _nextPicId = 1;
         int _nextRelId = 10;
-        string _currentSection = "cover"; // cover | front | main
         bool _inHtmlSection = false;
 
-        // Placeholders in _docBody & _htmlBody so TOC/LOT/LOF can be rendered at exact position AFTER whole document is built!
         const string PLACEHOLDER_TOC_DOC = "<!--__TOC_PLACEHOLDER__-->";
         const string PLACEHOLDER_LOT_DOC = "<!--__LOT_PLACEHOLDER__-->";
         const string PLACEHOLDER_LOF_DOC = "<!--__LOF_PLACEHOLDER__-->";
@@ -289,7 +280,6 @@ namespace HaUIThesis
                         flush();
                         string subTxt = text.Substring(i + 2, close - i - 2);
                         string vMode = (text[i] == '_') ? "sub" : "sup";
-                        // Parse nested ~var~ italic runs cleanly inside subscript/superscript!
                         int j = 0;
                         while (j < subTxt.Length)
                         {
@@ -325,7 +315,6 @@ namespace HaUIThesis
             htmlOut = sbH.ToString();
         }
 
-        // ---- SECTION BREAKS ----
         void OpenHtmlSection(string cssClass)
         {
             if (_inHtmlSection) _htmlBody.Append("</div>\n");
@@ -333,43 +322,124 @@ namespace HaUIThesis
             _inHtmlSection = true;
         }
 
-        public void StartCoverSection()
+        // ---- EXACT 2-SECTION HaUI COURSE ESSAY ARCHITECTURE (matching both sample files!) ----
+        // Section 1: Single Cover Page with official HaUI Logo & thinThickSmallGap border, unnumbered.
+        // Section 2: All content starting on Page 2 (continuous Arabic numbering centered at TOP).
+        public void BuildSingleCoverPage(string logoFullPath)
         {
-            _currentSection = "cover";
             OpenHtmlSection("sec-cover");
-        }
+            _htmlBody.Append("<div class=\"cover-frame\">\n");
 
-        // Section 1 -> Section 2 (Cover -> Front Matter, Roman numerals i, ii, iii...)
-        public void EndCoverStartFrontMatter()
-        {
-            // Zero-height section-break carrier paragraph so it NEVER creates a stray blank page
+            Action<string, int, bool, bool, int, int> cp = (txt, pt, bold, italic, bef, aft) =>
+            {
+                string wRuns, hTxt;
+                ParseInline(txt, pt * 2, bold, italic, "000000", out wRuns, out hTxt);
+                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"").Append(bef).Append("\" w:after=\"").Append(aft)
+                    .Append("\" w:line=\"288\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>").Append(wRuns).Append("</w:p>\n");
+                _htmlBody.Append("<p class=\"cp").Append(bold ? " b" : "").Append(italic ? " i" : "")
+                    .Append("\" style=\"font-size:").Append(pt).Append("pt;margin-top:").Append(Math.Round(bef / 20.0, 1).ToString(CultureInfo.InvariantCulture))
+                    .Append("pt;margin-bottom:").Append(Math.Round(aft / 20.0, 1).ToString(CultureInfo.InvariantCulture)).Append("pt;\">")
+                    .Append(hTxt).Append("</p>\n");
+            };
+
+            cp("BỘ CÔNG THƯƠNG", 14, false, false, 180, 40);
+            cp("ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI", 14, true, false, 0, 260);
+
+            // Embed official HaUI Yellow Logo centered (exact 3.65 cm square badge matching both samples!)
+            string relId = "rIdImg" + (_nextRelId++);
+            _media.Add(Tuple.Create(relId, logoFullPath));
+            int pxW, pxH;
+            using (var img = Image.FromFile(logoFullPath)) { pxW = img.Width; pxH = img.Height; }
+            double aspect = (double)pxW / pxH;
+            double hCm = 3.70;
+            double wCm = hCm * aspect;
+            long cx = (long)Math.Round(wCm * 360000.0);
+            long cy = (long)Math.Round(hCm * 360000.0);
+            int picId = _nextPicId++;
+
+            _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"80\" w:after=\"360\" w:line=\"240\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
+            _docBody.Append("<w:r><w:drawing><wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\">");
+            _docBody.Append("<wp:extent cx=\"").Append(cx).Append("\" cy=\"").Append(cy).Append("\"/>");
+            _docBody.Append("<wp:effectExtent l=\"0\" t=\"0\" r=\"0\" b=\"0\"/>");
+            _docBody.Append("<wp:docPr id=\"").Append(picId).Append("\" name=\"HaUI_Logo\"/>");
+            _docBody.Append("<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" noChangeAspect=\"1\"/></wp:cNvGraphicFramePr>");
+            _docBody.Append("<a:graphic xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">");
+            _docBody.Append("<pic:pic xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:nvPicPr><pic:cNvPr id=\"").Append(picId).Append("\" name=\"haui_logo.png\"/><pic:cNvPicPr/></pic:nvPicPr>");
+            _docBody.Append("<pic:blipFill><a:blip r:embed=\"").Append(relId).Append("\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>");
+            _docBody.Append("<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"").Append(cx).Append("\" cy=\"").Append(cy).Append("\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr>");
+            _docBody.Append("</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>\n");
+
+            string logoUri = "file:///" + logoFullPath.Replace("\\", "/");
+            _htmlBody.Append("<div class=\"cover-logo\"><img src=\"").Append(logoUri)
+                .Append("\" style=\"width:").Append(wCm.ToString("0.00", CultureInfo.InvariantCulture))
+                .Append("cm;height:").Append(hCm.ToString("0.00", CultureInfo.InvariantCulture)).Append("cm;\"/></div>\n");
+
+            cp("BÀI TIỂU LUẬN", 20, true, false, 160, 140);
+            cp("HỌC PHẦN: MÁY ĐIỆN TRONG THIẾT BỊ TỰ ĐỘNG VÀ ĐIỀU KHIỂN", 14, true, false, 60, 320);
+            cp("ĐỀ TÀI", 14, true, false, 60, 120);
+            cp("NGHIÊN CỨU CHI TIẾT ĐỘNG CƠ KHÔNG ĐỒNG BỘ MỘT PHA", 15, true, false, 40, 40);
+            cp("(SINGLE-PHASE INDUCTION MOTOR — IM 1 PHA)", 13, true, false, 0, 560);
+
+            // Clean 4-column borderless metadata table matching Sample 1 & Sample 2 (colspan on rows without ID so IDs sit comfortably inside border!)
+            var rows = new List<string[]> {
+                new[] { "Giảng viên hướng dẫn", ":", "TS. Phí Hoàng Nhã", "" },
+                new[] { "Nhóm học viên thực hiện", ":", "Nghiêm Đức Bình", "–  2026700059" },
+                new[] { "", "", "Nguyễn Phi Hùng", "–  2026700235" },
+                new[] { "Lớp / Ngành đào tạo", ":", "Cao học Kỹ thuật điện (8520201)", "" }
+            };
+            int[] colW = { 3300, 300, 2650, 2350 }; // Total = 8600 twips (comfortably centered inside cover border!)
+            _docBody.Append("<w:tbl><w:tblPr><w:tblW w:w=\"8600\" w:type=\"dxa\"/><w:jc w:val=\"center\"/><w:tblBorders>");
+            foreach (var b in new[] { "top", "left", "bottom", "right", "insideH", "insideV" })
+                _docBody.Append("<w:").Append(b).Append(" w:val=\"none\" w:sz=\"0\" w:space=\"0\" w:color=\"auto\"/>");
+            _docBody.Append("</w:tblBorders></w:tblPr><w:tblGrid>");
+            foreach (int w in colW) _docBody.Append("<w:gridCol w:w=\"").Append(w).Append("\"/>");
+            _docBody.Append("</w:tblGrid>");
+
+            _htmlBody.Append("<table class=\"cover-meta\">\n");
+            foreach (var r in rows)
+            {
+                bool spanRight = string.IsNullOrEmpty(r[3]);
+                _docBody.Append("<w:tr>");
+                _htmlBody.Append("<tr>");
+                for (int c = 0; c < (spanRight ? 3 : 4); c++)
+                {
+                    int wCell = (spanRight && c == 2) ? (colW[2] + colW[3]) : colW[c];
+                    string wTxt, hTxt;
+                    ParseInline(r[c], 27, true, false, "000000", out wTxt, out hTxt);
+                    _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"").Append(wCell).Append("\" w:type=\"dxa\"/>");
+                    if (spanRight && c == 2) _docBody.Append("<w:gridSpan w:val=\"2\"/>");
+                    _docBody.Append("</w:tcPr><w:p><w:pPr><w:spacing w:before=\"50\" w:after=\"50\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>")
+                        .Append(wTxt).Append("</w:p></w:tc>");
+                    string cls = (c == 0) ? "cm-l" : (c == 1 ? "cm-c" : (c == 2 ? "cm-n" : "cm-id"));
+                    _htmlBody.Append("<td class=\"").Append(cls).Append("\"").Append((spanRight && c == 2) ? " colspan=\"2\"" : "").Append(">").Append(hTxt).Append("</td>");
+                }
+                _docBody.Append("</w:tr>");
+                _htmlBody.Append("</tr>\n");
+            }
+            _docBody.Append("</w:tbl>\n");
+            _htmlBody.Append("</table>\n");
+
+            // Bottom city/year strictly on Page 1
+            string wBot, hBot;
+            ParseInline("Hà Nội, 2026", 28, true, false, "000000", out wBot, out hBot);
+            _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"1680\" w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>")
+                .Append(wBot).Append("</w:p>\n");
+            _htmlBody.Append("<p class=\"cp b cover-bottom\" style=\"font-size:14pt;\">").Append(hBot).Append("</p>\n");
+            _htmlBody.Append("</div>\n");
+
+            // Zero-height section-break carrier paragraph closing Section 1 (Cover) with exact Sample 1/2 border & margins
             _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" w:lineRule=\"exact\"/><w:rPr><w:sz w:val=\"2\"/></w:rPr><w:sectPr>");
             _docBody.Append("<w:headerReference w:type=\"default\" r:id=\"rIdHdr1\"/>");
             _docBody.Append("<w:pgSz w:w=\"11906\" w:h=\"16838\"/>");
-            _docBody.Append("<w:pgMar w:top=\"1417\" w:right=\"1134\" w:bottom=\"1417\" w:left=\"1984\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/>");
-            _docBody.Append("<w:pgBorders w:offsetFrom=\"text\">");
-            _docBody.Append("<w:top w:val=\"double\" w:sz=\"12\" w:space=\"20\" w:color=\"000000\"/>");
-            _docBody.Append("<w:left w:val=\"double\" w:sz=\"12\" w:space=\"24\" w:color=\"000000\"/>");
-            _docBody.Append("<w:bottom w:val=\"double\" w:sz=\"12\" w:space=\"20\" w:color=\"000000\"/>");
-            _docBody.Append("<w:right w:val=\"double\" w:sz=\"12\" w:space=\"24\" w:color=\"000000\"/>");
+            _docBody.Append("<w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1701\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/>");
+            _docBody.Append("<w:pgBorders>");
+            _docBody.Append("<w:top w:val=\"thinThickSmallGap\" w:sz=\"24\" w:space=\"1\" w:color=\"000000\"/>");
+            _docBody.Append("<w:left w:val=\"thinThickSmallGap\" w:sz=\"24\" w:space=\"4\" w:color=\"000000\"/>");
+            _docBody.Append("<w:bottom w:val=\"thickThinSmallGap\" w:sz=\"24\" w:space=\"1\" w:color=\"000000\"/>");
+            _docBody.Append("<w:right w:val=\"thickThinSmallGap\" w:sz=\"24\" w:space=\"4\" w:color=\"000000\"/>");
             _docBody.Append("</w:pgBorders>");
             _docBody.Append("</w:sectPr></w:pPr></w:p>\n");
 
-            _currentSection = "front";
-            OpenHtmlSection("sec-front");
-        }
-
-        // Section 2 -> Section 3 (Front Matter -> Main Body, Arabic numerals 1, 2, 3...)
-        public void EndFrontMatterStartMainBody()
-        {
-            _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" w:lineRule=\"exact\"/><w:rPr><w:sz w:val=\"2\"/></w:rPr><w:sectPr>");
-            _docBody.Append("<w:headerReference w:type=\"default\" r:id=\"rIdHdr2\"/>");
-            _docBody.Append("<w:pgSz w:w=\"11906\" w:h=\"16838\"/>");
-            _docBody.Append("<w:pgMar w:top=\"1984\" w:right=\"1134\" w:bottom=\"1701\" w:left=\"1984\" w:header=\"851\" w:footer=\"851\" w:gutter=\"0\"/>");
-            _docBody.Append("<w:pgNumType w:fmt=\"lowerRoman\" w:start=\"1\"/>");
-            _docBody.Append("</w:sectPr></w:pPr></w:p>\n");
-
-            _currentSection = "main";
             OpenHtmlSection("sec-main");
         }
 
@@ -379,98 +449,19 @@ namespace HaUIThesis
             _htmlBody.Append("<div class=\"page-break\"></div>\n");
         }
 
-        // ---- COVER PAGE HELPERS ----
-        public void CoverPage(bool isInnerCover)
-        {
-            if (isInnerCover) PageBreak();
-
-            _htmlBody.Append("<div class=\"cover-frame\">\n");
-
-            Action<string, int, bool, bool, int, int> cp = (txt, pt, bold, italic, bef, aft) =>
-            {
-                string wRuns, hTxt;
-                ParseInline(txt, pt * 2, bold, italic, "000000", out wRuns, out hTxt);
-                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"").Append(bef).Append("\" w:after=\"").Append(aft)
-                    .Append("\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>")
-                    .Append(wRuns).Append("</w:p>\n");
-                string cls = "cp" + (bold ? " b" : "") + (italic ? " i" : "");
-                _htmlBody.Append("<p class=\"").Append(cls).Append("\" style=\"font-size:").Append(pt)
-                    .Append("pt;margin-top:").Append(Math.Round(bef / 20.0, 1).ToString(CultureInfo.InvariantCulture))
-                    .Append("pt;margin-bottom:").Append(Math.Round(aft / 20.0, 1).ToString(CultureInfo.InvariantCulture))
-                    .Append("pt;\">").Append(hTxt).Append("</p>\n");
-            };
-
-            cp("BỘ CÔNG THƯƠNG", 14, true, false, 120, 40);
-            cp("TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI", 15, true, false, 0, 40);
-            if (isInnerCover)
-            {
-                cp("KHOA ĐIỆN (TRƯỜNG ĐIỆN – ĐIỆN TỬ)", 13, true, false, 0, 40);
-            }
-            cp("⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯", 12, false, false, 0, isInnerCover ? 340 : 480);
-
-            cp("TIỂU LUẬN HỌC PHẦN", 18, true, false, 0, 80);
-            cp("CHƯƠNG TRÌNH ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ", 14, true, false, 0, 140);
-            cp("Học phần: Máy điện trong thiết bị tự động và điều khiển (EE7215)", 13, false, true, 0, isInnerCover ? 360 : 480);
-
-            cp("ĐỀ TÀI:", 14, true, false, 0, 100);
-            cp("NGHIÊN CỨU CHI TIẾT ĐỘNG CƠ KHÔNG ĐỒNG BỘ MỘT PHA", 18, true, false, 0, 80);
-            cp("(SINGLE-PHASE INDUCTION MOTOR — IM 1 PHA)", 14, true, false, 0, isInnerCover ? 420 : 540);
-
-            // Metadata block table (borderless, crisp 2-column alignment — HaUI Master's standard)
-            var rows = new List<Tuple<string, string>>();
-            rows.Add(Tuple.Create("Ngành đào tạo:", "Kỹ thuật điện"));
-            rows.Add(Tuple.Create("Mã ngành:", "8520201"));
-            rows.Add(Tuple.Create("Nhóm thực hiện:", "Nhóm 5"));
-            rows.Add(Tuple.Create("Học viên thực hiện:", "Nghiêm Đức Bình"));
-            rows.Add(Tuple.Create("", "Nguyễn Phi Hùng"));
-            if (isInnerCover)
-            {
-                rows.Add(Tuple.Create("Giảng viên hướng dẫn:", "TS. Phí Hoàng Nhã"));
-            }
-
-            _docBody.Append("<w:tbl><w:tblPr><w:tblW w:w=\"7800\" w:type=\"dxa\"/><w:jc w:val=\"center\"/><w:tblBorders>");
-            foreach (var b in new[] { "top", "left", "bottom", "right", "insideH", "insideV" })
-                _docBody.Append("<w:").Append(b).Append(" w:val=\"none\" w:sz=\"0\" w:space=\"0\" w:color=\"auto\"/>");
-            _docBody.Append("</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w=\"3650\"/><w:gridCol w:w=\"4150\"/></w:tblGrid>");
-            _htmlBody.Append("<table class=\"cover-meta\">");
-
-            foreach (var r in rows)
-            {
-                string wL, hL, wR, hR;
-                ParseInline(r.Item1, 28, true, false, "000000", out wL, out hL);
-                ParseInline(r.Item2, 28, r.Item1.Contains("Giảng viên") || r.Item1.Contains("Ngành"), false, "000000", out wR, out hR);
-                _docBody.Append("<w:tr><w:trPr><w:cantSplit/></w:trPr>");
-                _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"3650\" w:type=\"dxa\"/></w:tcPr><w:p><w:pPr><w:spacing w:before=\"50\" w:after=\"70\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr>").Append(wL).Append("</w:p></w:tc>");
-                _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"4150\" w:type=\"dxa\"/></w:tcPr><w:p><w:pPr><w:spacing w:before=\"50\" w:after=\"70\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr>").Append(wR).Append("</w:p></w:tc>");
-                _docBody.Append("</w:tr>");
-                _htmlBody.Append("<tr><td class=\"cm-l\">").Append(hL).Append("</td><td class=\"cm-r\">").Append(hR).Append("</td></tr>");
-            }
-            _docBody.Append("</w:tbl>\n");
-            _htmlBody.Append("</table>\n");
-
-            // Anchor "HÀ NỘI, NĂM 2026" cleanly near bottom of cover page
-            string wLoc, hLoc;
-            ParseInline("HÀ NỘI, NĂM 2026", 28, true, false, "000000", out wLoc, out hLoc);
-            int locBefore = isInnerCover ? 2200 : 2850;
-            _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"").Append(locBefore).Append("\" w:after=\"40\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>")
-                .Append(wLoc).Append("</w:p>\n");
-            _htmlBody.Append("<p class=\"cp b cover-bottom\" style=\"font-size:14pt;\">").Append(hLoc).Append("</p>\n");
-            _htmlBody.Append("</div>\n");
-        }
-
-        // ---- HEADINGS ----
+        // ---- HEADINGS (Exact Sample 1 & Sample 2 sizes: H1=16pt Bold Uppercase Centered, H2=14pt Bold, H3=14pt Bold Italic) ----
         public void AddFrontTitle(string title, bool pageBreakBefore = true, bool includeInToc = true)
         {
             string bm = "_Toc_" + (_nextBookmarkId++);
             int bmNum = _nextBookmarkId;
             if (includeInToc)
-                TocEntries.Add(new TocEntry { Level = 0, BookmarkId = bm, Title = title, SectionKind = _currentSection });
+                TocEntries.Add(new TocEntry { Level = 0, BookmarkId = bm, Title = title });
 
             string wRuns, hTxt;
-            ParseInline(title, 30, true, false, "000000", out wRuns, out hTxt);
+            ParseInline(title, 32, true, false, "000000", out wRuns, out hTxt);
             _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/>");
             if (pageBreakBefore) _docBody.Append("<w:pageBreakBefore/>");
-            _docBody.Append("<w:keepNext/><w:spacing w:before=\"0\" w:after=\"240\" w:line=\"360\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
+            _docBody.Append("<w:keepNext/><w:spacing w:before=\"0\" w:after=\"200\" w:line=\"320\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
             _docBody.Append("<w:bookmarkStart w:id=\"").Append(bmNum).Append("\" w:name=\"").Append(bm).Append("\"/>");
             _docBody.Append(wRuns);
             _docBody.Append("<w:bookmarkEnd w:id=\"").Append(bmNum).Append("\"/></w:p>\n");
@@ -478,17 +469,17 @@ namespace HaUIThesis
             _htmlBody.Append("<h1 class=\"h1-center").Append(pageBreakBefore ? " pb-before" : "").Append("\" data-bm=\"").Append(bm).Append("\">").Append(hTxt).Append("</h1>\n");
         }
 
-        public void AddChapter(string chapterTitle, bool pageBreakBefore = true)
+        public void AddChapter(string title, bool pageBreakBefore = true)
         {
             string bm = "_Toc_" + (_nextBookmarkId++);
             int bmNum = _nextBookmarkId;
-            TocEntries.Add(new TocEntry { Level = 1, BookmarkId = bm, Title = chapterTitle, SectionKind = _currentSection });
+            TocEntries.Add(new TocEntry { Level = 1, BookmarkId = bm, Title = title });
 
             string wRuns, hTxt;
-            ParseInline(chapterTitle, 30, true, false, "000000", out wRuns, out hTxt);
+            ParseInline(title, 32, true, false, "000000", out wRuns, out hTxt);
             _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/>");
             if (pageBreakBefore) _docBody.Append("<w:pageBreakBefore/>");
-            _docBody.Append("<w:keepNext/><w:spacing w:before=\"0\" w:after=\"240\" w:line=\"360\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
+            _docBody.Append("<w:keepNext/><w:spacing w:before=\"0\" w:after=\"200\" w:line=\"320\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
             _docBody.Append("<w:bookmarkStart w:id=\"").Append(bmNum).Append("\" w:name=\"").Append(bm).Append("\"/>");
             _docBody.Append(wRuns);
             _docBody.Append("<w:bookmarkEnd w:id=\"").Append(bmNum).Append("\"/></w:p>\n");
@@ -500,11 +491,11 @@ namespace HaUIThesis
         {
             string bm = "_Toc_" + (_nextBookmarkId++);
             int bmNum = _nextBookmarkId;
-            TocEntries.Add(new TocEntry { Level = 2, BookmarkId = bm, Title = title, SectionKind = _currentSection });
+            TocEntries.Add(new TocEntry { Level = 2, BookmarkId = bm, Title = title });
 
             string wRuns, hTxt;
             ParseInline(title, 28, true, false, "000000", out wRuns, out hTxt);
-            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Heading2\"/><w:keepNext/><w:spacing w:before=\"200\" w:after=\"100\" w:line=\"360\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>");
+            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Heading2\"/><w:keepNext/><w:spacing w:before=\"180\" w:after=\"80\" w:line=\"320\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>");
             _docBody.Append("<w:bookmarkStart w:id=\"").Append(bmNum).Append("\" w:name=\"").Append(bm).Append("\"/>");
             _docBody.Append(wRuns);
             _docBody.Append("<w:bookmarkEnd w:id=\"").Append(bmNum).Append("\"/></w:p>\n");
@@ -512,15 +503,16 @@ namespace HaUIThesis
             _htmlBody.Append("<h2 class=\"h2\" data-bm=\"").Append(bm).Append("\">").Append(hTxt).Append("</h2>\n");
         }
 
+        // Heading 3: 14pt Bold Italic (matching BOTH Sample 1 & Sample 2!)
         public void AddH3(string title)
         {
             string bm = "_Toc_" + (_nextBookmarkId++);
             int bmNum = _nextBookmarkId;
-            TocEntries.Add(new TocEntry { Level = 3, BookmarkId = bm, Title = title, SectionKind = _currentSection });
+            TocEntries.Add(new TocEntry { Level = 3, BookmarkId = bm, Title = title });
 
             string wRuns, hTxt;
-            ParseInline(title, 26, true, false, "000000", out wRuns, out hTxt);
-            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Heading3\"/><w:keepNext/><w:spacing w:before=\"160\" w:after=\"80\" w:line=\"360\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>");
+            ParseInline(title, 28, true, true, "000000", out wRuns, out hTxt);
+            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Heading3\"/><w:keepNext/><w:spacing w:before=\"140\" w:after=\"60\" w:line=\"320\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>");
             _docBody.Append("<w:bookmarkStart w:id=\"").Append(bmNum).Append("\" w:name=\"").Append(bm).Append("\"/>");
             _docBody.Append(wRuns);
             _docBody.Append("<w:bookmarkEnd w:id=\"").Append(bmNum).Append("\"/></w:p>\n");
@@ -528,29 +520,40 @@ namespace HaUIThesis
             _htmlBody.Append("<h3 class=\"h3\" data-bm=\"").Append(bm).Append("\">").Append(hTxt).Append("</h3>\n");
         }
 
-        // ---- BODY PARAGRAPHS & BULLETS ----
-        public void AddPara(string text, bool firstLineIndent = true, bool keepNext = false, string align = "both", int afterTwips = 120)
+        // Lettered sub-heading like Sample 1: "a) Lớp cảm nhận..." (14pt Italic, indented 0.75cm, not in TOC)
+        public void AddSubItemHeading(string title)
         {
             string wRuns, hTxt;
-            ParseInline(text, 26, false, false, "000000", out wRuns, out hTxt);
+            ParseInline(title, 28, false, true, "000000", out wRuns, out hTxt);
+            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Normal\"/><w:keepNext/><w:spacing w:before=\"120\" w:after=\"60\" w:line=\"330\" w:lineRule=\"auto\"/><w:ind w:left=\"425\"/><w:jc w:val=\"left\"/></w:pPr>")
+                .Append(wRuns).Append("</w:p>\n");
+            _htmlBody.Append("<p class=\"p-subhead\">").Append(hTxt).Append("</p>\n");
+        }
+
+        // ---- BODY PARAGRAPHS (14pt Times New Roman, justified, 1.27cm first-line indent) ----
+        public void AddPara(string text, bool firstLineIndent = true, bool keepNext = false, string align = "both", int afterTwips = 100)
+        {
+            string wRuns, hTxt;
+            ParseInline(text, 28, false, false, "000000", out wRuns, out hTxt);
             _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Normal\"/>");
             if (keepNext) _docBody.Append("<w:keepNext/>");
-            _docBody.Append("<w:spacing w:before=\"0\" w:after=\"").Append(afterTwips).Append("\" w:line=\"360\" w:lineRule=\"auto\"/>");
+            _docBody.Append("<w:spacing w:before=\"0\" w:after=\"").Append(afterTwips).Append("\" w:line=\"336\" w:lineRule=\"auto\"/>");
             if (firstLineIndent) _docBody.Append("<w:ind w:firstLine=\"720\"/>");
             else _docBody.Append("<w:ind w:firstLine=\"0\"/>");
             _docBody.Append("<w:jc w:val=\"").Append(align).Append("\"/></w:pPr>").Append(wRuns).Append("</w:p>\n");
 
             string cls = "p-body" + (firstLineIndent ? " p-indent" : " p-noindent") + (align == "right" ? " p-right" : (align == "center" ? " p-center" : ""));
-            string extraStyle = (afterTwips > 200) ? (" style=\"margin-bottom:" + Math.Round(afterTwips / 20.0, 1).ToString(CultureInfo.InvariantCulture) + "pt;\"") : "";
+            string extraStyle = (afterTwips > 180) ? (" style=\"margin-bottom:" + Math.Round(afterTwips / 20.0, 1).ToString(CultureInfo.InvariantCulture) + "pt;\"") : "";
             _htmlBody.Append("<p class=\"").Append(cls).Append("\"").Append(extraStyle).Append(">").Append(hTxt).Append("</p>\n");
         }
 
-        public void AddBullet(string text, int afterTwips = 80)
+        // Clean academic dash list item (used sparingly like Sample 1 page 8 Mục tiêu nghiên cứu)
+        public void AddBullet(string text, int afterTwips = 60)
         {
             string wRuns, hTxt;
-            ParseInline("–  " + text, 26, false, false, "000000", out wRuns, out hTxt);
+            ParseInline("–  " + text, 28, false, false, "000000", out wRuns, out hTxt);
             _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Normal\"/><w:spacing w:before=\"0\" w:after=\"").Append(afterTwips)
-                .Append("\" w:line=\"360\" w:lineRule=\"auto\"/><w:ind w:left=\"720\" w:hanging=\"280\"/><w:jc w:val=\"both\"/></w:pPr>")
+                .Append("\" w:line=\"336\" w:lineRule=\"auto\"/><w:ind w:left=\"720\" w:hanging=\"280\"/><w:jc w:val=\"both\"/></w:pPr>")
                 .Append(wRuns).Append("</w:p>\n");
             _htmlBody.Append("<p class=\"p-bullet\">").Append(hTxt).Append("</p>\n");
         }
@@ -558,38 +561,36 @@ namespace HaUIThesis
         public void AddRefItem(string refNum, string text)
         {
             string wNum, hNum, wTxt, hTxt;
-            ParseInline(refNum + " ", 26, true, false, "000000", out wNum, out hNum);
-            ParseInline(text, 26, false, false, "000000", out wTxt, out hTxt);
-            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Normal\"/><w:spacing w:before=\"0\" w:after=\"120\" w:line=\"360\" w:lineRule=\"auto\"/>")
-                .Append("<w:ind w:left=\"620\" w:hanging=\"620\"/><w:jc w:val=\"both\"/></w:pPr>")
+            ParseInline(refNum + "  ", 28, false, false, "000000", out wNum, out hNum);
+            ParseInline(text, 28, false, false, "000000", out wTxt, out hTxt);
+            _docBody.Append("<w:p><w:pPr><w:pStyle w:val=\"Normal\"/><w:spacing w:before=\"0\" w:after=\"120\" w:line=\"336\" w:lineRule=\"auto\"/>")
+                .Append("<w:ind w:left=\"680\" w:hanging=\"680\"/><w:jc w:val=\"both\"/></w:pPr>")
                 .Append(wNum).Append(wTxt).Append("</w:p>\n");
             _htmlBody.Append("<p class=\"p-ref\">").Append(hNum).Append(hTxt).Append("</p>\n");
         }
 
-        // ---- NATIVE OMML DISPLAY EQUATION (borderless 2-col table: 87.5% centered OMML + 12.5% right-aligned number) ----
+        // ---- NATIVE OMML DISPLAY EQUATION (centered 14pt Cambria Math + right-aligned (X.Y) [N] ref tag!) ----
         public void AddEquation(MathExpr expr, string eqNum, bool keepWithNext = false)
         {
-            _docBody.Append("<w:tbl><w:tblPr><w:tblW w:w=\"8788\" w:type=\"dxa\"/><w:jc w:val=\"center\"/><w:tblBorders>");
+            _docBody.Append("<w:tbl><w:tblPr><w:tblW w:w=\"8787\" w:type=\"dxa\"/><w:jc w:val=\"center\"/><w:tblBorders>");
             foreach (var b in new[] { "top", "left", "bottom", "right", "insideH", "insideV" })
                 _docBody.Append("<w:").Append(b).Append(" w:val=\"none\" w:sz=\"0\" w:space=\"0\" w:color=\"auto\"/>");
-            _docBody.Append("</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w=\"7088\"/><w:gridCol w:w=\"1700\"/></w:tblGrid>");
+            _docBody.Append("</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w=\"6987\"/><w:gridCol w:w=\"1800\"/></w:tblGrid>");
             _docBody.Append("<w:tr><w:trPr><w:cantSplit/></w:trPr>");
 
-            // Left cell: native OMML equation
-            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"7088\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
+            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"6987\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
             _docBody.Append("<w:p><w:pPr>");
             if (keepWithNext) _docBody.Append("<w:keepNext/>");
-            _docBody.Append("<w:spacing w:before=\"80\" w:after=\"80\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
+            _docBody.Append("<w:spacing w:before=\"60\" w:after=\"60\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
             _docBody.Append("<m:oMath>").Append(expr.Omml).Append("</m:oMath>");
             _docBody.Append("</w:p></w:tc>");
 
-            // Right cell: right-aligned equation number (X.Y)
             string wNum, hNum;
-            ParseInline(eqNum, 26, false, false, "000000", out wNum, out hNum);
-            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"1700\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
+            ParseInline(eqNum, 27, false, false, "000000", out wNum, out hNum);
+            _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"1800\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
             _docBody.Append("<w:p><w:pPr>");
             if (keepWithNext) _docBody.Append("<w:keepNext/>");
-            _docBody.Append("<w:spacing w:before=\"80\" w:after=\"80\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"right\"/></w:pPr>");
+            _docBody.Append("<w:spacing w:before=\"60\" w:after=\"60\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"right\"/></w:pPr>");
             _docBody.Append(wNum).Append("</w:p></w:tc>");
             _docBody.Append("</w:tr></w:tbl>\n");
 
@@ -597,8 +598,8 @@ namespace HaUIThesis
                 .Append("</td><td class=\"eq-num\">").Append(hNum).Append("</td></tr></table>\n");
         }
 
-        // ---- HAUI ACADEMIC TABLE (Caption ABOVE with keepNext, tblHeader, cantSplit, Source BELOW) ----
-        public void AddTable(string label, string title, string[] headers, string[][] rows, int[] colWidthsTwips, string sourceText = null, bool registerInLot = true, double fontSizePt = 11.0)
+        // ---- CLEAN ACADEMIC TABLE (Exact Sample 1 & Sample 2 style: centered Bold+Italic caption ABOVE, crisp black grid, white bold header!) ----
+        public void AddTable(string label, string title, string[] headers, string[][] rows, int[] colWidthsTwips, string sourceText = null, bool registerInLot = true, double fontSizePt = 12.0)
         {
             int szHalfPt = (int)Math.Round(fontSizePt * 2.0);
             string bm = "_Lot_" + (_nextBookmarkId++);
@@ -606,13 +607,12 @@ namespace HaUIThesis
             if (registerInLot)
                 TableEntries.Add(new CaptionEntry { Kind = "Bảng", Label = label, Title = title, BookmarkId = bm });
 
-            // Caption ABOVE table (keepNext)
             if (!string.IsNullOrEmpty(label))
             {
                 string wL, hL, wT, hT;
-                ParseInline(label + " ", 26, true, false, "000000", out wL, out hL);
-                ParseInline(title, 26, false, false, "000000", out wT, out hT);
-                _docBody.Append("<w:p><w:pPr><w:keepNext/><w:spacing w:before=\"160\" w:after=\"80\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>");
+                ParseInline(label + " ", 28, true, false, "000000", out wL, out hL);
+                ParseInline(title, 28, false, true, "000000", out wT, out hT);
+                _docBody.Append("<w:p><w:pPr><w:keepNext/><w:spacing w:before=\"140\" w:after=\"80\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
                 _docBody.Append("<w:bookmarkStart w:id=\"").Append(bmNum).Append("\" w:name=\"").Append(bm).Append("\"/>");
                 _docBody.Append(wL).Append(wT);
                 _docBody.Append("<w:bookmarkEnd w:id=\"").Append(bmNum).Append("\"/></w:p>\n");
@@ -626,9 +626,9 @@ namespace HaUIThesis
             _docBody.Append("<w:tbl><w:tblPr><w:tblW w:w=\"").Append(totalW).Append("\" w:type=\"dxa\"/><w:jc w:val=\"center\"/>");
             _docBody.Append("<w:tblBorders>");
             foreach (var b in new[] { "top", "left", "bottom", "right", "insideH", "insideV" })
-                _docBody.Append("<w:").Append(b).Append(" w:val=\"single\" w:sz=\"6\" w:space=\"0\" w:color=\"334155\"/>");
+                _docBody.Append("<w:").Append(b).Append(" w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"000000\"/>");
             _docBody.Append("</w:tblBorders>");
-            _docBody.Append("<w:tblCellMar><w:top w:w=\"70\" w:type=\"dxa\"/><w:left w:w=\"105\" w:type=\"dxa\"/><w:bottom w:w=\"70\" w:type=\"dxa\"/><w:right w:w=\"105\" w:type=\"dxa\"/></w:tblCellMar>");
+            _docBody.Append("<w:tblCellMar><w:top w:w=\"65\" w:type=\"dxa\"/><w:left w:w=\"100\" w:type=\"dxa\"/><w:bottom w:w=\"65\" w:type=\"dxa\"/><w:right w:w=\"100\" w:type=\"dxa\"/></w:tblCellMar>");
             _docBody.Append("</w:tblPr><w:tblGrid>");
             foreach (int w in colWidthsTwips) _docBody.Append("<w:gridCol w:w=\"").Append(w).Append("\"/>");
             _docBody.Append("</w:tblGrid>");
@@ -638,36 +638,32 @@ namespace HaUIThesis
                 _htmlBody.Append("<col style=\"width:").Append(Math.Round(100.0 * w / totalW, 2).ToString(CultureInfo.InvariantCulture)).Append("%;\">");
             _htmlBody.Append("</colgroup><thead><tr>");
 
-            // Header row (repeats across pages via <w:tblHeader/>)
+            // Clean white Bold header row (matching Sample 1 & Sample 2!)
             _docBody.Append("<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>");
             for (int c = 0; c < headers.Length; c++)
             {
                 string wH, hH;
                 ParseInline(headers[c], szHalfPt, true, false, "000000", out wH, out hH);
-                _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"").Append(colWidthsTwips[c]).Append("\" w:type=\"dxa\"/>");
-                _docBody.Append("<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"E6EEF2\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
-                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"20\" w:after=\"20\" w:line=\"264\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>")
+                _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"").Append(colWidthsTwips[c]).Append("\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
+                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"20\" w:after=\"20\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>")
                     .Append(wH).Append("</w:p></w:tc>");
                 _htmlBody.Append("<th>").Append(hH).Append("</th>");
             }
             _docBody.Append("</w:tr>");
             _htmlBody.Append("</tr></thead><tbody>");
 
-            // Data rows
             for (int r = 0; r < rows.Length; r++)
             {
                 _docBody.Append("<w:tr><w:trPr><w:cantSplit/></w:trPr>");
                 _htmlBody.Append("<tr>");
                 for (int c = 0; c < rows[r].Length; c++)
                 {
-                    string cellTxt = rows[r][c];
-                    string jc = (c == 0 && colWidthsTwips[0] <= 1150) ? "center" : "left";
                     string wC, hC;
-                    ParseInline(cellTxt, szHalfPt, false, false, "000000", out wC, out hC);
+                    ParseInline(rows[r][c], szHalfPt, false, false, "000000", out wC, out hC);
                     _docBody.Append("<w:tc><w:tcPr><w:tcW w:w=\"").Append(colWidthsTwips[c]).Append("\" w:type=\"dxa\"/><w:vAlign w:val=\"center\"/></w:tcPr>");
-                    _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"20\" w:after=\"20\" w:line=\"264\" w:lineRule=\"auto\"/><w:jc w:val=\"").Append(jc).Append("\"/></w:pPr>")
+                    _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"20\" w:after=\"20\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"left\"/></w:pPr>")
                         .Append(wC).Append("</w:p></w:tc>");
-                    _htmlBody.Append("<td style=\"text-align:").Append(jc).Append(";\">").Append(hC).Append("</td>");
+                    _htmlBody.Append("<td>").Append(hC).Append("</td>");
                 }
                 _docBody.Append("</w:tr>");
                 _htmlBody.Append("</tr>");
@@ -678,28 +674,25 @@ namespace HaUIThesis
             if (!string.IsNullOrEmpty(sourceText))
             {
                 string wS, hS;
-                ParseInline(sourceText, 22, false, true, "333333", out wS, out hS);
-                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"40\" w:after=\"140\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"right\"/></w:pPr>")
+                ParseInline(sourceText, 24, false, true, "000000", out wS, out hS);
+                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"40\" w:after=\"120\" w:line=\"260\" w:lineRule=\"auto\"/><w:jc w:val=\"right\"/></w:pPr>")
                     .Append(wS).Append("</w:p>\n");
                 _htmlBody.Append("<p class=\"tbl-src\">").Append(hS).Append("</p>\n");
             }
             else
             {
-                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"100\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr></w:p>\n");
+                _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr></w:p>\n");
             }
         }
 
-        // ---- HAUI FIGURE (keepNext on image paragraph so figure NEVER splits from caption BELOW!) ----
+        // ---- ORIGINAL TEXTBOOK FIGURE (centered, Bold "Hình X.Y:" + Italic caption BELOW matching Sample 2!) ----
         public void AddFigure(string label, string title, string imgFullPath, double maxWidthCm = 14.8, double maxHeightCm = 9.8)
         {
             string relId = "rIdImg" + (_nextRelId++);
             _media.Add(Tuple.Create(relId, imgFullPath));
 
             int pxW, pxH;
-            using (var img = Image.FromFile(imgFullPath))
-            {
-                pxW = img.Width; pxH = img.Height;
-            }
+            using (var img = Image.FromFile(imgFullPath)) { pxW = img.Width; pxH = img.Height; }
             double aspect = (double)pxW / pxH;
             double wCm = maxWidthCm;
             double hCm = wCm / aspect;
@@ -708,20 +701,18 @@ namespace HaUIThesis
                 hCm = maxHeightCm;
                 wCm = hCm * aspect;
             }
-            long cx = (long)Math.Round(wCm * 360000.0); // 1 cm = 360000 EMU
+            long cx = (long)Math.Round(wCm * 360000.0);
             long cy = (long)Math.Round(hCm * 360000.0);
             int picId = _nextPicId++;
 
             string bm = "_Lof_" + (_nextBookmarkId++);
             int bmNum = _nextBookmarkId;
-            // Cleanly strip trailing source citation or parenthetical citation from LOF entry (image caption retains full citation)
-            string lofTitle = Regex.Replace(title, @"\s*\([^)]*\[\d+[^)]*\)\.?$", ".");
-            lofTitle = Regex.Replace(lofTitle, @"\s*\[\d+[^\]]*\](?:,\s*\[\d+[^\]]*\])*\.?$", ".");
-            lofTitle = lofTitle.Replace("..", ".");
+            string lofTitle = Regex.Replace(title, @"\s*\([^)]*\[\d+[^)]*\)\.?$", "");
+            lofTitle = Regex.Replace(lofTitle, @"\s*\[\d+[^\]]*\](?:,\s*\[\d+[^\]]*\])*\.?$", "");
+            lofTitle = lofTitle.TrimEnd('.');
             FigureEntries.Add(new CaptionEntry { Kind = "Hình", Label = label, Title = lofTitle, BookmarkId = bm });
 
-            // Image paragraph with keepNext!
-            _docBody.Append("<w:p><w:pPr><w:keepNext/><w:spacing w:before=\"140\" w:after=\"60\" w:line=\"240\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
+            _docBody.Append("<w:p><w:pPr><w:keepNext/><w:spacing w:before=\"120\" w:after=\"60\" w:line=\"240\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
             _docBody.Append("<w:r><w:drawing><wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\">");
             _docBody.Append("<wp:extent cx=\"").Append(cx).Append("\" cy=\"").Append(cy).Append("\"/>");
             _docBody.Append("<wp:effectExtent l=\"0\" t=\"0\" r=\"0\" b=\"0\"/>");
@@ -733,11 +724,10 @@ namespace HaUIThesis
             _docBody.Append("<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"").Append(cx).Append("\" cy=\"").Append(cy).Append("\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr>");
             _docBody.Append("</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>\n");
 
-            // Caption BELOW figure (centered, Label bold + Title italic)
             string wL, hL, wT, hT;
-            ParseInline(label + " ", 25, true, false, "000000", out wL, out hL);
-            ParseInline(title, 25, false, true, "000000", out wT, out hT);
-            _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"20\" w:after=\"160\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
+            ParseInline(label + " ", 27, true, false, "000000", out wL, out hL);
+            ParseInline(title, 27, false, true, "000000", out wT, out hT);
+            _docBody.Append("<w:p><w:pPr><w:spacing w:before=\"20\" w:after=\"140\" w:line=\"276\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/></w:pPr>");
             _docBody.Append("<w:bookmarkStart w:id=\"").Append(bmNum).Append("\" w:name=\"").Append(bm).Append("\"/>");
             _docBody.Append(wL).Append(wT);
             _docBody.Append("<w:bookmarkEnd w:id=\"").Append(bmNum).Append("\"/></w:p>\n");
@@ -749,38 +739,23 @@ namespace HaUIThesis
             _htmlBody.Append("<p class=\"fig-cap\">").Append(hL).Append(hT).Append("</p></div>\n");
         }
 
-        // ---- TOC / LOT / LOF PLACEHOLDERS ----
-        public void InsertTocPlaceholder()
-        {
-            _docBody.Append(PLACEHOLDER_TOC_DOC);
-            _htmlBody.Append(PLACEHOLDER_TOC_HTML);
-        }
-
-        public void InsertLotPlaceholder()
-        {
-            _docBody.Append(PLACEHOLDER_LOT_DOC);
-            _htmlBody.Append(PLACEHOLDER_LOT_HTML);
-        }
-
-        public void InsertLofPlaceholder()
-        {
-            _docBody.Append(PLACEHOLDER_LOF_DOC);
-            _htmlBody.Append(PLACEHOLDER_LOF_HTML);
-        }
+        public void InsertTocPlaceholder() { _docBody.Append(PLACEHOLDER_TOC_DOC); _htmlBody.Append(PLACEHOLDER_TOC_HTML); }
+        public void InsertLotPlaceholder() { _docBody.Append(PLACEHOLDER_LOT_DOC); _htmlBody.Append(PLACEHOLDER_LOT_HTML); }
+        public void InsertLofPlaceholder() { _docBody.Append(PLACEHOLDER_LOF_DOC); _htmlBody.Append(PLACEHOLDER_LOF_HTML); }
 
         string BuildTocRowDocx(string leftText, string pageStr, int indentTwips, bool bold, string bookmarkId, bool compact = false)
         {
-            int sz = compact ? 23 : 25;
-            string lineSp = compact ? "248" : "276";
-            string aftSp = compact ? "16" : "40";
+            int sz = compact ? 25 : 26;
+            string lineSp = compact ? "260" : "288";
+            string aftSp = compact ? "24" : "44";
             string wLeft, hLeft, wPg, hPg;
             ParseInline(leftText, sz, bold, false, "000000", out wLeft, out hLeft);
             ParseInline(pageStr, sz, bold, false, "000000", out wPg, out hPg);
             string rPrPg = "<w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/>" +
                            (bold ? "<w:b/><w:bCs/>" : "") + "<w:sz w:val=\"" + sz + "\"/><w:szCs w:val=\"" + sz + "\"/></w:rPr>";
             var sb = new StringBuilder();
-            sb.Append("<w:p><w:pPr><w:tabs><w:tab w:val=\"right\" w:leader=\"dot\" w:pos=\"8788\"/></w:tabs>");
-            sb.Append("<w:spacing w:before=\"").Append(bold ? "50" : "14").Append("\" w:after=\"").Append(aftSp).Append("\" w:line=\"").Append(lineSp).Append("\" w:lineRule=\"auto\"/>");
+            sb.Append("<w:p><w:pPr><w:tabs><w:tab w:val=\"right\" w:leader=\"dot\" w:pos=\"8787\"/></w:tabs>");
+            sb.Append("<w:spacing w:before=\"").Append(bold ? "60" : "18").Append("\" w:after=\"").Append(aftSp).Append("\" w:line=\"").Append(lineSp).Append("\" w:lineRule=\"auto\"/>");
             sb.Append("<w:ind w:left=\"").Append(indentTwips).Append("\"/></w:pPr>");
             sb.Append("<w:hyperlink w:anchor=\"").Append(bookmarkId).Append("\" w:history=\"1\">");
             sb.Append(wLeft);
@@ -797,7 +772,7 @@ namespace HaUIThesis
         string BuildTocRowHtml(string leftText, string pageStr, int indentMm, bool bold, bool compact = false)
         {
             string wLeft, hLeft;
-            ParseInline(leftText, compact ? 23 : 25, bold, false, "000000", out wLeft, out hLeft);
+            ParseInline(leftText, compact ? 25 : 26, bold, false, "000000", out wLeft, out hLeft);
             return "<div class=\"toc-row" + (bold ? " toc-bold" : "") + (compact ? " toc-compact" : "") + "\" style=\"padding-left:" + indentMm + "mm;\">" +
                    "<span class=\"toc-t\">" + hLeft + "</span><span class=\"toc-dots\"></span><span class=\"toc-p\">" + HtmlEsc(pageStr) + "</span></div>\n";
         }
@@ -810,14 +785,13 @@ namespace HaUIThesis
             for (int idx = 0; idx < TocEntries.Count; idx++)
             {
                 var e = TocEntries[idx];
-                string pg = GetPage(e.BookmarkId, e.SectionKind == "front" ? "i" : "1");
+                string pg = GetPage(e.BookmarkId, "2");
                 int indTw = e.Level <= 1 ? 0 : (e.Level == 2 ? 360 : 720);
                 int indMm = e.Level <= 1 ? 0 : (e.Level == 2 ? 6 : 12);
-                bool b = (e.Level <= 1);
+                bool b = (e.Level <= 2); // Sample 1 bolds Chapters + H2 in TOC!
                 string rowXml = BuildTocRowDocx(e.Title, pg, indTw, b, e.BookmarkId);
                 if (idx == 0)
                 {
-                    // Embed TOC field begin+instr+separate cleanly inside first row right before hyperlink (zero extra blank lines)
                     int pos = rowXml.IndexOf("<w:hyperlink");
                     rowXml = rowXml.Insert(pos, "<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r><w:r><w:instrText xml:space=\"preserve\"> TOC \\o \"1-3\" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType=\"separate\"/></w:r>");
                 }
@@ -832,32 +806,29 @@ namespace HaUIThesis
             sh.Append("</div>\n");
             tocDoc = sd.ToString(); tocHtml = sh.ToString();
 
-            // LOT
             sd.Clear(); sh.Clear();
             sh.Append("<div class=\"toc-list\">\n");
             foreach (var t in TableEntries)
             {
-                string pg = GetPage(t.BookmarkId, "1");
+                string pg = GetPage(t.BookmarkId, "2");
                 sd.Append(BuildTocRowDocx(t.Label + " " + t.Title, pg, 0, false, t.BookmarkId));
-                sh.Append(BuildTocRowHtml("**" + t.Label + "** " + t.Title, pg, 0, false));
+                sh.Append(BuildTocRowHtml(t.Label + " " + t.Title, pg, 0, false));
             }
             sh.Append("</div>\n");
             lotDoc = sd.ToString(); lotHtml = sh.ToString();
 
-            // LOF (compact=true so all 21 figures fit cleanly on ONE crisp page!)
             sd.Clear(); sh.Clear();
             sh.Append("<div class=\"toc-list\">\n");
             foreach (var f in FigureEntries)
             {
-                string pg = GetPage(f.BookmarkId, "1");
+                string pg = GetPage(f.BookmarkId, "2");
                 sd.Append(BuildTocRowDocx(f.Label + " " + f.Title, pg, 0, false, f.BookmarkId, true));
-                sh.Append(BuildTocRowHtml("**" + f.Label + "** " + f.Title, pg, 0, false, true));
+                sh.Append(BuildTocRowHtml(f.Label + " " + f.Title, pg, 0, false, true));
             }
             sh.Append("</div>\n");
             lofDoc = sd.ToString(); lofHtml = sh.ToString();
         }
 
-        // ---- SAVE COMPLETE .DOCX + MIRROR HTML ----
         public void Save(string docxPath, string htmlPath)
         {
             string tocDoc, tocHtml, lotDoc, lotHtml, lofDoc, lofHtml;
@@ -868,13 +839,13 @@ namespace HaUIThesis
                 .Replace(PLACEHOLDER_LOT_DOC, lotDoc)
                 .Replace(PLACEHOLDER_LOF_DOC, lofDoc);
 
-            // Final Section 3 (Main body) sectPr
+            // Section 2 (Main body) exact Sample 1 & Sample 2 margins (T:2.5cm, R:2.0cm, B:2.0cm, L:3.5cm) + continuous numbering from 2!
             string mainSectPr =
                 "<w:sectPr>" +
-                "<w:headerReference w:type=\"default\" r:id=\"rIdHdr3\"/>" +
+                "<w:headerReference w:type=\"default\" r:id=\"rIdHdr2\"/>" +
                 "<w:pgSz w:w=\"11906\" w:h=\"16838\"/>" +
-                "<w:pgMar w:top=\"1984\" w:right=\"1134\" w:bottom=\"1701\" w:left=\"1984\" w:header=\"851\" w:footer=\"851\" w:gutter=\"0\"/>" +
-                "<w:pgNumType w:fmt=\"decimal\" w:start=\"1\"/>" +
+                "<w:pgMar w:top=\"1418\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1985\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/>" +
+                "<w:pgNumType w:fmt=\"decimal\" w:start=\"2\"/>" +
                 "</w:sectPr>";
 
             string documentXml =
@@ -897,20 +868,20 @@ namespace HaUIThesis
                 "<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
                 "<w:docDefaults><w:rPrDefault><w:rPr>" +
                 "<w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/>" +
-                "<w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/><w:lang w:val=\"vi-VN\"/>" +
-                "</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"120\" w:line=\"360\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults>" +
+                "<w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/><w:lang w:val=\"vi-VN\"/>" +
+                "</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"100\" w:line=\"336\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults>" +
                 "<w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/>" +
-                "<w:pPr><w:widowControl/><w:spacing w:after=\"120\" w:line=\"360\" w:lineRule=\"auto\"/><w:jc w:val=\"both\"/></w:pPr>" +
-                "<w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/></w:rPr></w:style>" +
+                "<w:pPr><w:widowControl/><w:spacing w:after=\"100\" w:line=\"336\" w:lineRule=\"auto\"/><w:jc w:val=\"both\"/></w:pPr>" +
+                "<w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr></w:style>" +
                 "<w:style w:type=\"paragraph\" w:styleId=\"Heading1\"><w:name w:val=\"heading 1\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/>" +
                 "<w:pPr><w:keepNext/><w:outlineLvl w:val=\"0\"/><w:jc w:val=\"center\"/></w:pPr>" +
-                "<w:rPr><w:b/><w:bCs/><w:sz w:val=\"30\"/><w:szCs w:val=\"30\"/></w:rPr></w:style>" +
+                "<w:rPr><w:b/><w:bCs/><w:sz w:val=\"32\"/><w:szCs w:val=\"32\"/></w:rPr></w:style>" +
                 "<w:style w:type=\"paragraph\" w:styleId=\"Heading2\"><w:name w:val=\"heading 2\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/>" +
                 "<w:pPr><w:keepNext/><w:outlineLvl w:val=\"1\"/></w:pPr>" +
                 "<w:rPr><w:b/><w:bCs/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr></w:style>" +
                 "<w:style w:type=\"paragraph\" w:styleId=\"Heading3\"><w:name w:val=\"heading 3\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/>" +
                 "<w:pPr><w:keepNext/><w:outlineLvl w:val=\"2\"/></w:pPr>" +
-                "<w:rPr><w:b/><w:bCs/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/></w:rPr></w:style>" +
+                "<w:rPr><w:b/><w:bCs/><w:i/><w:iCs/><w:sz w:val=\"28\"/><w:szCs w:val=\"28\"/></w:rPr></w:style>" +
                 "<w:style w:type=\"character\" w:styleId=\"Hyperlink\"><w:name w:val=\"Hyperlink\"/><w:rPr><w:color w:val=\"000000\"/></w:rPr></w:style>" +
                 "</w:styles>";
 
@@ -930,11 +901,11 @@ namespace HaUIThesis
                 "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n" +
                 "<w:hdr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">" +
                 "<w:p><w:pPr><w:jc w:val=\"center\"/><w:spacing w:before=\"0\" w:after=\"0\"/></w:pPr>" +
-                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"24\"/></w:rPr><w:fldChar w:fldCharType=\"begin\"/></w:r>" +
-                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"24\"/></w:rPr><w:instrText xml:space=\"preserve\"> PAGE </w:instrText></w:r>" +
-                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"24\"/></w:rPr><w:fldChar w:fldCharType=\"separate\"/></w:r>" +
-                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"24\"/></w:rPr><w:t>1</w:t></w:r>" +
-                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"24\"/></w:rPr><w:fldChar w:fldCharType=\"end\"/></w:r>" +
+                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"26\"/></w:rPr><w:fldChar w:fldCharType=\"begin\"/></w:r>" +
+                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"26\"/></w:rPr><w:instrText xml:space=\"preserve\"> PAGE </w:instrText></w:r>" +
+                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"26\"/></w:rPr><w:fldChar w:fldCharType=\"separate\"/></w:r>" +
+                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"26\"/></w:rPr><w:t>2</w:t></w:r>" +
+                "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:sz w:val=\"26\"/></w:rPr><w:fldChar w:fldCharType=\"end\"/></w:r>" +
                 "</w:p></w:hdr>";
 
             string rootRels =
@@ -949,7 +920,7 @@ namespace HaUIThesis
                 "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n" +
                 "<Properties xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties\">" +
                 "<Application>Microsoft Office Word</Application>" +
-                "<Company>Trường Đại học Công nghiệp Hà Nội (HaUI)</Company>" +
+                "<Company>Đại học Công nghiệp Hà Nội</Company>" +
                 "</Properties>";
 
             string fontTableXml =
@@ -962,8 +933,8 @@ namespace HaUIThesis
             string coreProps =
                 "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n" +
                 "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\">" +
-                "<dc:title>Nghiên cứu chi tiết Động cơ không đồng bộ một pha (IM 1 pha)</dc:title>" +
-                "<dc:creator>Nhóm 5 — Nghiêm Đức Bình, Nguyễn Phi Hùng (HaUI)</dc:creator>" +
+                "<dc:title>Nghiên cứu chi tiết Động cơ không đồng bộ một pha</dc:title>" +
+                "<dc:creator>Nghiêm Đức Bình, Nguyễn Phi Hùng (HaUI)</dc:creator>" +
                 "<dc:subject>Học phần EE7215 — Máy điện trong thiết bị tự động và điều khiển</dc:subject>" +
                 "</cp:coreProperties>";
 
@@ -975,7 +946,6 @@ namespace HaUIThesis
             sbDocRels.Append("<Relationship Id=\"rIdFontTable\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable\" Target=\"fontTable.xml\"/>");
             sbDocRels.Append("<Relationship Id=\"rIdHdr1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/header\" Target=\"header1.xml\"/>");
             sbDocRels.Append("<Relationship Id=\"rIdHdr2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/header\" Target=\"header2.xml\"/>");
-            sbDocRels.Append("<Relationship Id=\"rIdHdr3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/header\" Target=\"header3.xml\"/>");
             for (int i = 0; i < _media.Count; i++)
             {
                 string mediaName = "media/img_" + (i + 1) + ".png";
@@ -996,7 +966,6 @@ namespace HaUIThesis
                 "<Override PartName=\"/word/fontTable.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml\"/>" +
                 "<Override PartName=\"/word/header1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml\"/>" +
                 "<Override PartName=\"/word/header2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml\"/>" +
-                "<Override PartName=\"/word/header3.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml\"/>" +
                 "<Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/>" +
                 "<Override PartName=\"/docProps/app.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.extended-properties+xml\"/>" +
                 "</Types>";
@@ -1019,7 +988,6 @@ namespace HaUIThesis
                 writeStr("word/fontTable.xml", fontTableXml);
                 writeStr("word/header1.xml", hdrEmpty);
                 writeStr("word/header2.xml", hdrPageNum);
-                writeStr("word/header3.xml", hdrPageNum);
                 writeStr("word/_rels/document.xml.rels", sbDocRels.ToString());
 
                 for (int i = 0; i < _media.Count; i++)
@@ -1031,7 +999,6 @@ namespace HaUIThesis
                 }
             }
 
-            // Write 1-to-1 A4 Print CSS Mirror HTML for Edge Headless -> PDF -> PNG visual inspection!
             if (_inHtmlSection) _htmlBody.Append("</div>\n");
             string htmlContent = _htmlBody.ToString()
                 .Replace(PLACEHOLDER_TOC_HTML, tocHtml)
@@ -1049,75 +1016,72 @@ namespace HaUIThesis
 <html lang=""vi"">
 <head>
 <meta charset=""utf-8""/>
-<title>Tiểu luận Thạc sĩ — Động cơ không đồng bộ một pha (HaUI)</title>
+<title>Bài tiểu luận — Động cơ không đồng bộ một pha (HaUI)</title>
 <style>
-  @page { size: A4 portrait; margin: 3.5cm 2.0cm 3.0cm 3.5cm; }
-  @page coverPage { size: A4 portrait; margin: 2.2cm 2.0cm 2.2cm 3.5cm; }
-  @page frontPage {
-    size: A4 portrait;
-    margin: 3.5cm 2.0cm 3.0cm 3.5cm;
-    @top-center { content: counter(page, lower-roman); font-family: 'Times New Roman', serif; font-size: 12pt; }
-  }
-  @page mainPage {
-    size: A4 portrait;
-    margin: 3.5cm 2.0cm 3.0cm 3.5cm;
-    @top-center { content: counter(page, decimal); font-family: 'Times New Roman', serif; font-size: 12pt; }
-  }
+  @page { size: A4 portrait; margin: 2.5cm 2.0cm 2.0cm 3.5cm; }
   * { box-sizing: border-box; }
   body {
     font-family: 'Times New Roman', Times, serif;
-    font-size: 13pt;
-    line-height: 1.5;
+    font-size: 14pt;
+    line-height: 1.4;
     color: #000;
     margin: 0;
     padding: 0;
   }
-  .sec-cover { page: coverPage; }
-  .sec-front { page: frontPage; break-before: page; counter-reset: page 1; }
-  .sec-main { page: mainPage; break-before: page; counter-reset: page 1; }
   .page-break { break-after: page; height: 0; }
   .pb-before { break-before: page; }
   .cover-frame {
-    border: 4pt double #000;
-    padding: 20pt 22pt 22pt 22pt;
-    height: 24.8cm;
+    border: 4.5pt double #000;
+    outline: 1pt solid #000;
+    outline-offset: -7pt;
+    padding: 20pt 22pt 20pt 22pt;
+    height: 25.4cm;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
+  .cover-logo { text-align: center; margin: 6pt 0 18pt 0; }
+  .cover-logo img { display: block; margin: 0 auto; }
   .cover-bottom { margin-top: auto !important; padding-bottom: 6pt; }
-  .cp { text-align: center; line-height: 1.25; margin: 0; }
+  .cp { text-align: center; line-height: 1.3; margin: 0; }
   .cp.b { font-weight: bold; }
   .cp.i { font-style: italic; }
-  .cover-meta { width: 92%; border-collapse: collapse; margin: 0 auto; font-size: 14pt; line-height: 1.4; }
-  .cover-meta td { padding: 3.5pt 4pt; vertical-align: top; }
-  .cover-meta .cm-l { width: 47%; font-weight: bold; white-space: nowrap; }
-  .cover-meta .cm-r { width: 53%; }
+  .cover-meta { width: 92%; border-collapse: collapse; margin: 6pt auto 0 auto; font-size: 13pt; line-height: 1.42; font-weight: bold; }
+  .cover-meta td { padding: 3.5pt 3pt; vertical-align: top; }
+  .cover-meta .cm-l { width: 38%; white-space: nowrap; }
+  .cover-meta .cm-c { width: 4%; text-align: center; }
+  .cover-meta .cm-n { width: 32%; white-space: nowrap; }
+  .cover-meta .cm-id { width: 26%; white-space: nowrap; }
+
   h1.h1-center {
-    font-size: 15pt; font-weight: bold; text-align: center;
-    margin: 0 0 12pt 0; line-height: 1.45; break-after: avoid;
+    font-size: 16pt; font-weight: bold; text-align: center;
+    margin: 0 0 12pt 0; line-height: 1.35; break-after: avoid;
   }
   h2.h2 {
     font-size: 14pt; font-weight: bold; text-align: left;
-    margin: 12pt 0 6pt 0; line-height: 1.45; break-after: avoid;
+    margin: 12pt 0 6pt 0; line-height: 1.35; break-after: avoid;
   }
   h3.h3 {
-    font-size: 13pt; font-weight: bold; text-align: left;
-    margin: 9pt 0 4pt 0; line-height: 1.45; break-after: avoid;
+    font-size: 14pt; font-weight: bold; font-style: italic; text-align: left;
+    margin: 9pt 0 4pt 0; line-height: 1.35; break-after: avoid;
   }
-  p.p-body { text-align: justify; margin: 0 0 6pt 0; line-height: 1.5; orphans: 2; widows: 2; }
+  p.p-subhead {
+    font-size: 14pt; font-style: italic; text-align: left;
+    margin: 8pt 0 4pt 0; padding-left: 0.75cm; line-height: 1.35; break-after: avoid;
+  }
+  p.p-body { text-align: justify; margin: 0 0 5.5pt 0; line-height: 1.4; orphans: 2; widows: 2; }
   p.p-indent { text-indent: 1.27cm; }
   p.p-noindent { text-indent: 0; }
   p.p-right { text-align: right; text-indent: 0; }
   p.p-center { text-align: center; text-indent: 0; }
-  p.p-bullet { text-align: justify; margin: 0 0 4pt 0; padding-left: 1.27cm; text-indent: -0.49cm; line-height: 1.5; }
-  p.p-ref { text-align: justify; margin: 0 0 6pt 0; padding-left: 1.1cm; text-indent: -1.1cm; line-height: 1.5; }
+  p.p-bullet { text-align: justify; margin: 0 0 3.5pt 0; padding-left: 1.27cm; text-indent: -0.49cm; line-height: 1.4; }
+  p.p-ref { text-align: justify; margin: 0 0 6pt 0; padding-left: 1.2cm; text-indent: -1.2cm; line-height: 1.4; }
 
-  /* Equations — True Times New Roman italic math vars matching Word Cambria Math OMML */
-  .eq-tbl { width: 100%; border-collapse: collapse; margin: 5pt 0 7pt 0; break-inside: avoid; }
+  /* Equations — 14pt centered math + right-aligned (X.Y) [N] */
+  .eq-tbl { width: 100%; border-collapse: collapse; margin: 4pt 0 6pt 0; break-inside: avoid; }
   .eq-tbl td { border: none; padding: 2pt 0; vertical-align: middle; }
-  .eq-math { width: 81%; text-align: center; font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.25; }
-  .eq-num { width: 19%; text-align: right; font-family: 'Times New Roman', serif; font-size: 12.5pt; white-space: nowrap; }
+  .eq-math { width: 80%; text-align: center; font-family: 'Times New Roman', serif; font-size: 13.5pt; line-height: 1.25; }
+  .eq-num { width: 20%; text-align: right; font-family: 'Times New Roman', serif; font-size: 13pt; white-space: nowrap; }
   .mn { font-style: normal; }
   .mo { font-style: normal; }
   .mfrac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin: 0 2pt; line-height: 1.1; text-align: center; }
@@ -1135,27 +1099,27 @@ namespace HaUIThesis
   .msysrows { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5pt; }
   .msysrow { display: block; text-align: left; }
 
-  /* Tables */
-  p.tbl-cap { font-size: 13pt; margin: 9pt 0 4pt 0; line-height: 1.3; break-after: avoid; text-align: left; }
+  /* Tables — Clean black-bordered white-header academic style matching Sample 1 & Sample 2! */
+  p.tbl-cap { font-size: 13.5pt; margin: 9pt 0 4pt 0; line-height: 1.3; break-after: avoid; text-align: center; }
   table.haui-tbl { width: 100%; border-collapse: collapse; margin: 0 0 3pt 0; line-height: 1.25; }
-  table.haui-tbl th, table.haui-tbl td { border: 0.6pt solid #334155; padding: 4pt 6pt; vertical-align: middle; }
-  table.haui-tbl th { background: #E6EEF2; text-align: center; font-weight: bold; }
+  table.haui-tbl th, table.haui-tbl td { border: 0.6pt solid #000; padding: 4pt 6pt; vertical-align: middle; }
+  table.haui-tbl th { background: #fff; text-align: center; font-weight: bold; }
   table.haui-tbl tr { break-inside: avoid; }
   table.haui-tbl thead { display: table-header-group; }
-  p.tbl-src { font-size: 11pt; font-style: italic; text-align: right; color: #333; margin: 2pt 0 9pt 0; line-height: 1.2; }
+  p.tbl-src { font-size: 11.5pt; font-style: italic; text-align: right; color: #000; margin: 2pt 0 9pt 0; line-height: 1.2; }
 
   /* Figures */
-  .fig-block { text-align: center; margin: 7pt 0 9pt 0; break-inside: avoid; }
+  .fig-block { text-align: center; margin: 6pt 0 8pt 0; break-inside: avoid; }
   .fig-block img { display: block; margin: 0 auto 4pt auto; max-width: 100%; }
-  p.fig-cap { font-size: 12.5pt; text-align: center; margin: 0; line-height: 1.3; }
+  p.fig-cap { font-size: 13pt; text-align: center; margin: 0; line-height: 1.3; }
 
   /* TOC / LOT / LOF */
   .toc-list { width: 100%; }
-  .toc-row { display: flex; align-items: flex-end; margin: 2pt 0; font-size: 12.5pt; line-height: 1.35; }
-  .toc-compact { font-size: 11.2pt; line-height: 1.22; margin: 1.2pt 0; }
-  .toc-bold { font-weight: bold; margin-top: 5pt; }
+  .toc-row { display: flex; align-items: flex-end; margin: 2pt 0; font-size: 13pt; line-height: 1.35; }
+  .toc-compact { font-size: 12pt; line-height: 1.26; margin: 1.5pt 0; }
+  .toc-bold { font-weight: bold; margin-top: 4pt; }
   .toc-t { flex: 0 1 auto; }
-  .toc-dots { flex: 1 1 auto; border-bottom: 1pt dotted #444; margin: 0 4pt 3pt 4pt; min-width: 14pt; }
+  .toc-dots { flex: 1 1 auto; border-bottom: 1pt dotted #000; margin: 0 4pt 3pt 4pt; min-width: 14pt; }
   .toc-p { flex: 0 0 auto; text-align: right; }
 </style>
 </head>

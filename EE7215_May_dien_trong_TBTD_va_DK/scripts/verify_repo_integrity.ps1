@@ -27,14 +27,18 @@ foreach ($f in $mdFiles) {
 }
 Write-Output "[OK] Checked $linkCount relative Markdown links/images across $($mdFiles.Count) files."
 
-Write-Output '=== 2. CHECKING PUBLIC REPO HYGIENE (NO COPYRIGHTED TEXTBOOK PDFs) ==='
+Write-Output '=== 2. CHECKING PUBLIC REPO HYGIENE (NO COPYRIGHTED PDFs OR THIRD-PARTY DOCXs) ==='
 $forbidden = Get-ChildItem -Path $repoRoot -Filter '*.pdf' -Recurse | Where-Object {
     $_.Name -notmatch '^(Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI|Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5|To_Tom_Tat_On_Thi_EE7215_Nhom5)\.pdf$'
 }
-if ($forbidden.Count -gt 0) {
+$forbiddenDocx = Get-ChildItem -Path $repoRoot -Filter '*.docx' -Recurse | Where-Object {
+    $_.Name -notmatch '^Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI\.docx$'
+}
+if ($forbidden.Count -gt 0 -or $forbiddenDocx.Count -gt 0) {
     foreach ($fb in $forbidden) { Write-Output "[ERROR] Unexpected third-party PDF in public repo: $($fb.FullName)"; $errors++ }
+    foreach ($fd in $forbiddenDocx) { Write-Output "[ERROR] Unexpected third-party DOCX in public repo: $($fd.FullName)"; $errors++ }
 } else {
-    Write-Output '[OK] Only authored original PDFs exist in public repo (0 third-party textbooks).'
+    Write-Output '[OK] Only authored original PDFs & DOCX exist in public repo (0 third-party textbooks/samples).'
 }
 
 Write-Output '=== 3. CHECKING SHA-256 PARITY WITH DESKTOP DELIVERABLES (if present) ==='

@@ -1,6 +1,6 @@
-# Bảng Đối Chiếu Nguồn Giáo Trình Gốc — Tiểu Luận Thạc Sĩ HaUI V6 (EE7215)
+# Bảng Đối Chiếu Nguồn Giáo Trình Gốc — Tiểu Luận Thạc Sĩ HaUI V7 (EE7215)
 
-> **Mục đích:** Chứng minh minh bạch 100% tính chuẩn xác học thuật của toàn bộ **21 hình ảnh cắt nguyên bản từ giáo trình**, **34 công thức OMML gắn mã trích dẫn `[1]`–`[4]`** và **08 bảng biểu** trong tiểu luận [`Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx`](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) (`62 trang`, Phiên bản V6) — tuyệt đối **không tự vẽ lại sơ đồ, không thêm công thức ngoài giáo trình và không bịa đặt số liệu**.
+> **Mục đích:** Chứng minh minh bạch 100% tính chuẩn xác học thuật của toàn bộ **21 hình ảnh cắt nguyên bản từ giáo trình**, **34 công thức OMML gắn mã trích dẫn `[1]`–`[4]`** và **08 bảng biểu** trong tiểu luận [`Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx`](./Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) (`52 trang`, Phiên bản V7 — định dạng chuẩn mẫu tiểu luận học phần Thạc sĩ HaUI `14 pt`, không phụ thuộc PPT) — tuyệt đối **không tự vẽ lại sơ đồ, không thêm công thức ngoài giáo trình và không bịa đặt số liệu**.
 
 ---
 
@@ -15,35 +15,35 @@
 
 ## Phần 1. Đối chiếu Toàn bộ 21 Hình ảnh Nguyên bản Cắt từ Giáo trình (`Hình 1.1` → `Hình 5.2`)
 
-| Hình trong V6 | Trang (V6) | Tệp ảnh nguyên bản (`assets/`) | Nguồn gốc cắt nguyên bản trong giáo trình |
+| Hình trong V7 | Trang (V7) | Tệp ảnh nguyên bản (`assets/`) | Nguồn gốc cắt nguyên bản trong giáo trình |
 | :---: | :---: | :--- | :--- |
-| **Hình 1.1** | `4` | `fig1_1_overview.png` | `[2, tr. 12, slide 23]` và `[1, Hình 15-4, tr. 228]` |
-| **Hình 1.2** | `5` | `fig1_2_stator_laminations.png` | `[1, Hình 15-1, tr. 227]` và `[2, tr. 12, slide 24]` |
-| **Hình 1.3** | `6` | `fig1_3_two_phase_winding.png` | `[2, tr. 13, slide 26]` và `[2, tr. 16, slide 31]` |
-| **Hình 1.4** | `7` | `fig1_4_24slot_winding.png` | `[2, tr. 17, slide 33]` |
-| **Hình 1.5** | `8` | `fig1_5_rotor_squirrel.png` | `[1, Hình 15-2, 15-3, tr. 227–228]` và `[2, tr. 13, slide 25]` |
-| **Hình 1.6** | `10` | `fig1_6_shaded_pole.png` | `[1, Hình 21-7, tr. 325]` |
-| **Hình 2.1** | `14` | `fig2_1_principle_ferraris.png` | `[1, Hình 11-3, tr. 169]` và `[1, Hình 21-1, tr. 320]` |
-| **Hình 2.2** | `15` | `fig2_2_torque_split.png` | `[1, Hình 21-2, tr. 320]` |
-| **Hình 2.3** | `17` | `fig2_3_elliptical_field.png` | `[1, Hình 11-4, 11-5, tr. 170–171]` và `[2, tr. 17, slide 34]` |
-| **Hình 2.4** | `18` | `fig2_4_cap_phasor.png` | `[1, Hình 21-6, tr. 324]` |
-| **Hình 2.5** | `19` | `fig2_5_shaded_phasor.png` | `[1, Hình 21-8, tr. 325]` |
-| **Hình 3.1** | `24` | `fig3_1_five_starting.png` | `[1, Hình 21-5a, b, c, d, tr. 324]` |
-| **Hình 3.2** | `25` | `fig3_2_dktd_curves.png` | `[2, slides 41–45, tr. 21–23]` |
-| **Hình 3.3** | `28` | `fig3_3_speed_control.png` | `[1, Hình 19-13, 19-14, 19-15, tr. 296–297]` |
-| **Hình 4.1** | `31` | `fig4_1_equiv_circuit.png` | `[1, Hình 21-4, tr. 322]` |
-| **Hình 4.2** | `32` | `fig4_2_two_phase_sym.png` | `[2, slides 37–38, tr. 19]` |
-| **Hình 4.3** | `34` | `fig4_3_rotor_res.png` | `[1, Hình 21-3, tr. 321]` |
-| **Hình 4.4** | `36` | `fig4_4_energy_flow.png` | `[1, Hình 16-7, tr. 243]` |
-| **Hình 4.5** | `37` | `fig4_5_ac_servo.png` | `[3, Hình 3.14 & Hình 3.15, tr. 49–50]` |
-| **Hình 5.1** | `39` | `fig5_1_3ph_to_1ph.png` | `[1, Hình 21-9, tr. 325]` |
-| **Hình 5.2** | `40` | `fig5_2_compare_motors_orig.png` | Tổng hợp ảnh cấu tạo nguyên bản từ `[2, tr. 13, sl. 48, 60]`, `[3, Hình 4.9, 4.20]`, `[4, tr. 48, 82, 87]` |
+| **Hình 1.1** | `10` | `fig1_1_overview.png` | `[2, tr. 12, slide 23]` và `[1, Hình 15-4, tr. 228]` |
+| **Hình 1.2** | `11` | `fig1_2_stator_laminations.png` | `[1, Hình 15-1, tr. 227]` và `[2, tr. 12, slide 24]` |
+| **Hình 1.3** | `12` | `fig1_3_two_phase_winding.png` | `[2, tr. 13, slide 26]` và `[2, tr. 16, slide 31]` |
+| **Hình 1.4** | `13` | `fig1_4_24slot_winding.png` | `[2, tr. 17, slide 33]` |
+| **Hình 1.5** | `14` | `fig1_5_rotor_squirrel.png` | `[1, Hình 15-2, 15-3, tr. 227–228]` và `[2, tr. 13, slide 25]` |
+| **Hình 1.6** | `16` | `fig1_6_shaded_pole.png` | `[1, Hình 21-7, tr. 325]` |
+| **Hình 2.1** | `20` | `fig2_1_principle_ferraris.png` | `[1, Hình 11-3, tr. 169]` và `[1, Hình 21-1, tr. 320]` |
+| **Hình 2.2** | `22` | `fig2_2_torque_split.png` | `[1, Hình 21-2, tr. 320]` |
+| **Hình 2.3** | `23` | `fig2_3_elliptical_field.png` | `[1, Hình 11-4, 11-5, tr. 170–171]` và `[2, tr. 17, slide 34]` |
+| **Hình 2.4** | `24` | `fig2_4_cap_phasor.png` | `[1, Hình 21-6, tr. 324]` |
+| **Hình 2.5** | `25` | `fig2_5_shaded_phasor.png` | `[1, Hình 21-8, tr. 325]` |
+| **Hình 3.1** | `30` | `fig3_1_five_starting.png` | `[1, Hình 21-5a, b, c, d, tr. 324]` |
+| **Hình 3.2** | `31` | `fig3_2_dktd_curves.png` | `[2, slides 41–45, tr. 21–23]` |
+| **Hình 3.3** | `34` | `fig3_3_speed_control.png` | `[1, Hình 19-13, 19-14, 19-15, tr. 296–297]` |
+| **Hình 4.1** | `37` | `fig4_1_equiv_circuit.png` | `[1, Hình 21-4, tr. 322]` |
+| **Hình 4.2** | `38` | `fig4_2_two_phase_sym.png` | `[2, slides 37–38, tr. 19]` |
+| **Hình 4.3** | `40` | `fig4_3_rotor_res.png` | `[1, Hình 21-3, tr. 321]` |
+| **Hình 4.4** | `42` | `fig4_4_energy_flow.png` | `[1, Hình 16-7, tr. 243]` |
+| **Hình 4.5** | `43` | `fig4_5_ac_servo.png` | `[3, Hình 3.14 & Hình 3.15, tr. 49–50]` |
+| **Hình 5.1** | `45` | `fig5_1_3ph_to_1ph.png` | `[1, Hình 21-9, tr. 325]` |
+| **Hình 5.2** | `46` | `fig5_2_compare_motors_orig.png` | Tổng hợp ảnh cấu tạo nguyên bản từ `[2, tr. 13, sl. 48, 60]`, `[3, Hình 4.9, 4.20]`, `[4, tr. 48, 82, 87]` |
 
 ---
 
 ## Phần 2. Đối chiếu Toàn bộ 34 Công thức Toán học OMML Gắn Mã `[1]`–`[4]`
 
-| Nhãn trong V6 | Nội dung công thức nguyên bản | Công thức / Trang nguồn gốc |
+| Nhãn trong V7 | Nội dung công thức nguyên bản | Công thức / Trang nguồn gốc |
 | :---: | :--- | :--- |
 | **(2.1) `[1]`** | $n_1 = 60f_1/p$, $\omega_1 = 2\pi n_1/60 = 2\pi f_1/p$ | `[1, tr. 238, 247]` |
 | **(2.2) `[1]`** | $s = (n_1-n)/n_1$, $f_2 = s f_1$ | `[1, tr. 238]` |
@@ -82,8 +82,8 @@
 
 ---
 
-## Phần 3. Xác nhận Tự động (Zero-Error Certification — V6)
+## Phần 3. Xác nhận Tự động (Zero-Error Certification — V7)
 
-- **OpenXML Validator (`ValidateDocx.cs`):** `0 ERRORS, 0 WARNINGS` (`33` thành phần XML, `27` quan hệ, `21/21` hình cắt nguyên bản chuẩn khổ A4, `34/34` công thức OMML đều mang mã tham khảo `[1]`–`[4]` hợp lệ, `100% Times New Roman + Cambria Math`).
-- **Đồng bộ Mục lục & Phân trang (`build_thesis_v6.ps1`):** `62 trang` (`Cover=2, Front=10, Main=50`, `diffs=0` cho 95/95 mốc trang).
-- **Kiểm định Toàn vẹn Kho (`verify_repo_integrity.ps1`):** `0` liên kết hỏng, `0` tài liệu bản quyền bên thứ ba, `100%` khớp SHA-256 giữa bản máy trạm và GitHub `hungktkthd/hoctap`.
+- **OpenXML Validator (`ValidateDocx.cs`):** `0 ERRORS, 0 WARNINGS` (`2` section đúng chuẩn mẫu tiểu luận HaUI `14 pt`, `22` ảnh nhúng = `1` Logo HaUI bìa + `21/21` hình cắt nguyên bản giáo trình, `34/34` công thức OMML đều mang mã tham khảo `[1]`–`[4]` hợp lệ, `0` liên kết PPT/GitHub trong thân tiểu luận, `100% Times New Roman 14 pt + Cambria Math 14 pt`).
+- **Đồng bộ Mục lục & Phân trang (`build_thesis_v7.ps1`):** `52 trang` (Trang bìa `1` không đánh số, thân bài đánh số liên tục `2–52` căn giữa đầu trang, `diffs=0` cho `90/90` mốc trang).
+- **Kiểm định Toàn vẹn Kho (`verify_repo_integrity.ps1`):** `0` liên kết hỏng, `0` tài liệu bản quyền/mẫu bên thứ ba, `100%` khớp SHA-256 giữa bản máy trạm và GitHub `hungktkthd/hoctap`.

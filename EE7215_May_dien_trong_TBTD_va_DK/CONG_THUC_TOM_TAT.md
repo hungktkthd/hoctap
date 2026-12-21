@@ -1,6 +1,6 @@
 # Tổng hợp 34 Công thức Nguyên bản Gắn Mã `[1]`–`[4]` & Bảng tra nhanh Ôn tập — EE7215
 
-> Tài liệu tra cứu nhanh (hiển thị toán học KaTeX trực tiếp trên GitHub) đồng bộ 100% với **Tiểu luận Thạc sĩ HaUI V6** (`62 trang`, `21 hình ảnh nguyên bản giáo trình`, `8 bảng`, `34 công thức OMML gắn mã [1]–[4]`) và **Slide Nhóm 5**, đối chiếu trực tiếp từ 04 giáo trình gốc `[1]`–`[4]`.
+> Tài liệu tra cứu nhanh (hiển thị toán học KaTeX trực tiếp trên GitHub) đồng bộ 100% với **Tiểu luận Thạc sĩ HaUI V7** (`52 trang`, mẫu học phần HaUI `14 pt`, `21 hình ảnh nguyên bản giáo trình`, `8 bảng`, `34 công thức OMML gắn mã [1]–[4]`), đối chiếu trực tiếp từ 04 giáo trình gốc `[1]`–`[4]`.
 
 ---
 
