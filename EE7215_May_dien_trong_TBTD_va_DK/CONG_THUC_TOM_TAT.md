@@ -1,6 +1,6 @@
-# Tổng hợp 34 Công thức Nguyên bản Gắn Mã `[1]`–`[4]` & Bảng tra nhanh Ôn tập — EE7215
+# Tổng hợp 31 Công thức Nguyên bản Gắn Mã `[1]`–`[3]` — Động cơ IM 1 pha (EE7215)
 
-> Tài liệu tra cứu nhanh (hiển thị toán học KaTeX trực tiếp trên GitHub) đồng bộ 100% với **Tiểu luận Thạc sĩ HaUI V7** (`52 trang`, mẫu học phần HaUI `14 pt`, `21 hình ảnh nguyên bản giáo trình`, `8 bảng`, `34 công thức OMML gắn mã [1]–[4]`), đối chiếu trực tiếp từ 04 giáo trình gốc `[1]`–`[4]`.
+> Tài liệu tra cứu nhanh (hiển thị toán học KaTeX trực tiếp trên GitHub) đồng bộ 100% với **Tiểu luận Thạc sĩ HaUI V8** (`63 trang`, mẫu học phần HaUI `14 pt`, tập trung 100% Động cơ IM 1 pha, `36 hình ảnh nguyên bản phóng to Ultra-HD`, `8 bảng`, `31 công thức OMML gắn mã [1]–[3]`), đối chiếu trực tiếp từ các giáo trình gốc `[1]`–`[3]`.
 
 ---
 
@@ -83,22 +83,4 @@
 
 ---
 
-## Chương 5 — Ba Phương trình Đặc trưng Đối chiếu & Ghi nhớ Cấu tạo 8 Động cơ (`(5.1)` → `(5.3)`)
-
-1. **(5.1) `[4]` — Góc bước cơ bản động cơ Bước (Stepper)** `[4, tr. 57–58]`, `[3, tr. 73]`:
-   $$\alpha = \frac{360^\circ}{K}; \qquad K = m n_1 n_2 p$$
-2. **(5.2) `[4]` — Đặc tính cơ tuyến tính động cơ DC Servo kích từ độc lập** `[4, tr. 47–48]`:
-   $$\nu = \alpha - m$$
-3. **(5.3) `[2], [4]` — Sức điện động, mômen và tốc độ động cơ BLDC** `[2, slides 59–74]`, `[4, tr. 77–78]`:
-   $$E = 2 N l r B \omega; \qquad T = 4 N r l B i; \qquad n = 60 f_{\text{IC}}$$
-
-- **Tương đồng cốt lõi**: `7/8` động cơ dùng nguyên lý điện từ trường (lõi thép KTĐ ghép lá mang dây quấn + phần động cách nhau khe hở không khí), trừ **ĐC Siêu âm** dùng gốm áp điện và đĩa ma sát ép sát.
-- **Khác biệt nhanh nhất qua Rôto & Bộ phận đặc thù**:
-  1. **ĐC Bước**: Rôto răng sắt từ / NCVC không dây quấn; chia góc bước theo `(5.1) [4]`, chạy vòng hở.
-  2. **ĐC Servo**: Thân AC/DC (DC Servo theo `(5.2) [4]`) gắn **Encoder / Resolver** đuôi trục phản hồi vòng kín.
-  3. **ĐC BLDC**: Rôto NCVC, bỏ chổi than–cổ góp, tích hợp **cảm biến Hall** + nghịch lưu điện tử theo `(5.3) [2], [4]`.
-  4. **ĐC PMSM**: Rôto **NCVC gắn bề mặt (SPM) hoặc đặt chìm (IPM)**, dây quấn sin tối ưu điều khiển FOC.
-  5. **ĐC IM 1 pha *(Trọng tâm)***: **Rôto lồng sóc** nhôm/đồng đúc vát nghiêng, 2 dây quấn $W_A, W_B$ lệch $90^\circ$ + **tụ $C_k/C_{lv}$ & CTLT** nối thẳng lưới 1 pha 220 V.
-  6. **ĐC Giảm tốc (DD)**: Đường kính lớn, nhiều cực NCVC, trục rỗng **nối thẳng tải bỏ hộp số**.
-  7. **ĐC Siêu âm**: **Không lõi thép & không dây quấn**; sóng uốn gốm áp điện truyền lực bằng ma sát.
-  8. **ĐC Tuyến tính (LSRM / Linear)**: Cắt dọc & **trải phẳng** động cơ quay (Stator $S_1..S_9$ & Translator $T_1..T_6$ `[2, sl. 99–100]`), bỏ vít me bi/dây đai.
+*(Toàn bộ 31 phương trình trên tương ứng 1-1 với Chương 2, Chương 3 và Chương 4 trong Tiểu luận Thạc sĩ HaUI V8.)*

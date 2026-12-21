@@ -7,7 +7,7 @@
 
 ## 1. Cấu tạo cốt lõi (Bản chất máy điện 2 pha bất đối xứng)
 
-![Cấu tạo tổng thể động cơ IM 1 pha](../assets/fig1_1_overview.png)
+![Cấu tạo tổng thể động cơ IM 1 pha](../assets/fig1_01_overview_dktd.png)
 
 - **Lõi thép Stato:** Ghép từ lá thép kỹ thuật điện (KTĐ) dày `0,35 ÷ 0,5 mm` phủ sơn cách điện 2 mặt để giảm tổn hao dòng xoáy Foucault và từ trễ `[1, tr. 226]`.
 - **Dây quấn Stato 2 pha lệch $90^\circ$ điện:**
@@ -21,7 +21,7 @@
 
 ## 2. Nguyên lý hoạt động & Thuyết hai từ trường quay (Ferraris)
 
-![Đặc tính mômen nguyên bản Hình 21-2](../assets/fig2_2_torque_split.png)
+![Đặc tính mômen nguyên bản Hình 21-2](../assets/fig2_03_torque_split.png)
 
 1. **Phân tích STĐ đập mạch `[1, CT (11-4a), tr. 169]`:**
    $$F(\alpha, t) = F_m \sin\omega t \cos\alpha = \frac{1}{2} F_m \sin(\omega t - \alpha) + \frac{1}{2} F_m \sin(\omega t + \alpha) = F_1 + F_2$$
@@ -53,7 +53,7 @@
 
 ## 4. Mạch điện thay thế Hình 21-4, Ảnh hưởng $r'_2$ & Chuyển đổi ĐC 3 pha sang 1 pha
 
-![Mạch điện thay thế Hình 21-4](../assets/fig4_1_equiv_circuit.png)
+![Mạch điện thay thế Hình 21-4](../assets/fig4_01_equiv_circuit.png)
 
 - **Biểu thức mômen và bảo toàn công suất `[1, CT (21-3)–(21-8), tr. 321–323]`:**
   $$M = \frac{1}{\omega_1}\left[I'^2_{2A}\frac{r'_2}{s} - I'^2_{2B}\frac{r'_2}{2 - s}\right], \qquad P_{\text{cơ}} = (1 - s)\left(P_{\text{đt},A} - P_{\text{đt},B}\right)$$

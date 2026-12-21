@@ -745,9 +745,10 @@ namespace HaUIThesis
 
         string BuildTocRowDocx(string leftText, string pageStr, int indentTwips, bool bold, string bookmarkId, bool compact = false)
         {
-            int sz = compact ? 25 : 26;
-            string lineSp = compact ? "260" : "288";
-            string aftSp = compact ? "24" : "44";
+            int sz = compact ? 23 : 26;
+            string lineSp = compact ? "240" : "288";
+            string aftSp = compact ? "10" : "44";
+            string befSp = bold ? "60" : (compact ? "8" : "18");
             string wLeft, hLeft, wPg, hPg;
             ParseInline(leftText, sz, bold, false, "000000", out wLeft, out hLeft);
             ParseInline(pageStr, sz, bold, false, "000000", out wPg, out hPg);
@@ -755,7 +756,7 @@ namespace HaUIThesis
                            (bold ? "<w:b/><w:bCs/>" : "") + "<w:sz w:val=\"" + sz + "\"/><w:szCs w:val=\"" + sz + "\"/></w:rPr>";
             var sb = new StringBuilder();
             sb.Append("<w:p><w:pPr><w:tabs><w:tab w:val=\"right\" w:leader=\"dot\" w:pos=\"8787\"/></w:tabs>");
-            sb.Append("<w:spacing w:before=\"").Append(bold ? "60" : "18").Append("\" w:after=\"").Append(aftSp).Append("\" w:line=\"").Append(lineSp).Append("\" w:lineRule=\"auto\"/>");
+            sb.Append("<w:spacing w:before=\"").Append(befSp).Append("\" w:after=\"").Append(aftSp).Append("\" w:line=\"").Append(lineSp).Append("\" w:lineRule=\"auto\"/>");
             sb.Append("<w:ind w:left=\"").Append(indentTwips).Append("\"/></w:pPr>");
             sb.Append("<w:hyperlink w:anchor=\"").Append(bookmarkId).Append("\" w:history=\"1\">");
             sb.Append(wLeft);
@@ -1116,7 +1117,7 @@ namespace HaUIThesis
   /* TOC / LOT / LOF */
   .toc-list { width: 100%; }
   .toc-row { display: flex; align-items: flex-end; margin: 2pt 0; font-size: 13pt; line-height: 1.35; }
-  .toc-compact { font-size: 12pt; line-height: 1.26; margin: 1.5pt 0; }
+  .toc-compact { font-size: 11.2pt; line-height: 1.18; margin: 0.7pt 0; }
   .toc-bold { font-weight: bold; margin-top: 4pt; }
   .toc-t { flex: 0 1 auto; }
   .toc-dots { flex: 1 1 auto; border-bottom: 1pt dotted #000; margin: 0 4pt 3pt 4pt; min-width: 14pt; }

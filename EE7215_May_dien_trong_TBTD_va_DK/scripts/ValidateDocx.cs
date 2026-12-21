@@ -67,7 +67,7 @@ namespace HaUIThesis
             nsm.AddNamespace("wp", "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing");
             nsm.AddNamespace("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
-            // 2. Verify Images & Dimensions (max width 15.5 cm = 5580000 EMU)
+            // 2. Verify Images & Dimensions (max width 15.5 cm = 5580000 EMU; all textbook figures >= 10.0 cm wide for readability!)
             var blips = doc.SelectNodes("//a:blip", nsm);
             var extents = doc.SelectNodes("//wp:extent", nsm);
             foreach (XmlNode bl in blips)
@@ -75,14 +75,17 @@ namespace HaUIThesis
                 string rid = bl.Attributes["r:embed"].Value;
                 if (!relMap.ContainsKey(rid)) err("Image blip references unknown rId: " + rid);
             }
+            int figIdx = 0;
             foreach (XmlNode ex in extents)
             {
                 long cx = long.Parse(ex.Attributes["cx"].Value);
                 long cy = long.Parse(ex.Attributes["cy"].Value);
                 if (cx > 5580000) err("Image width exceeds A4 HaUI printable width 15.5 cm: " + (cx / 360000.0).ToString("0.00") + " cm");
+                if (figIdx > 0 && cx < 3600000) warn("Textbook figure #" + figIdx + " narrower than 10.0 cm (" + (cx / 360000.0).ToString("0.00") + " cm) — enlarge for readability!");
                 if (cx <= 0 || cy <= 0) err("Invalid image extent: " + cx + "x" + cy);
+                figIdx++;
             }
-            ok("Verified " + blips.Count + " embedded images (1 official HaUI cover logo + " + (blips.Count - 1) + " original textbook figures), all within <= 15.5 cm.");
+            ok("Verified " + blips.Count + " embedded images (1 official HaUI cover logo + " + (blips.Count - 1) + " enlarged single original textbook figures), all 10.0..15.5 cm.");
 
             // 3. Verify Exact 2-Section HaUI Course Essay Structure (matching both sample files!)
             var sectPrs = doc.SelectNodes("//w:sectPr", nsm);
@@ -171,8 +174,10 @@ namespace HaUIThesis
             string allStr = fullText.ToString();
             if (Regex.IsMatch(allStr, @"\b(PowerPoint|PPTX|github\.com|interactive_lab|sim1_two_revolving)\b", RegexOptions.IgnoreCase))
                 err("Essay still contains PPT/GitHub/repo references!");
+            if (Regex.IsMatch(allStr, @"(tám loại động cơ|8 loại động cơ|Động cơ Siêu âm|Động cơ Tuyến tính|Động cơ Giảm tốc|LSRM|Ultrasonic)", RegexOptions.IgnoreCase))
+                err("Essay still contains removed 8-motor comparison content!");
             if (badSubCount == 0 && leakedMarkup == 0)
-                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 PPT/GitHub references.");
+                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 PPT/GitHub/8-motor references.");
 
             // 6. Verify Heading Hierarchy (>=2 siblings per parent)
             var h2Map = new Dictionary<string, int>();

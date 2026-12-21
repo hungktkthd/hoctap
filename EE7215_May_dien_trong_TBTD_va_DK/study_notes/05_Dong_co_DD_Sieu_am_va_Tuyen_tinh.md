@@ -36,7 +36,7 @@
 
 ## 4. Tổng kết Đối chiếu Cấu tạo Giải phẫu 8 Loại Động cơ EE7215
 
-![Tổng hợp hình ảnh cấu tạo nguyên bản các họ động cơ chính](../assets/fig5_2_compare_motors_orig.png)
+*(Hình ảnh đối chiếu riêng trong kho ôn thi tổng hợp — xem bảng so sánh chi tiết bên trên từ các giáo trình `[1]`–`[4]`.)*
 
 ### Quy luật ghi nhớ nhanh cho bài thi Thạc sĩ
 1. **Tương đồng cốt lõi (`7/8`):** Trừ Động cơ Siêu âm (áp điện – ma sát), cả `7/8` động cơ còn lại đều gồm **Stato (lõi lá thép KTĐ + dây quấn)** và **Rôto / Translator** ngăn cách bởi **khe hở không khí không tiếp xúc cơ khí**.
