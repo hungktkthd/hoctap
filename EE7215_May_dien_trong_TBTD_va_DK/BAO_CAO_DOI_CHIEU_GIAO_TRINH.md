@@ -25,7 +25,7 @@
 | **Hình 1.6** | `14` | `15,2 cm` | `fig1_06_mmf_dist.png` | `[2, tr. 16, slide 31]` |
 | **Hình 1.7** | `15` | `15,2 cm` | `fig1_07_24slot_winding.png` | `[2, tr. 17, slide 33]` *(đã khôi phục công thức đỉnh $\alpha_{es}=2\pi p/N_s=2\pi/24$)* |
 | **Hình 1.8** | `16` | `11,5 cm` | `fig1_08_cage_winding.png` | `[1, Hình 15-2, tr. 227]` |
-| **Hình 1.9** | `16` | `14,6 cm` | `fig1_09_rotor_slots.png` | `[1, Hình 15-3, tr. 228]` *(đã mở rộng trọn hai thanh dẫn trái/phải)* |
+| **Hình 1.9** | `17` | `14,6 cm` | `fig1_09_rotor_slots.png` | `[1, Hình 15-3, tr. 228]` *(mở rộng trọn hai thanh dẫn trái/phải + làm nét scan)* |
 | **Hình 1.10** | `17` | `13,6 cm` | `fig1_10_rotor_real.png` | `[2, tr. 13, slide 25]` |
 | **Hình 1.11** | `19` | `10,6 cm` | `fig1_11_shaded_pole.png` | `[1, Hình 21-7, tr. 325]` |
 | **Hình 2.1** | `23` | `15,0 cm` | `fig2_01_ferraris_mmf.png` | `[1, Hình 11-3, tr. 169]` |
@@ -33,8 +33,8 @@
 | **Hình 2.3** | `25` | `14,4 cm` | `fig2_03_torque_split.png` | `[1, Hình 21-2, tr. 320]` |
 | **Hình 2.4** | `26` | `11,2 cm` | `fig2_04_elliptic_amp.png` | `[1, Hình 11-4, tr. 170]` |
 | **Hình 2.5** | `27` | `10,6 cm` | `fig2_05_elliptic_phase.png` | `[1, Hình 11-5, tr. 171]` |
-| **Hình 2.6** | `28` | `13,4 cm` | `fig2_06_two_phase_vec.png` | `[2, tr. 17, slide 34]` |
-| **Hình 2.7** | `29` | `12,0 cm` | `fig2_07_two_phase_diagram.png` | `[2, tr. 18, slide 35]` *(bổ sung đồ thị véctơ $F_1, F_2$ góc $\theta, \beta$)* |
+| **Hình 2.6** | `27` | `13,4 cm` | `fig2_06_two_phase_vec.png` | `[2, tr. 17, slide 34]` |
+| **Hình 2.7** | `29` | `13,0 cm` | `fig2_07_two_phase_diagram.png` | `[2, tr. 18, slide 35]` *(khôi phục đủ cuộn `A`, `F_1A`, `+ω` + tăng tương phản vectơ màu)* |
 | **Hình 2.8** | `30` | `11,2 cm` | `fig2_08_cap_phasor.png` | `[1, Hình 21-6, tr. 324]` |
 | **Hình 2.9** | `31` | `10,2 cm` | `fig2_09_shaded_phasor.png` | `[1, Hình 21-8, tr. 325]` |
 | **Hình 3.1** | `34` | `15,4 cm` | `fig3_01_starting_circuits.png` | `[1, Hình 21-5a, b, c, d, tr. 324]` |
@@ -106,6 +106,7 @@
 ## Phần 3. Xác nhận Kiểm toán Pháp y & Tự động (Zero-Fabrication Certification — V9)
 
 - **Kiểm toán 100% nguyên bản không bịa đặt (Zero-Fabrication):** Đã đọc trực tiếp hơn 65 trang gốc của cả 04 giáo trình `[1]`–`[4]`, hiệu đính công thức `(2.7) [2]`, sửa vật lý từ thông vòng ngắn mạch `Φ_c − Φ'_c` (`2.4.1`), sửa số trang `CT (16-35)` (`tr. 247`), thay thế toàn bộ mục 5.3 tự tổng hợp cũ bằng nội dung nguyên bản 100% về ĐC chấp hành KĐB hai pha từ `[3, tr. 49–50]` & `[4, tr. 51–56]`, và loại bỏ 100% thông số/ví dụ không xuất hiện trong `[1]`–`[4]`.
-- **OpenXML Validator (`ValidateDocx.cs`):** `0 ERRORS, 0 WARNINGS` (`2` section đúng chuẩn mẫu tiểu luận HaUI `14 pt`, `42` ảnh nhúng = `1` Logo HaUI bìa + `41/41` hình cắt đơn lẻ phóng to Ultra-HD đều đạt chiều rộng `10,2–15,4 cm` không cắt mất ký hiệu, `35/35` công thức OMML đều mang mã tham khảo `[1]`–`[4]` hợp lệ, `0` tham chiếu PPT/GitHub/8 động cơ, `100% Times New Roman 14 pt + Cambria Math 14 pt`).
-- **Đồng bộ Mục lục & Phân trang (`build_thesis_v9.ps1`):** `63 trang` (Trang bìa `1` không đánh số, thân bài đánh số liên tục `2–63` căn giữa đầu trang, `diffs=0` cho `110/110` mốc trang).
+- **Vòng rà soát khung mở rộng & Làm nét bảo toàn 100% nội dung (V10):** Kiểm tra cả 41 hình trên khung ngữ cảnh mở rộng `+6,5%` của trang sách gốc, khắc phục triệt để **13 hình cắt thiếu chi tiết** (cung ngoài trên Hình 1.3, mép trên khung Hình 1.4, đường nối cuộn dây trên Hình 1.6, đầu trên & vành phải lồng sóc Hình 1.8, đầu trục Hình 1.10, trục `0`/`2` bên phải Hình 2.3, trục `a` & `ωt=7π/4` bên trái Hình 2.5, cuộn `A` & `F_1A` & `+ω` Hình 2.7, nhãn `C_k` bên phải Hình 3.1, đỉnh `Î` Hình 3.2–3.3, số `1` của `1,0` Hình 3.8, đỉnh `I_A` Hình 4.2, hai nhãn `s` bên phải Hình 5.6); đồng thời áp dụng quy trình làm nét 4 chế độ giữ nguyên 100% nét/chữ gốc (khử dấu mờ xanh cyan `[3]`, khử hạt bụi scan 1–2 px, làm đậm rõ nét mạch xám mờ `[2]` và tăng nét Unsharp Mask).
+- **OpenXML Validator (`ValidateDocx.cs`):** `0 ERRORS, 0 WARNINGS` (`2` section đúng chuẩn mẫu tiểu luận HaUI `14 pt`, `42` ảnh nhúng = `1` Logo HaUI bìa + `41/41` hình cắt đơn lẻ phóng to Ultra-HD đều đạt chiều rộng `10,2–15,4 cm` không khuyết ký hiệu, `35/35` công thức OMML đều mang mã tham khảo `[1]`–`[4]` hợp lệ, `0` tham chiếu PPT/GitHub/8 động cơ, `100% Times New Roman 14 pt + Cambria Math 14 pt`).
+- **Đồng bộ Mục lục & Phân trang (`build_thesis_v10.ps1`):** `63 trang` (Trang bìa `1` không đánh số, thân bài đánh số liên tục `2–63` căn giữa đầu trang, `Bảng 1.1` gọn trọn trong 1 trang `20`, `diffs=0` cho `110/110` mốc trang).
 - **Kiểm định Toàn vẹn Kho (`verify_repo_integrity.ps1`):** `0` liên kết hỏng, `0` tài liệu bản quyền/mẫu bên thứ ba, `100%` khớp SHA-256 giữa bản máy trạm và GitHub `hungktkthd/hoctap`.

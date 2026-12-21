@@ -77,7 +77,7 @@
 
 ## 6. Mã nguồn tái lập tài liệu (`scripts/`)
 
-Thư mục [`scripts/`](./scripts/) chứa toàn bộ mã nguồn C# (.NET Framework — không cần cài thêm thư viện ngoài) cùng kịch bản 1-click [`build_and_validate.ps1`](./scripts/build_and_validate.ps1), [`build_thesis_v9.ps1`](./scripts/build_thesis_v9.ps1) và [`CropOriginalFigsV9.ps1`](./scripts/CropOriginalFigsV9.ps1) dùng để:
+Thư mục [`scripts/`](./scripts/) chứa toàn bộ mã nguồn C# (.NET Framework — không cần cài thêm thư viện ngoài) cùng kịch bản 1-click [`build_and_validate.ps1`](./scripts/build_and_validate.ps1), [`build_thesis_v10.ps1`](./scripts/build_thesis_v10.ps1) và [`CropOriginalFigsV10.ps1`](./scripts/CropOriginalFigsV10.ps1) dùng để:
 - Tái cắt 4K, tự động cắt sát viền trắng và nhúng Logo HaUI chính thức (`haui_logo.png`) cùng **41 hình ảnh đơn lẻ phóng to Ultra-HD** (`10,2 – 15,4 cm`) từ 04 giáo trình `[1]`–`[4]` trong thư mục [`assets/`](./assets/).
 - Sinh tệp Word `.docx` chuẩn mẫu học phần HaUI `14 pt` kèm 35 công thức OMML gắn mã trích dẫn `[1]`–`[4]` và trường `PAGEREF` (`DocxOoxmlEngine.cs`, `ThesisContentPart1.cs`, `ThesisContentPart2.cs`).
 - Xuất bản in PDF vector hợp nhất 63 trang (`@page :first` không đánh số bìa, thân bài đánh số `2–63` căn giữa đầu trang), kiểm định OpenXML đạt `0 ERRORS, 0 WARNINGS` (`ValidateDocx.cs`) và kiểm định toàn vẹn liên kết – bản quyền – SHA-256 kho lưu trữ ([`verify_repo_integrity.ps1`](./scripts/verify_repo_integrity.ps1)).
