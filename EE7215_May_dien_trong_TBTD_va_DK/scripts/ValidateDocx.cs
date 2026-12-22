@@ -176,8 +176,12 @@ namespace HaUIThesis
                 err("Essay still contains PPT/GitHub/repo references!");
             if (Regex.IsMatch(allStr, @"(tám loại động cơ|8 loại động cơ|Động cơ Siêu âm|Động cơ Tuyến tính|Động cơ Giảm tốc|LSRM|Ultrasonic)", RegexOptions.IgnoreCase))
                 err("Essay still contains removed 8-motor comparison content!");
+            if (Regex.IsMatch(allStr, @"\[\d+,\s*tr\."))
+                err("Essay still contains page-number citations [N, tr. ...]!");
+            if (allStr.Contains("Lý do chọn đề tài"))
+                err("Essay still contains removed 'Lý do chọn đề tài' subheading!");
             if (badSubCount == 0 && leakedMarkup == 0)
-                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 PPT/GitHub/8-motor references.");
+                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 page-number citations, 0 PPT/GitHub/8-motor references.");
 
             // 6. Verify Heading Hierarchy (>=2 siblings per parent)
             var h2Map = new Dictionary<string, int>();

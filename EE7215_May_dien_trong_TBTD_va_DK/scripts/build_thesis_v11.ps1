@@ -1,11 +1,11 @@
-﻿# Full 2-Pass Convergent Build Script — V10 (HaUI 14pt Form, 100% Textbook Verified, 41 HD single figures, 35 OMML eqs)
-# Usage: powershell -ExecutionPolicy Bypass -File .\build_thesis_v10.ps1
+﻿# Full 2-Pass Convergent Build Script — V11 (HaUI 14pt Form, 100% Textbook Verified, 41 HD single figures, 35 OMML eqs)
+# Usage: powershell -ExecutionPolicy Bypass -File .\build_thesis_v11.ps1
 
 $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $rootDir   = Split-Path -Parent $scriptDir
 $figsDir   = Join-Path $rootDir 'assets'
-$tmpDir    = Join-Path $env:TEMP 'ee7215_v10_full_build'
+$tmpDir    = Join-Path $env:TEMP 'ee7215_v11_full_build'
 New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
 
 $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
@@ -30,7 +30,7 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-public static class PdfBookmarkProbeV10Repo
+public static class PdfBookmarkProbeV11Repo
 {
     public static Dictionary<string, int> ExtractPages(string pdfPath, out int totalPages)
     {
@@ -96,7 +96,7 @@ public static class PdfBookmarkProbeV10Repo
 "@
 Add-Type -TypeDefinition $probeCs
 
-function Prepare-UnifiedHtmlV10([string]$fullHtmlPath, [string]$outHtmlPath, [bool]$injectProbeLinks) {
+function Prepare-UnifiedHtmlV11([string]$fullHtmlPath, [string]$outHtmlPath, [bool]$injectProbeLinks) {
     $html = [System.IO.File]::ReadAllText($fullHtmlPath, [System.Text.Encoding]::UTF8)
     $cssOverride = @"
 <style>
@@ -140,33 +140,33 @@ function Print-EdgePdf([string]$htmlPath, [string]$pdfPath, [string]$udName) {
     if (-not (Test-Path $pdfPath)) { throw "Edge failed to render $pdfPath" }
 }
 
-$p1Docx = Join-Path $tmpDir 'v10_pass1.docx'
-$p1Html = Join-Path $tmpDir 'v10_pass1.html'
+$p1Docx = Join-Path $tmpDir 'v11_pass1.docx'
+$p1Html = Join-Path $tmpDir 'v11_pass1.html'
 [HaUIThesis.ThesisBuilder]::BuildAll($figsDir, $p1Docx, $p1Html, $null) | Out-Null
 
-$probeHtml = Join-Path $tmpDir 'v10_probe1.html'
-$probePdf  = Join-Path $tmpDir 'v10_probe1.pdf'
-Prepare-UnifiedHtmlV10 $p1Html $probeHtml $true
+$probeHtml = Join-Path $tmpDir 'v11_probe1.html'
+$probePdf  = Join-Path $tmpDir 'v11_probe1.pdf'
+Prepare-UnifiedHtmlV11 $p1Html $probeHtml $true
 Print-EdgePdf $probeHtml $probePdf 'ud_p1'
 
 $total1 = 0
-$map1 = [PdfBookmarkProbeV10Repo]::ExtractPages($probePdf, [ref]$total1)
+$map1 = [PdfBookmarkProbeV11Repo]::ExtractPages($probePdf, [ref]$total1)
 $pm = New-Object 'System.Collections.Generic.Dictionary[string,string]'
 foreach ($kv in $map1.GetEnumerator()) { $pm[$kv.Key] = $kv.Value.ToString() }
 
 $finalDocx = Join-Path $rootDir 'Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx'
 $finalPdf  = Join-Path $rootDir 'Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf'
-$finalHtml = Join-Path $tmpDir 'v10_final.html'
+$finalHtml = Join-Path $tmpDir 'v11_final.html'
 $total2 = 0
 
 for ($iter = 2; $iter -le 3; $iter++) {
     [HaUIThesis.ThesisBuilder]::BuildAll($figsDir, $finalDocx, $finalHtml, $pm) | Out-Null
-    $ph2 = Join-Path $tmpDir "v10_probe$iter.html"
-    $pp2 = Join-Path $tmpDir "v10_probe$iter.pdf"
-    Prepare-UnifiedHtmlV10 $finalHtml $ph2 $true
+    $ph2 = Join-Path $tmpDir "v11_probe$iter.html"
+    $pp2 = Join-Path $tmpDir "v11_probe$iter.pdf"
+    Prepare-UnifiedHtmlV11 $finalHtml $ph2 $true
     Print-EdgePdf $ph2 $pp2 "ud_p$iter"
     $total2 = 0
-    $m2 = [PdfBookmarkProbeV10Repo]::ExtractPages($pp2, [ref]$total2)
+    $m2 = [PdfBookmarkProbeV11Repo]::ExtractPages($pp2, [ref]$total2)
     $pmNew = New-Object 'System.Collections.Generic.Dictionary[string,string]'
     foreach ($kv in $m2.GetEnumerator()) { $pmNew[$kv.Key] = $kv.Value.ToString() }
     $diffs = 0
@@ -178,10 +178,10 @@ for ($iter = 2; $iter -le 3; $iter++) {
     if ($diffs -eq 0) { break }
 }
 
-$cleanHtml = Join-Path $tmpDir 'v10_clean.html'
-Prepare-UnifiedHtmlV10 $finalHtml $cleanHtml $false
+$cleanHtml = Join-Path $tmpDir 'v11_clean.html'
+Prepare-UnifiedHtmlV11 $finalHtml $cleanHtml $false
 Print-EdgePdf $cleanHtml $finalPdf 'ud_clean'
 
 $errs = [HaUIThesis.DocxValidator]::Validate($finalDocx)
 if ($errs -ne 0) { throw "DOCX validation failed with $errs errors!" }
-Write-Output ("SUCCESS V10: $total2 pages | DOCX={0:N1} KB | PDF={1:N1} KB" -f ((Get-Item $finalDocx).Length/1KB), ((Get-Item $finalPdf).Length/1KB))
+Write-Output ("SUCCESS V11: $total2 pages | DOCX={0:N1} KB | PDF={1:N1} KB" -f ((Get-Item $finalDocx).Length/1KB), ((Get-Item $finalPdf).Length/1KB))

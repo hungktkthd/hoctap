@@ -1,10 +1,10 @@
 # TIẾN ĐỘ DỰ ÁN & HỒ SƠ BÀN GIAO CHO AI / CHATGPT KHÁC (EE7215 — HaUI)
 
-> **Cập nhật lần cuối:** `21/12/2026`  
+> **Cập nhật lần cuối:** `22/12/2026`  
 > **Kho GitHub công khai:** https://github.com/hungktkthd/hoctap (nhánh `main`)  
 > **Cổng học liệu GitHub Pages:** https://hungktkthd.github.io/hoctap/  
 > **Raw URL tệp này (gửi thẳng cho ChatGPT đọc):** https://raw.githubusercontent.com/hungktkthd/hoctap/main/TIEN_DO_VA_BAN_GIAO_AI.md  
-> **Trạng thái hiện tại:** **HOÀN THÀNH 100% PHIÊN BẢN V10 — CẮT CHUẨN ZERO-CLIP & LÀM NÉT 4 CHẾ ĐỘ BẢO TOÀN 100% NỘI DUNG GỐC (41 HÌNH ULTRA-HD + 35 CÔNG THỨC OMML GẮN MÃ `[1]`–`[4]`, MẪU HaUI `14 pt`, 63 TRANG)** (`0 ERRORS, 0 WARNINGS` trên `ValidateDocx.cs` & `0 ERRORS` trên `verify_repo_integrity.ps1`).
+> **Trạng thái hiện tại:** **HOÀN THÀNH 100% PHIÊN BẢN V11 — 61 TRANG (RÚT GỌN MỞ ĐẦU 1 TRANG, TRÍCH DẪN GỌN `[1]`–`[4]` KHÔNG SỐ TRANG, CHƯƠNG 6 KẾT LUẬN VÀ KIẾN NGHỊ, 41 HÌNH ZERO-CLIP & LÀM NÉT 4K, 35 CÔNG THỨC OMML)** (`0 ERRORS, 0 WARNINGS` trên `ValidateDocx.cs` & `0 ERRORS` trên `verify_repo_integrity.ps1`).
 
 ---
 
@@ -72,7 +72,8 @@ Hãy đọc kỹ trạng thái hiện tại ở tài liệu bàn giao trên và 
 | **Giai đoạn 4–5 (V6–V7 — Hình gốc & mẫu HaUI `14 pt`)** | Chuyển sang ảnh cắt nguyên bản gắn mã `[1]`–`[4]`, tái thiết kế chuẩn 2-section mẫu tiểu luận HaUI `14 pt` (01 bìa Logo HaUI + thân bài không phụ thuộc PPT), mã học viên `2026700059` & `2026700235`. | ✅ **XONG** |
 | **Giai đoạn 6 (V8 — Bỏ so sánh 8 ĐC, tách đơn lẻ phóng to 4K)** | Loại bỏ hoàn toàn phần so sánh 8 động cơ, tách đơn lẻ toàn bộ ảnh ghép thành hình khổ lớn `10,2–15,4 cm`. | ✅ **XONG** |
 | **Giai đoạn 7 (V9 — Kiểm toán Pháp y 100% Công thức, Hình ảnh & Lời văn)** | Đọc đối chiếu trực tiếp >65 trang gốc `[1]`–`[4]`: sửa lỗi ngược dấu `(2.7) [2]`, sửa `Φ_c − Φ'_c` (`2.4.1`), sửa trang `CT (16-35)` (`tr. 247`), khớp `(4.15)` với `CT (16-25)–(16-26)`, bổ sung `CT (19-8)–(19-9)`, thanh lọc 100% nội dung ngoài giáo trình và tái cấu trúc Chương 5.2 nguyên bản từ `[3, tr. 49–50]` & `[4, tr. 51–56]` (bổ sung `(5.1)`–`(5.5)` và 5 hình mới). | ✅ **XONG** |
-| **Giai đoạn 8 (V10 — Rà soát Khung Mở Rộng Zero-Clip & Làm Nét 4 Chế Độ)** | Dựng 5 bảng đối chiếu khung mở rộng `+6,5%` cho cả 41 hình trên trang sách gốc, phát hiện và khắc phục triệt để **13 hình cắt thiếu chi tiết** (cung ngoài trên Hình 1.3, khung trên Hình 1.4, đường nối cuộn dây trên Hình 1.6, đầu trên & vành phải lồng sóc Hình 1.8, đầu trục Hình 1.10, trục `0`/`2` Hình 2.3, trục `a` & `ωt=7π/4` Hình 2.5, cuộn `A` + `F_1A` + `+ω` Hình 2.7, nhãn `C_k` Hình 3.1, đỉnh `Î` Hình 3.2–3.3, chữ số `1` của `1,0` Hình 3.8, đỉnh `I_A` Hình 4.2, hai nhãn `s` Hình 5.6); áp dụng làm nét bảo toàn 100% nội dung gốc (`mono_scan`, `pale_line_slide`, `color_diagram`/`thin_color_diagram`, `photo`) làm đậm rõ toàn bộ mạch nét xám mờ `[2]` và xóa sạch watermark xanh `[3]`. Giữ trọn **63 trang** (`Bảng 1.1` gọn nguyên 1 trang `20`, `diffs=0` trên `110/110` mốc, **`0 ERRORS, 0 WARNINGS`**). | ✅ **XONG (`0 ERRORS`)** |
+| **Giai đoạn 8 (V10 — Rà soát Khung Mở Rộng Zero-Clip & Làm Nét 4 Chế Độ)** | Dựng 5 bảng đối chiếu khung mở rộng `+6,5%` cho cả 41 hình trên trang sách gốc, khắc phục 13 hình cắt thiếu chi tiết và áp dụng làm nét 4 chế độ giữ nguyên 100% nội dung gốc. | ✅ **XONG** |
+| **Giai đoạn 9 (V11 — Tinh gọn Mở đầu, Chuẩn hóa trích dẫn `[1]`–`[4]`, Chương 6 riêng)** | Thực hiện đúng 3 góp ý biên tập: **(1)** Rút gọn `MỞ ĐẦU` còn 3 đoạn dẫn nhập ngắn gọn nằm trọn trong 1 trang (tr. 8), bỏ tiêu đề phụ `"Lý do chọn đề tài"`, `"Mục tiêu nghiên cứu"`, `"Đối tượng và phạm vi nghiên cứu"`; **(2)** Loại bỏ toàn bộ số trang `tr. ...` và mã hình/công thức phụ khỏi mọi trích dẫn trong văn bản, chú thích hình và nguồn bảng — chỉ giữ trích dẫn gọn `[1]`–`[4]`; **(3)** Tách phần kết luận thành **`CHƯƠNG 6. KẾT LUẬN VÀ KIẾN NGHỊ`** (`6.1. Kết luận`, `6.2. Kiến nghị`, tr. 59–60). Tổng **61 trang**, `diffs=0` trên `112/112` mốc, **`0 ERRORS, 0 WARNINGS`**. | ✅ **XONG (`0 ERRORS`)** |
 
 ---
 
@@ -84,8 +85,8 @@ Hãy đọc kỹ trạng thái hiện tại ở tài liệu bàn giao trên và 
 - [`TIEN_DO_VA_BAN_GIAO_AI.md`](./TIEN_DO_VA_BAN_GIAO_AI.md) — Hồ sơ tiến độ & bàn giao cho AI/ChatGPT khác (tệp này).
 
 ### B. Tài liệu chính học phần (`EE7215_May_dien_trong_TBTD_va_DK/`)
-- [`Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx`](./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) — **Tiểu luận Word V10 mẫu HaUI `14 pt`** (`14,629.1 KB`, 63 trang, 100% nguyên bản `[1]`–`[4]` không bịa số liệu, 01 bìa Logo HaUI, 41 hình đơn lẻ cắt chuẩn Zero-Clip & làm nét Ultra-HD `10,2–15,4 cm`, 35 công thức OMML gắn `[1]`–`[4]`, 8 bảng, `0 ERRORS, 0 WARNINGS`).
-- [`Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf`](./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf) — **Bản PDF vector V10 chuẩn in A4** (`16,820.3 KB`, 63 trang: Bìa `1` không đánh số + Thân bài `2–63` căn giữa đầu trang, khớp `110/110` mốc Mục lục/Danh mục).
+- [`Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx`](./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx) — **Tiểu luận Word V11 mẫu HaUI `14 pt`** (`14,627.0 KB`, 61 trang, 6 chương gồm `CHƯƠNG 6. KẾT LUẬN VÀ KIẾN NGHỊ`, Mở đầu 1 trang, trích dẫn gọn `[1]`–`[4]`, 41 hình đơn lẻ cắt chuẩn Zero-Clip & làm nét 4K, 35 công thức OMML gắn `[1]`–`[4]`, 8 bảng, `0 ERRORS, 0 WARNINGS`).
+- [`Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf`](./EE7215_May_dien_trong_TBTD_va_DK/Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf) — **Bản PDF vector V11 chuẩn in A4** (`16,801.0 KB`, 61 trang: Bìa `1` không đánh số + Thân bài `2–61` căn giữa đầu trang, khớp `112/112` mốc Mục lục/Danh mục).
 - [`Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx`](./EE7215_May_dien_trong_TBTD_va_DK/Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx) & [`.pdf`](./EE7215_May_dien_trong_TBTD_va_DK/Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf) — Bài thuyết trình 32 slide độc lập.
 - [`To_Tom_Tat_On_Thi_EE7215_Nhom5.pdf`](./EE7215_May_dien_trong_TBTD_va_DK/To_Tom_Tat_On_Thi_EE7215_Nhom5.pdf) — **Tờ tóm tắt ôn thi in 2 mặt trên 1 tờ A4** (2 trang, đồng bộ V9).
 - [`BAO_CAO_DOI_CHIEU_GIAO_TRINH.md`](./EE7215_May_dien_trong_TBTD_va_DK/BAO_CAO_DOI_CHIEU_GIAO_TRINH.md) — Ma trận đối chiếu chi tiết 41 hình phóng to & 35 công thức V9 tới từng trang `[1]`–`[4]`.
@@ -97,22 +98,22 @@ Hãy đọc kỹ trạng thái hiện tại ở tài liệu bàn giao trên và 
 - [`scripts/`](./EE7215_May_dien_trong_TBTD_va_DK/scripts/) — Trọn bộ mã nguồn tái lập 1-click trên Windows PowerShell 5.1 (.NET Framework C#):
   - `DocxOoxmlEngine.cs`, `ThesisContentPart1.cs`, `ThesisContentPart2.cs` (sinh `.docx` & `.html` V9)
   - `ValidateDocx.cs` (kiểm định 2-section HaUI `14 pt`, 42 ảnh tất cả `10,0–15,5 cm`, `35/35` công thức OMML gắn `[1]`–`[4]`, `0` tham chiếu PPT/GitHub/8 động cơ)
-  - `build_and_validate.ps1` (1-click dựng lại `.docx` V10 và kiểm định `0 ERRORS, 0 WARNINGS`)
-  - `build_thesis_v10.ps1` (quy trình 2 vòng hội tụ `diffs=0` + xuất PDF vector 63 trang)
+  - `build_and_validate.ps1` (1-click dựng lại `.docx` V11 và kiểm định `0 ERRORS, 0 WARNINGS`)
+  - `build_thesis_v11.ps1` (quy trình 2 vòng hội tụ `diffs=0` + xuất PDF vector 61 trang)
   - `CropOriginalFigsV10.ps1` (render 4K 27 trang sách gốc `[1]`–`[4]` + cắt chuẩn Zero-Clip & làm nét 4 chế độ 41 hình đơn lẻ Ultra-HD)
   - `cheatsheet_ee7215.html` & `verify_repo_integrity.ps1`
 - [`simulations/`](./EE7215_May_dien_trong_TBTD_va_DK/simulations/), [`interactive_lab/index.html`](./EE7215_May_dien_trong_TBTD_va_DK/interactive_lab/index.html) & [`study_notes/`](./EE7215_May_dien_trong_TBTD_va_DK/study_notes/) — Học liệu số bổ trợ ôn thi.
 
 ---
 
-## 6. ĐỐI CHIẾU SHA-256 BÀN GIAO (DESKTOP ↔ GITHUB — V10)
+## 6. ĐỐI CHIẾU SHA-256 BÀN GIAO (DESKTOP ↔ GITHUB — V11)
 
 Cả 5 tệp nhị phân bàn giao tại `C:\Users\MCC\OneDrive\Máy tính\ppt\` khớp byte-by-byte (`100% SHA-256`) với kho GitHub `hungktkthd/hoctap`:
 
 | Tệp trên Desktop (`OneDrive\Máy tính\ppt\`) | Tệp tương ứng trên GitHub (`EE7215_...`) | Kích thước | SHA-256 (12 ký tự đầu) |
 | :--- | :--- | :---: | :---: |
-| `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx` | `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx` | `14,629.1 KB` | `871D5EA9C037` |
-| `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf` | `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf` | `16,820.3 KB` | `879E81399951` |
+| `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx` | `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx` | `14,627.0 KB` | `F96B9D7CDE3D` |
+| `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf` | `Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.pdf` | `16,801.0 KB` | `211A65568B49` |
 | `nhóm 5_da_sua33.pptx` | `Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pptx` | `3,822.3 KB` | `7386367BDCBA` |
 | `Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf` | `Slide_Thuyet_trinh_Dong_co_IM_1_pha_Nhom5.pdf` | `2,867.9 KB` | `B303B6FD450A` |
 | `To_Tom_Tat_On_Thi_EE7215_Nhom5.pdf` | `To_Tom_Tat_On_Thi_EE7215_Nhom5.pdf` | `395.4 KB` | `27C6093CF7F6` |
@@ -122,11 +123,11 @@ Cả 5 tệp nhị phân bàn giao tại `C:\Users\MCC\OneDrive\Máy tính\ppt\`
 ## 7. CÁCH TÁI LẬP & KIỂM ĐỊNH 1-CLICK (WINDOWS POWERSHELL 5.1)
 
 ```powershell
-# 1. Dựng lại tệp Word .docx V10 (mẫu HaUI 14 pt, 41 hình Zero-Clip & làm nét, 35 CT OMML) + kiểm định OpenXML (0 ERRORS)
+# 1. Dựng lại tệp Word .docx V11 (61 trang, mẫu HaUI 14 pt, 41 hình Zero-Clip & làm nét, 35 CT OMML) + kiểm định OpenXML (0 ERRORS)
 powershell -ExecutionPolicy Bypass -File .\EE7215_May_dien_trong_TBTD_va_DK\scripts\build_and_validate.ps1
 
-# 2. Dựng trọn bộ V10 DOCX + PDF vector 63 trang (tự động đo trang 2 vòng hội tụ diffs=0)
-powershell -ExecutionPolicy Bypass -File .\EE7215_May_dien_trong_TBTD_va_DK\scripts\build_thesis_v10.ps1
+# 2. Dựng trọn bộ V11 DOCX + PDF vector 61 trang (tự động đo trang 2 vòng hội tụ diffs=0)
+powershell -ExecutionPolicy Bypass -File .\EE7215_May_dien_trong_TBTD_va_DK\scripts\build_thesis_v11.ps1
 
 # 3. Kiểm định toàn vẹn kho (liên kết Markdown, vệ sinh bản quyền, khớp SHA-256 với Desktop)
 powershell -ExecutionPolicy Bypass -File .\EE7215_May_dien_trong_TBTD_va_DK\scripts\verify_repo_integrity.ps1
