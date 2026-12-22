@@ -174,14 +174,14 @@ namespace HaUIThesis
             string allStr = fullText.ToString();
             if (Regex.IsMatch(allStr, @"\b(PowerPoint|PPTX|github\.com|interactive_lab|sim1_two_revolving)\b", RegexOptions.IgnoreCase))
                 err("Essay still contains PPT/GitHub/repo references!");
-            if (Regex.IsMatch(allStr, @"(tám loại động cơ|8 loại động cơ|Động cơ Siêu âm|Động cơ Tuyến tính|Động cơ Giảm tốc|LSRM|Ultrasonic)", RegexOptions.IgnoreCase))
-                err("Essay still contains removed 8-motor comparison content!");
+            if (Regex.IsMatch(allStr, @"(tám loại động cơ|8 loại động cơ|Động cơ Siêu âm|Động cơ Tuyến tính|Động cơ Giảm tốc|LSRM|Ultrasonic|AC ServoMotor|rôto hình cốc rỗng)", RegexOptions.IgnoreCase))
+                err("Essay still contains removed non-IM-1-phase content!");
             if (Regex.IsMatch(allStr, @"\[\d+,\s*tr\."))
                 err("Essay still contains page-number citations [N, tr. ...]!");
             if (allStr.Contains("Lý do chọn đề tài"))
                 err("Essay still contains removed 'Lý do chọn đề tài' subheading!");
             if (badSubCount == 0 && leakedMarkup == 0)
-                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 page-number citations, 0 PPT/GitHub/8-motor references.");
+                ok("Verified 100% Times New Roman (14pt body) + Cambria Math (OMML), 0 forbidden Unicode sub/sup, 0 leaked markup, 0 page-number citations, 0 PPT/GitHub/non-IM1ph references.");
 
             // 6. Verify Heading Hierarchy (>=2 siblings per parent)
             var h2Map = new Dictionary<string, int>();
@@ -224,8 +224,17 @@ namespace HaUIThesis
             var figCaptions = new List<Tuple<int, string>>();
             var tblCaptions = new List<Tuple<int, string>>();
             int mainStartIdx = 0;
+            int moDauIdx = -1, mucLucIdx = -1;
             for (int i = 0; i < bodyParagraphTexts.Count; i++)
-                if (bodyParagraphTexts[i] == "MỞ ĐẦU") { mainStartIdx = i; break; }
+            {
+                if (moDauIdx < 0 && bodyParagraphTexts[i] == "MỞ ĐẦU") moDauIdx = i;
+                if (mucLucIdx < 0 && bodyParagraphTexts[i] == "MỤC LỤC") mucLucIdx = i;
+                if (bodyParagraphTexts[i].StartsWith("CHƯƠNG 1.")) mainStartIdx = i;
+            }
+            if (moDauIdx < 0 || mucLucIdx < 0 || moDauIdx > mucLucIdx)
+                err("Front matter order error: MỞ ĐẦU must come BEFORE MỤC LỤC!");
+            else
+                ok("Verified exact front-matter order: Bìa -> MỞ ĐẦU -> MỤC LỤC -> DANH MỤC HÌNH ẢNH -> DANH MỤC BẢNG BIỂU -> CHƯƠNG 1.");
 
             for (int i = mainStartIdx; i < bodyParagraphTexts.Count; i++)
             {

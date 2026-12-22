@@ -102,9 +102,9 @@ namespace HaUIThesis
  new[] { 1800, 2250, 2250, 2487 }, "Nguồn: Tổng hợp trực tiếp từ [1].", true, 11.5);
 
  // =========================================================================
- // CHƯƠNG 4. MÔ HÌNH TOÁN HỌC, MẠCH ĐIỆN THAY THẾ VÀ QUAN HỆ NĂNG LƯỢNG
+ // CHƯƠNG 4. MÔ HÌNH TOÁN HỌC, QUAN HỆ NĂNG LƯỢNG VÀ ỨNG DỤNG THỰC TIỄN
  // =========================================================================
- b.AddChapter("CHƯƠNG 4. MÔ HÌNH TOÁN HỌC, MẠCH ĐIỆN THAY THẾ VÀ QUAN HỆ NĂNG LƯỢNG");
+ b.AddChapter("CHƯƠNG 4. MÔ HÌNH TOÁN HỌC, QUAN HỆ NĂNG LƯỢNG VÀ ỨNG DỤNG THỰC TIỄN");
 
  b.AddH2("4.1. Hệ phương trình điện từ cơ bản và mạch điện thay thế");
  b.AddH3("4.1.1. Phương trình cân bằng điện áp Stato và mạch từ hóa thuận – ngược");
@@ -199,16 +199,11 @@ namespace HaUIThesis
  b.AddPara("Giản đồ năng lượng biểu diễn dòng luân chuyển công suất và các thành phần tổn hao của máy điện không đồng bộ ở cả ba chế độ làm việc (động cơ điện, máy phát điện và hãm điện từ) được trích nguyên bản từ [1] trên Hình 4.5. Trong động cơ không đồng bộ một pha, nhánh thuận vận hành theo giản đồ chế độ động cơ (Hình 4.5a) trong khi nhánh nghịch vận hành theo giản đồ chế độ hãm điện từ (Hình 4.5c), giải thích trực quan nguyên nhân khiến hiệu suất của động cơ một pha luôn thấp hơn động cơ ba pha cùng cỡ.", false);
  b.AddFigure("Hình 4.5:", "Giản đồ năng lượng của máy điện không đồng bộ ở các chế độ: a) động cơ điện; b) máy phát điện; c) hãm điện từ [1].", Fig(figsDir, "fig4_05_energy_flow.png"), 15.2, 9.6);
 
- // =========================================================================
- // CHƯƠNG 5. ỨNG DỤNG THỰC TIỄN VÀ MỞ RỘNG SANG ĐỘNG CƠ CHẤP HÀNH KĐB HAI PHA
- // =========================================================================
- b.AddChapter("CHƯƠNG 5. ỨNG DỤNG THỰC TIỄN VÀ MỞ RỘNG SANG ĐỘNG CƠ CHẤP HÀNH KHÔNG ĐỒNG BỘ HAI PHA");
+ b.AddH2("4.4. Ứng dụng thực tiễn và chuyển đổi động cơ ba pha sang lưới một pha");
+ b.AddH3("4.4.1. Phạm vi ứng dụng thực tiễn của động cơ không đồng bộ một pha");
+ b.AddPara("Theo các giáo trình [1] và [2], động cơ không đồng bộ một pha công suất từ vài oát đến vài trăm oát được sử dụng rộng rãi trong đời sống sinh hoạt hằng ngày và các thiết bị công nghiệp nhẹ không có nguồn ba pha, điển hình như quạt gió, máy quay đĩa, động cơ trong tủ lạnh, máy bơm nước cỡ nhỏ và các dụng cụ công suất nhỏ. Việc lựa chọn cấu hình mở máy trong năm phương pháp tiêu chuẩn căn cứ trực tiếp vào yêu cầu mômen mở máy của phụ tải, hiệu suất – hệ số công suất lúc làm việc và mức độ đơn giản về kết cấu, như tổng hợp trong Bảng 4.2.");
 
- b.AddH2("5.1. Ứng dụng động cơ một pha và chuyển đổi động cơ ba pha sang lưới một pha");
- b.AddH3("5.1.1. Phạm vi ứng dụng thực tiễn của động cơ không đồng bộ một pha");
- b.AddPara("Theo các giáo trình [1] và [2], động cơ không đồng bộ một pha công suất từ vài oát đến vài trăm oát được sử dụng rộng rãi trong đời sống sinh hoạt hằng ngày và các thiết bị công nghiệp nhẹ không có nguồn ba pha, điển hình như quạt gió, máy quay đĩa, động cơ trong tủ lạnh, máy bơm nước cỡ nhỏ và các dụng cụ công suất nhỏ. Việc lựa chọn cấu hình mở máy trong năm phương pháp tiêu chuẩn căn cứ trực tiếp vào yêu cầu mômen mở máy của phụ tải, hiệu suất – hệ số công suất lúc làm việc và mức độ đơn giản về kết cấu, như tổng hợp trong Bảng 5.1.");
-
- b.AddTable("Bảng 5.1:", "Định hướng lựa chọn cấu hình động cơ không đồng bộ một pha theo yêu cầu phụ tải",
+ b.AddTable("Bảng 4.2:", "Định hướng lựa chọn cấu hình động cơ không đồng bộ một pha theo yêu cầu phụ tải",
  new[] { "Yêu cầu đặc trưng của phụ tải", "Cấu hình IM 1 pha phù hợp", "Cơ sở kỹ thuật từ giáo trình [1], [2]" },
  new[] {
  new[] { "Công suất rất nhỏ, mômen mở máy rất nhỏ, không cần đảo chiều, ưu tiên kết cấu đơn giản nhất.", "Động cơ có vòng ngắn mạch (~F~)", "Không dây quấn phụ, không tụ, không CTLT; ~M~_{kđ} ≈ 35 ÷ 40% ~M~_{đm} [1], [2]." },
@@ -218,72 +213,27 @@ namespace HaUIThesis
  },
  new[] { 2750, 2150, 3887 }, "Nguồn: Tổng hợp trực tiếp từ [1] và [2].", true, 10.5);
 
- b.AddH3("5.1.2. Chuyển đổi động cơ không đồng bộ ba pha sang làm việc trên lưới một pha");
- b.AddPara("Trong một số trường hợp thực tế cần sử dụng động cơ không đồng bộ ba pha sẵn có trên nguồn lưới điện xoay chiều một pha, giáo trình [1] trình bày phương án đặt điện áp một pha vào hai dây quấn pha nối với nhau (theo kiểu đấu Sao Y hoặc Tam giác Δ), còn dây quấn pha thứ ba được nối thêm điện dung làm việc/mở máy (hoặc điện trở mở máy ~R~_{k}) đóng vai trò dây quấn phụ để mở máy và tăng cường mômen khi làm việc, như trích nguyên bản trên Hình 5.1.");
- b.AddFigure("Hình 5.1:", "Các sơ đồ đấu nối vận hành động cơ KĐB ba pha trên lưới điện một pha [1].", Fig(figsDir, "fig5_01_3ph_to_1ph.png"), 11.6, 13.6);
+ b.AddH3("4.4.2. Chuyển đổi động cơ không đồng bộ ba pha sang làm việc trên lưới một pha");
+ b.AddPara("Trong một số trường hợp thực tế cần sử dụng động cơ không đồng bộ ba pha sẵn có trên nguồn lưới điện xoay chiều một pha, giáo trình [1] trình bày phương án đặt điện áp một pha vào hai dây quấn pha nối với nhau (theo kiểu đấu Sao Y hoặc Tam giác Δ), còn dây quấn pha thứ ba được nối thêm điện dung làm việc/mở máy (hoặc điện trở mở máy ~R~_{k}) đóng vai trò dây quấn phụ để mở máy và tăng cường mômen khi làm việc, như trích nguyên bản trên Hình 4.6.");
+ b.AddFigure("Hình 4.6:", "Các sơ đồ đấu nối vận hành động cơ KĐB ba pha trên lưới điện một pha [1].", Fig(figsDir, "fig5_01_3ph_to_1ph.png"), 11.6, 13.6);
  b.AddPara("Tuy nhiên, kinh nghiệm vận hành và tính toán trong giáo trình [1] chỉ ra rằng khi đổi động cơ không đồng bộ ba pha sang làm việc như động cơ một pha kiểu điện dung thì các đặc tính làm việc của động cơ bị kém đi đáng kể trong khi chi phí bộ tụ điện dung lớn tăng cao. Vì lý do kinh tế và kỹ thuật đó, giáo trình [1] khuyến nghị chỉ thường chuyển đổi các động cơ không đồng bộ ba pha có công suất định mức không quá 1,7 kW sang động cơ một pha kiểu điện dung.");
 
- b.AddH2("5.2. Ứng dụng mở rộng sang động cơ chấp hành không đồng bộ hai pha");
- b.AddH3("5.2.1. Cấu tạo bốn dạng rôto và nguyên lý tạo mômen hai pha");
- b.AddPara("Một nhánh ứng dụng trực tiếp quan trọng của lý thuyết máy điện không đồng bộ hai pha – một pha trong lĩnh vực tự động hóa là động cơ chấp hành không đồng bộ hai pha (AC ServoMotor), có công suất chế tạo phổ biến từ 0,1 đến 300 W [3], [4]. Stato của máy ghép bằng lá thép kỹ thuật điện và bố trí hai dây quấn đặt lệch nhau một góc điện ~θ~ = 90° trong không gian: dây quấn kích thích ~W~_{kt} đặt dưới điện áp kích thích không đổi ~U~_{kt} = const và dây quấn điều khiển ~W~_{đk} đặt dưới điện áp điều khiển thay đổi được ~U~_{đk} [3], [4].");
- b.AddPara("Theo tài liệu [4], động cơ chấp hành không đồng bộ hai pha được phân loại theo bốn dạng kết cấu rôto: (1) rôto lồng sóc có lõi sắt và thanh dẫn đúc nhôm hoặc đồng thau có điện trở suất lớn; (2) rôto hình cốc rỗng không dẫn từ bằng nhôm hoặc duy-ra (hợp kim đồng – nhôm có điện trở suất cao) quay giữa Stato ngoài và Stato trong như trích nguyên bản từ [3] trên Hình 5.2, có tốc độ đồng bộ 1500 ÷ 30000 vòng/phút; (3) rôto rỗng dẫn từ có điện trở suất lớn không cần Stato trong; và (4) rôto khối sắt từ không răng rãnh. Về nguyên lý tạo mômen, với góc lệch không gian ~θ~ = ~π~/2 và điện áp kích thích không đổi (~I~_{kt} = const), mômen điện từ của động cơ chấp hành không đồng bộ hai pha xác định theo [4]:");
- b.AddEquation(M.Cat(M.Var("M"), M.Op("="), M.VarSub("M", "2pha", true), M.Op("="), M.VarSub("C", "M"), M.VarSub("I", "kt", true), M.VarSub("I", "đk", true), M.Txt("sin"), M.Var("β"), M.Txt("sin"), M.Var("θ"), M.Op("⇒"), M.Var("M"), M.Op("="), M.Var("C"), M.VarSub("I", "đk", true), M.Txt("sin"), M.Var("β")), "(5.1) [4]", true);
- b.AddPara("trong đó ~β~ là góc lệch pha thời gian giữa hai dòng điện kích thích và điều khiển (~I~_{kt}, ~I~_{đk}) [4].", false);
- b.AddFigure("Hình 5.2:", "Cấu tạo động cơ chấp hành không đồng bộ hai pha rôto hình cốc rỗng [3].", Fig(figsDir, "fig5_02_ac_servo_struct.png"), 15.4, 7.6);
-
- b.AddH3("5.2.2. Ba phương pháp điều khiển tốc độ: biên độ, pha và hỗn hợp");
- b.AddPara("Từ biểu thức mômen (5.1), tốc độ của động cơ chấp hành không đồng bộ hai pha được điều khiển bằng cách thay đổi trị số dòng điện điều khiển ~I~_{đk} (qua ~U~_{đk}), thay đổi góc pha ~β~, hoặc thay đổi đồng thời cả hai đại lượng theo ba phương pháp cơ bản trong các tài liệu [3] và [4]. Sử dụng hệ đơn vị tương đối với tốc độ tương đối ~ν~ = ~n~/~n~_{1}, mômen tương đối ~m~ = ~M~/~M~_{kđ0} (~M~_{kđ0} là mômen khởi động khi từ trường quay tròn), hệ số tín hiệu ~α~ = ~U~_{đk}/~U~_{kt}, tỷ số biến áp ~k~ = ~W~_{kt}/~W~_{đk} và điện áp điều khiển tương đối ~α~_{~e~} = ~αk~ [4], đặc tính làm việc của ba phương pháp được thiết lập như sau.");
- b.AddSubItemHeading("a) Điều khiển biên độ");
- b.AddPara("Giữ điện áp kích thích ~U~_{kt} = const và góc lệch pha ~β~ = 90° = const (nhờ bộ tạo pha), thay đổi biên độ điện áp điều khiển ~U~_{đk} (khi ~α~_{~e~} = 1 thì từ trường trong máy là từ trường quay tròn) [4]. Phương trình đặc tính cơ ~ν~ = ~f~(~m~) và đặc tính điều chỉnh ~ν~ = ~f~(~α~_{~e~}) có dạng [4]:");
- b.AddEquation(M.Cat(M.Var("ν"), M.Op("="), M.Frac(M.Cat(M.Txt("2"), M.Paren(M.Cat(M.VarSub("α", "e"), M.Op("−"), M.Var("m")))), M.Cat(M.Txt("1"), M.Op("+"), M.SubSup(M.Var("α"), M.Var("e"), M.Txt("2"))))), "(5.2) [4]", true);
- b.AddPara("Họ đặc tính nguyên bản trích từ [4] trên Hình 5.3 cho thấy các đường đặc tính cơ tuyến tính nhưng cắt nhau và đặc tính điều chỉnh không tuyến tính, làm giảm độ chính xác điều khiển [4].", false);
- b.AddFigure("Hình 5.3:", "Đặc tính cơ ~ν~ = ~f~(~m~) và đặc tính điều chỉnh ~ν~ = ~f~(~α~_{~e~}) khi điều khiển biên độ [4].", Fig(figsDir, "fig5_03_amp_ctrl_curves.png"), 15.0, 7.5);
-
- b.AddSubItemHeading("b) Điều khiển pha");
- b.AddPara("Giữ cố định biên độ cả hai điện áp ~U~_{kt} = const và ~U~_{đk} = const, chỉ thay đổi góc lệch pha thời gian ~β~ giữa hai pha bằng bộ dịch pha [4]. Phương trình đặc tính có dạng tuyến tính hoàn toàn theo sin~β~ và ~m~ [4]:");
- b.AddEquation(M.Cat(M.Var("ν"), M.Op("="), M.Txt("sin"), M.Var("β"), M.Op("−"), M.Var("m")), "(5.3) [4]", true);
- b.AddPara("Như thể hiện trên Hình 5.4 [4], cả đặc tính cơ và đặc tính điều chỉnh đều là các đường thẳng tuyến tính song song; tuy nhiên việc điều khiển bộ dịch pha tương đối phức tạp [4].", false);
- b.AddFigure("Hình 5.4:", "Đặc tính cơ ~ν~ = ~f~(~m~) và đặc tính điều chỉnh ~ν~ = ~f~(sin~β~) khi điều khiển pha [4].", Fig(figsDir, "fig5_04_phase_ctrl_curves.png"), 14.8, 7.5);
-
- b.AddSubItemHeading("c) Điều khiển hỗn hợp (biên – pha)");
- b.AddPara("Mắc thêm một tụ điện nối tiếp vào mạch kích thích sao cho điện áp kích thích ~U~_{kt} = ~U~ − ~U~_{~C~} thay đổi đồng thời cả biên độ lẫn góc pha theo tốc độ quay, kết hợp mắc điện trở điều chỉnh ~R~ ở mạch điều khiển [4]. Phương trình đặc tính được xác định bởi [4]:");
- b.AddEquation(M.Cat(M.Var("ν"), M.Op("="), M.Frac(M.Cat(M.Txt("2"), M.Paren(M.Cat(M.VarSub("α", "e"), M.Txt("sin"), M.Var("β"), M.Op("−"), M.Var("m")))), M.Cat(M.Txt("1"), M.Op("+"), M.SubSup(M.Var("α"), M.Var("e"), M.Txt("2"))))), "(5.4) [4]", true);
- b.AddPara("Họ đặc tính trích nguyên bản từ [4] thể hiện trên Hình 5.5 cho thấy tuy đặc tính chưa hoàn toàn tuyến tính nhưng sơ đồ rất đơn giản nên được sử dụng phổ biến trong thực tế [4]. Bảng 5.2 tổng hợp so sánh ba phương pháp điều khiển này.", false);
- b.AddFigure("Hình 5.5:", "Đặc tính cơ và đặc tính điều chỉnh khi điều khiển hỗn hợp biên – pha [4].", Fig(figsDir, "fig5_05_mixed_ctrl_curves.png"), 15.0, 7.5);
-
- b.AddTable("Bảng 5.2:", "So sánh ba phương pháp điều khiển động cơ chấp hành không đồng bộ hai pha",
- new[] { "Phương pháp điều khiển", "Đại lượng tác động và phương trình đặc tính", "Đặc điểm tuyến tính và thực tế áp dụng [4]" },
- new[] {
- new[] { "Điều khiển biên độ", "Giữ ~U~_{kt} = const, ~β~ = 90°; đổi ~U~_{đk}. CT (5.2): ~ν~ = 2(~α~_{~e~} − ~m~)/(1 + ~α~_{~e~}^{2}).", "Đặc tính cơ tuyến tính nhưng cắt nhau; đặc tính điều chỉnh phi tuyến nên điều khiển kém chính xác." },
- new[] { "Điều khiển pha", "Giữ ~U~_{kt} = const, ~U~_{đk} = const; đổi góc ~β~. CT (5.3): ~ν~ = sin~β~ − ~m~.", "Cả đặc tính cơ và đặc tính điều chỉnh đều tuyến tính tốt, nhưng bộ dịch pha phức tạp." },
- new[] { "Điều khiển hỗn hợp (biên – pha)", "Mắc tụ mạch kích thích và điện trở ~R~ mạch điều khiển. CT (5.4): ~ν~ = 2(~α~_{~e~}sin~β~ − ~m~)/(1 + ~α~_{~e~}^{2}).", "Sơ đồ rất đơn giản; độ phi tuyến nhỏ chấp nhận được khi không đòi hỏi độ chính xác quá cao nên rất hay gặp trong thực tế." }
- },
- new[] { 1950, 3200, 3637 }, "Nguồn: Tổng hợp trực tiếp từ [4].", true, 10.5);
-
- b.AddH3("5.2.3. Hiện tượng tự quay, hai nhóm nguyên nhân và biện pháp khắc phục");
- b.AddPara("Một yêu cầu bắt buộc đối với động cơ chấp hành không đồng bộ hai pha là khi cắt tín hiệu điều khiển (~U~_{đk} = 0), rôto phải dừng hẳn chứ không được tiếp tục quay (hiện tượng tự quay) [3], [4]. Tài liệu [4] chỉ rõ hiện tượng tự quay phát sinh từ hai nhóm nguyên nhân hoàn toàn khác nhau.");
- b.AddSubItemHeading("a) Nguyên nhân do nguyên lý làm việc (thông số điện trở rôto)");
- b.AddPara("Khi cắt tín hiệu điều khiển (~U~_{đk} = 0) trong khi cuộn kích thích vẫn nối lưới (~U~_{kt} ≠ 0), động cơ chấp hành hai pha lập tức biến thành động cơ không đồng bộ một pha với từ trường đập mạch (~M~_{2pha} chuyển sang ~M~_{1pha}) [4]. Ở động cơ không đồng bộ bình thường có điện trở rôto nhỏ nên hệ số trượt tới hạn nhỏ (~s~_{m} = 0,2 ÷ 0,3 < 1), tại điểm làm việc ~s~_{~A~} mômen tổng một pha vẫn dương (~M~_{1pha} > 0) khiến rôto tiếp tục quay theo quán tính [3], [4]. Để triệt tiêu hiện tượng tự quay, cần chế tạo rôto có điện trở lớn (rôto cốc rỗng điện trở suất cao) sao cho hệ số trượt tới hạn thỏa mãn điều kiện chống tự quay (thực tế chế tạo ~s~_{m} = 2 ÷ 4 theo [4] hoặc ~s~_{m} = 3 ÷ 4 theo [3]):");
- b.AddEquation(M.Cat(M.VarSub("s", "m"), M.Op("="), M.Frac(M.PrimeSub("r", "2"), M.Cat(M.VarSub("x", "1"), M.Op("+"), M.PrimeSub("x", "2"))), M.Op("≥"), M.Txt("1"), M.Txt("    (thực tế:  "), M.VarSub("s", "m"), M.Op("="), M.Txt("2 ÷ 4 hoặc 3 ÷ 4)")), "(5.5) [3], [4]", true);
- b.AddPara("Khi thỏa mãn (5.5), đường cong mômen tổng một pha ~M~_{1pha} nằm hoàn toàn trong vùng mômen hãm âm (~M~_{1pha} < 0 trên toàn khoảng 0 < ~s~ < 1), ngược chiều với quán tính quay làm động cơ dừng lại ngay lập tức khi cắt ~U~_{đk}, đồng thời tuyến tính hóa đặc tính cơ [3], [4]. Cơ chế dịch chuyển đường cong mômen khi tăng ~s~_{m} từ 0,5 lên 1 theo [4] và đặc tính chống tự quay ứng với ~s~_{m} = 3 ÷ 4 theo [3] được thể hiện rõ nét trên Hình 5.6 và Hình 5.7. Nhược điểm đánh đổi của kết cấu rôto rỗng là khe hở không khí lớn (~δ~ = 0,3 ÷ 1,4 mm) làm dòng từ hóa ~I~_{0} lớn, hệ số công suất cos~φ~ và hiệu suất thấp, trọng lượng máy lớn hơn [3].", false);
- b.AddFigure("Hình 5.6:", "Phân tích hiện tượng tự quay và khắc phục bằng tăng độ trượt tới hạn ~s~_{m} từ 0,5 lên 1 [4].", Fig(figsDir, "fig5_06_selfrun_ee4205.png"), 10.6, 14.5);
- b.AddFigure("Hình 5.7:", "Đặc tính cơ chống tự quay ứng với ~s~_{m} = 3 ÷ 4 của động cơ chấp hành KĐB hai pha [3].", Fig(figsDir, "fig5_07_ac_servo_curve.png"), 14.2, 12.0);
-
- b.AddSubItemHeading("b) Nguyên nhân do công nghệ chế tạo");
- b.AddPara("Ngoài nguyên nhân về thông số điện từ, tài liệu [4] còn chỉ ra trường hợp rôto vẫn tự quay ngay khi mới đóng ~U~_{kt} ≠ 0 dù chưa hề cấp ~U~_{đk} do bốn sai sót công nghệ chế tạo: (1) một số lá thép Stato cách điện không tốt tạo ngắn mạch về từ làm tăng dòng Foucault cục bộ có bản chất vật lý giống động cơ vòng ngắn mạch; (2) một vài vòng dây của dây quấn Stato bị ngắn mạch; (3) hai cuộn dây kích thích và điều khiển đặt lệch nhau góc khác 90°; và (4) khe hở không khí không đều hoặc thành rôto rỗng có độ dày không đều. Tất cả các lỗi này biến từ trường đập mạch thành từ trường quay elip sinh mômen khởi động khác không; biện pháp khắc phục là nâng cao tay nghề, chế tạo chính xác và cải tiến quy trình công nghệ [4]. Khi bảo đảm tốt các điều kiện trên, động cơ chấp hành không đồng bộ hai pha được ứng dụng rộng rãi trong rô bốt, băng tải – băng chuyền, cơ cấu lấy nét tự động máy ảnh, hệ thống theo dõi năng lượng mặt trời, định vị ăng-ten, máy cắt – tạo hình kim loại, chế biến gỗ/CNC và dệt may [4].");
-
  // =========================================================================
- // CHƯƠNG 6. KẾT LUẬN VÀ KIẾN NGHỊ (tách thành 1 chương riêng chuẩn HaUI)
+ // CHƯƠNG 5. KẾT LUẬN VÀ KIẾN NGHỊ (tách thành 1 chương riêng, 100% IM 1 pha)
  // =========================================================================
- b.AddChapter("CHƯƠNG 6. KẾT LUẬN VÀ KIẾN NGHỊ");
+ b.AddChapter("CHƯƠNG 5. KẾT LUẬN VÀ KIẾN NGHỊ");
 
- b.AddH2("6.1. Kết luận");
- b.AddPara("Bài tiểu luận “Nghiên cứu chi tiết động cơ không đồng bộ một pha” đã hệ thống hóa một cách khoa học, đồng nhất và đối chiếu trực tiếp từng công thức, hình vẽ với bốn tài liệu giáo trình chuẩn [1]–[4] toàn bộ các nội dung trọng tâm từ cấu tạo, nguyên lý điện từ, phương pháp mở máy – đảo chiều – điều chỉnh tốc độ, mô hình toán học, quan hệ năng lượng cho đến ứng dụng thực tiễn và sự mở rộng sang động cơ chấp hành không đồng bộ hai pha.");
+ b.AddH2("5.1. Kết luận");
+ b.AddPara("Bài tiểu luận “Nghiên cứu chi tiết động cơ không đồng bộ một pha” đã hệ thống hóa chặt chẽ, đồng nhất và đối chiếu trực tiếp từng công thức, hình vẽ với các tài liệu giáo trình chuẩn [1]–[4] toàn bộ các nội dung trọng tâm từ cấu tạo, nguyên lý từ trường quay, năm phương pháp mở máy – đảo chiều – điều chỉnh tốc độ, mô hình toán học, quan hệ năng lượng cho đến ứng dụng thực tiễn và chuyển đổi động cơ ba pha sang làm việc trên lưới một pha.");
  b.AddPara("Về cấu tạo và lý thuyết từ trường quay, động cơ không đồng bộ một pha công suất từ vài oát đến vài trăm oát có lõi sắt ghép từ lá thép kỹ thuật điện dày 0,5 mm, rôto lồng sóc (làm rãnh chéo một bước răng ở máy công suất nhỏ), khe hở không khí đều rất nhỏ (~δ~ = 0,2 ÷ 1 mm), hai dây quấn chính – phụ đặt lệch nhau 90° điện (sơ đồ 24 rãnh bố trí 16/24 rãnh cho cuộn chính và 8/24 rãnh cho cuộn phụ) kết hợp phần tử phụ trợ mở máy và bộ ngắt ly tâm cắt ở 75 ÷ 80% ~n~_{1}, hoặc kết cấu cực lồi có vòng ngắn mạch ~F~ ôm khoảng 1/3 cực từ [1], [2]. Theo thuyết hai từ trường quay (2.3), từ trường đập mạch một pha tương đương hai từ trường quay ngược chiều nhau làm mômen khởi động triệt tiêu tại ~s~ = 1; hệ phương trình (2.7)–(2.9) khẳng định tụ điện (~x~_{~C~} < 0) là giải pháp tối ưu để tiến tới từ trường quay tròn lý tưởng [1], [2].");
- b.AddPara("Về đặc tính mở máy, mô hình toán học và mở rộng ứng dụng, trong năm phương pháp mở máy tiêu chuẩn, loại tụ điện khởi động cho mômen mở máy lớn nhất (≈ 340 ÷ 350% ~M~_{đm}), loại tụ làm việc đạt độ tin cậy cao nhờ bỏ bộ ngắt ly tâm, còn loại tụ kép dung hòa tốt nhất cả mômen mở máy và hiệu suất – hệ số công suất xác lập [1], [2]. Mạch điện thay thế hai nhánh thuận – nghịch (Hình 4.1) cùng hệ phương trình (4.1)–(4.15) chứng minh rõ nguyên nhân làm giảm ~M~_{max} khi tăng điện trở rôto ~r~'_{2} (Hình 4.4) và cơ chế hãm điện từ gây tổn hao phụ của nhánh nghịch (~p~_{Cu2,B} = (2 − ~s~)~P~_{đt,B}) [1]. Chương 5 làm rõ giới hạn chuyển đổi động cơ ba pha sang lưới một pha kiểu điện dung (không quá 1,7 kW) [1] và hệ thống hóa đầy đủ ba phương pháp điều khiển biên độ, pha, hỗn hợp cùng điều kiện chống tự quay ~s~_{m} ≥ 1 (thực tế ~s~_{m} = 2 ÷ 4 [4] hoặc 3 ÷ 4 [3]) của động cơ chấp hành không đồng bộ hai pha.");
+ b.AddPara("Về đặc tính mở máy, mô hình toán học và ứng dụng, trong năm phương pháp mở máy tiêu chuẩn, loại tụ điện khởi động cho mômen mở máy lớn nhất (≈ 340 ÷ 350% ~M~_{đm}), loại tụ làm việc đạt độ tin cậy cao nhờ bỏ bộ ngắt ly tâm, còn loại tụ kép dung hòa tốt nhất cả mômen mở máy và hiệu suất – hệ số công suất xác lập [1], [2]. Mạch điện thay thế hai nhánh thuận – nghịch (Hình 4.1) cùng hệ phương trình (4.1)–(4.15) chứng minh rõ nguyên nhân làm giảm ~M~_{max} khi tăng điện trở rôto ~r~'_{2} (Hình 4.4), cơ chế hãm điện từ gây tổn hao phụ của nhánh nghịch (~p~_{Cu2,B} = (2 − ~s~)~P~_{đt,B}) và giới hạn chuyển đổi động cơ ba pha sang lưới một pha kiểu điện dung không quá 1,7 kW [1].");
 
- b.AddH2("6.2. Kiến nghị");
- b.AddPara("Từ kết quả phân tích của tiểu luận, các kiến nghị kỹ thuật được rút ra bám sát khuyến cáo của các giáo trình gốc gồm: lựa chọn đúng cấu hình mở máy trong năm phương pháp theo đặc tính mômen cản khởi động của phụ tải [1], [2]; chỉ áp dụng phương pháp điều chỉnh tốc độ bằng giảm điện áp Stato cho nhóm tải có mômen giảm theo tốc độ như quạt gió vì dải chỉnh cho tải mômen không đổi chỉ đạt khoảng 15% [1]; tuân thủ giới hạn công suất không vượt quá 1,7 kW khi đổi động cơ ba pha sang một pha kiểu điện dung [1]; và trong chế tạo động cơ chấp hành không đồng bộ hai pha cần bảo đảm đồng thời điều kiện thông số điện trở rôto (~s~_{m} ≥ 1, thực tế 2 ÷ 4 [4] hoặc 3 ÷ 4 [3]) lẫn độ chính xác công nghệ cách điện lá thép, góc đặt dây quấn 90° và độ đồng đều khe hở không khí nhằm loại bỏ triệt để hiện tượng tự quay [3], [4].");
+ b.AddH2("5.2. Kiến nghị");
+ b.AddPara("Từ kết quả nghiên cứu của tiểu luận, các kiến nghị kỹ thuật được rút ra bám sát trực tiếp khuyến cáo của các giáo trình gốc bao gồm:", false, false, "both", 60);
+ b.AddBullet("Lựa chọn đúng cấu hình mở máy trong năm phương pháp tiêu chuẩn theo đặc tính mômen cản khởi động của phụ tải: dùng vòng ngắn mạch cho tải rất nhẹ không cần đảo chiều, tụ làm việc cho tải mở máy nhỏ như quạt gió, điện trở mở máy cho tải trung bình và tụ khởi động hoặc tụ kép cho phụ tải đòi hỏi mômen mở máy lớn [1], [2].");
+ b.AddBullet("Khi điều chỉnh tốc độ động cơ không đồng bộ một pha bằng thay đổi tần số, tránh vận hành ở dải tần số thấp đối với loại có bộ ngắt ly tâm nhằm ngăn tiếp điểm ly tâm đóng lại ngoài ý muốn ở tốc độ thấp [1].");
+ b.AddBullet("Chỉ áp dụng phương pháp điều chỉnh tốc độ bằng giảm điện áp Stato cho nhóm phụ tải có mômen cản giảm theo tốc độ như quạt gió, do phạm vi điều chỉnh ổn định đối với phụ tải mômen không đổi chỉ đạt khoảng 15% trong khi tổn hao trượt rôto tăng mạnh [1].");
+ b.AddBullet("Khi cần vận hành động cơ không đồng bộ ba pha trên lưới điện xoay chiều một pha theo phương pháp đấu nối kiểu điện dung, cần tuân thủ khuyến cáo chỉ chuyển đổi đối với động cơ có công suất định mức không quá 1,7 kW [1].");
 
  // =========================================================================
  // TÀI LIỆU THAM KHẢO (100% verified from user's 4 reference PDFs)

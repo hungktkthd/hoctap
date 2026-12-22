@@ -745,10 +745,10 @@ namespace HaUIThesis
 
         string BuildTocRowDocx(string leftText, string pageStr, int indentTwips, bool bold, string bookmarkId, bool compact = false)
         {
-            int sz = compact ? 25 : 26;
-            string lineSp = compact ? "264" : "288";
-            string aftSp = compact ? "24" : "44";
-            string befSp = bold ? "60" : "18";
+            int sz = compact ? 22 : 25;
+            string lineSp = compact ? "232" : "268";
+            string aftSp = compact ? "12" : "28";
+            string befSp = bold ? "44" : "12";
             string wLeft, hLeft, wPg, hPg;
             ParseInline(leftText, sz, bold, false, "000000", out wLeft, out hLeft);
             ParseInline(pageStr, sz, bold, false, "000000", out wPg, out hPg);
@@ -1116,9 +1116,9 @@ namespace HaUIThesis
 
   /* TOC / LOT / LOF */
   .toc-list { width: 100%; }
-  .toc-row { display: flex; align-items: flex-end; margin: 2pt 0; font-size: 13pt; line-height: 1.35; }
-  .toc-compact { font-size: 12pt; line-height: 1.28; margin: 1.5pt 0; }
-  .toc-bold { font-weight: bold; margin-top: 4pt; }
+  .toc-row { display: flex; align-items: flex-end; margin: 1.2pt 0; font-size: 12.5pt; line-height: 1.26; }
+  .toc-compact { font-size: 10.8pt; line-height: 1.15; margin: 0.7pt 0; }
+  .toc-bold { font-weight: bold; margin-top: 3pt; }
   .toc-t { flex: 0 1 auto; }
   .toc-dots { flex: 1 1 auto; border-bottom: 1pt dotted #000; margin: 0 4pt 3pt 4pt; min-width: 14pt; }
   .toc-p { flex: 0 0 auto; text-align: right; }

@@ -7,46 +7,42 @@ namespace HaUIThesis
  {
  static string Fig(string figsDir, string name) { return Path.Combine(figsDir, name); }
 
- static void BuildCoverAndFrontMatter(HaUIDocxBuilder b, string figsDir)
- {
- // ========== SECTION 1: SINGLE HaUI COVER PAGE (Logo + thinThickSmallGap border, unnumbered) ==========
- b.BuildSingleCoverPage(Fig(figsDir, "haui_logo.png"));
+        static void BuildCoverAndFrontMatter(HaUIDocxBuilder b, string figsDir)
+        {
+            // ========== SECTION 1: SINGLE HaUI COVER PAGE (Logo + thinThickSmallGap border, unnumbered) ==========
+            b.BuildSingleCoverPage(Fig(figsDir, "haui_logo.png"));
 
- // ========== SECTION 2: CONTINUOUS ARABIC PAGE NUMBERING STARTING AT PAGE 2 ==========
- b.AddFrontTitle("MỤC LỤC", false, true);
- b.InsertTocPlaceholder();
+            // ========== SECTION 2: ORDER = MỞ ĐẦU (p.2) -> MỤC LỤC -> DANH MỤC HÌNH ẢNH -> DANH MỤC BẢNG BIỂU ==========
+            b.AddChapter("MỞ ĐẦU", false);
+            b.AddPara("Trong các dụng cụ, thiết bị sinh hoạt hằng ngày cũng như nhiều dây chuyền công nghiệp nhẹ và hệ thống tự động hóa công suất nhỏ, nhu cầu khai thác trực tiếp lưới điện xoay chiều một pha sẵn có đặt ra vai trò đặc biệt quan trọng cho động cơ không đồng bộ một pha [1], [2]. Do có kết cấu đơn giản, làm việc chắc chắn, không dùng vành góp – chổi than và giá thành hạ, máy điện không đồng bộ nói chung và động cơ không đồng bộ một pha công suất từ vài oát đến vài trăm oát nói riêng là chủng loại động cơ được sử dụng hết sức rộng rãi [1].");
+            b.AddPara("Tuy nhiên, khác với động cơ không đồng bộ ba pha tạo sẵn từ trường quay tròn từ lưới ba pha đối xứng, việc đặt điện áp xoay chiều một pha lên một dây quấn duy nhất chỉ tạo ra từ trường đập mạch có trục từ đứng yên trong không gian, khiến mômen khởi động bằng không khi rôto đứng yên [1]. Để động cơ có thể tự mở máy và làm việc ổn định, cần phải phân tích sâu sắc bản chất điện từ theo thuyết hai từ trường quay, kết cấu dây quấn hai pha lệch nhau 90° điện kèm phần tử dịch pha, năm phương pháp mở máy, mô hình mạch điện thay thế hai nhánh thuận – ngược, quan hệ năng lượng và phạm vi ứng dụng thực tiễn [1]–[4].");
+            b.AddPara("Xuất phát từ ý nghĩa lý thuyết và thực tiễn đó, bài tiểu luận “Nghiên cứu chi tiết động cơ không đồng bộ một pha” thuộc học phần *Máy điện trong thiết bị tự động và điều khiển* được thực hiện nhằm hệ thống hóa chặt chẽ, nhất quán theo bốn tài liệu giáo trình chuẩn [1]–[4] toàn bộ kiến thức về cấu tạo, nguyên lý từ trường quay, mở máy – đảo chiều – điều chỉnh tốc độ, mạch điện thay thế, cân bằng công suất, ứng dụng thực tiễn và giải pháp vận hành động cơ ba pha trên lưới một pha.");
 
- b.AddFrontTitle("DANH MỤC HÌNH ẢNH", true, true);
- b.InsertLofPlaceholder();
+            b.AddFrontTitle("MỤC LỤC", true, true);
+            b.InsertTocPlaceholder();
 
- b.AddFrontTitle("DANH MỤC BẢNG BIỂU", true, true);
- b.InsertLotPlaceholder();
- }
+            b.AddFrontTitle("DANH MỤC HÌNH ẢNH", true, true);
+            b.InsertLofPlaceholder();
 
- static void BuildIntroductionAndChapters1To2(HaUIDocxBuilder b, string figsDir)
- {
- // =========================================================================
- // MỞ ĐẦU (ngắn gọn, trực tiếp dưới đề mục MỞ ĐẦU theo góp ý)
- // =========================================================================
- b.AddChapter("MỞ ĐẦU", true);
+            b.AddFrontTitle("DANH MỤC BẢNG BIỂU", true, true);
+            b.InsertLotPlaceholder();
+        }
 
- b.AddPara("Trong các dụng cụ, thiết bị sinh hoạt hằng ngày cũng như nhiều dây chuyền công nghiệp nhẹ và hệ thống tự động hóa công suất nhỏ, nhu cầu khai thác trực tiếp lưới điện xoay chiều một pha sẵn có đặt ra vai trò đặc biệt quan trọng cho động cơ không đồng bộ một pha [1], [2]. Do có kết cấu đơn giản, làm việc chắc chắn, không dùng vành góp – chổi than và giá thành hạ, máy điện không đồng bộ nói chung và động cơ không đồng bộ một pha công suất từ vài oát đến vài trăm oát nói riêng là chủng loại động cơ được sử dụng hết sức rộng rãi [1].");
- b.AddPara("Tuy nhiên, khác với động cơ không đồng bộ ba pha tạo sẵn từ trường quay tròn từ lưới ba pha đối xứng, việc đặt điện áp xoay chiều một pha lên một dây quấn duy nhất chỉ tạo ra từ trường đập mạch có trục từ đứng yên trong không gian, khiến mômen khởi động bằng không khi rôto đứng yên [1]. Để động cơ có thể tự mở máy và làm việc ổn định, cần phải phân tích sâu sắc bản chất điện từ theo thuyết hai từ trường quay, kết cấu dây quấn hai pha lệch nhau 90° điện kèm phần tử dịch pha, mô hình mạch điện thay thế hai nhánh thuận – ngược, quan hệ năng lượng và sự mở rộng sang động cơ chấp hành không đồng bộ hai pha trong điều khiển tự động [1]–[4].");
- b.AddPara("Xuất phát từ ý nghĩa lý thuyết và thực tiễn đó, bài tiểu luận “Nghiên cứu chi tiết động cơ không đồng bộ một pha” thuộc học phần *Máy điện trong thiết bị tự động và điều khiển* được thực hiện nhằm hệ thống hóa chặt chẽ, nhất quán theo bốn tài liệu giáo trình chuẩn [1]–[4] toàn bộ kiến thức về cấu tạo, nguyên lý từ trường quay, năm phương pháp mở máy, điều chỉnh tốc độ, mạch điện thay thế, cân bằng công suất, giải pháp vận hành động cơ ba pha trên lưới một pha và mở rộng sang động cơ chấp hành không đồng bộ hai pha.");
-
- // =========================================================================
- // CHƯƠNG 1. TỔNG QUAN VÀ CẤU TẠO ĐỘNG CƠ KHÔNG ĐỒNG BỘ MỘT PHA
- // =========================================================================
- b.AddChapter("CHƯƠNG 1. TỔNG QUAN VÀ CẤU TẠO ĐỘNG CƠ KHÔNG ĐỒNG BỘ MỘT PHA");
+        static void BuildIntroductionAndChapters1To2(HaUIDocxBuilder b, string figsDir)
+        {
+            // =========================================================================
+            // CHƯƠNG 1. TỔNG QUAN VÀ CẤU TẠO ĐỘNG CƠ KHÔNG ĐỒNG BỘ MỘT PHA
+            // =========================================================================
+            b.AddChapter("CHƯƠNG 1. TỔNG QUAN VÀ CẤU TẠO ĐỘNG CƠ KHÔNG ĐỒNG BỘ MỘT PHA");
 
  b.AddH2("1.1. Tổng quan về động cơ không đồng bộ một pha");
  b.AddH3("1.1.1. Khái niệm, dải công suất và đặc điểm năng lượng");
  b.AddPara("Động cơ không đồng bộ một pha là loại máy điện xoay chiều làm việc dựa trên hiện tượng cảm ứng điện từ, trong đó dây quấn Stato được nối trực tiếp vào lưới điện xoay chiều một pha, còn tốc độ quay ~n~ của rôto ở chế độ động cơ luôn nhỏ hơn tốc độ quay đồng bộ ~n~_{1} của từ trường quay trong khe hở không khí [1]. Do không dùng cổ góp – chổi than và rôto thường là loại lồng sóc, động cơ có kết cấu đơn giản, làm việc chắc chắn và giá thành hạ [1].");
  b.AddPara("Theo giáo trình [1], động cơ không đồng bộ một pha thường được chế tạo với công suất từ vài oát đến vài trăm oát để dùng trong các dụng cụ, thiết bị sinh hoạt và công nghiệp (ngoài ra còn có phương án đổi động cơ không đồng bộ ba pha công suất không quá 1,7 kW sang động cơ một pha kiểu điện dung [1]). Khi so sánh trên cùng một kích thước hình học với động cơ không đồng bộ ba pha, công suất của động cơ một pha theo lý thuyết chỉ bằng 70% công suất của động cơ ba pha; tuy nhiên, do các động cơ điện một pha có khả năng quá tải thấp nên trên thực tế, trừ loại động cơ điện kiểu điện dung ra, công suất của động cơ điện một pha chỉ đạt khoảng 40% đến 50% công suất của động cơ điện ba pha cùng kích thước [1].");
 
- b.AddH3("1.1.2. Vị trí và phân loại trong hệ thống máy điện điều khiển tự động");
- b.AddPara("Trong hệ thống phân loại máy điện dùng trong các thiết bị và hệ thống điều khiển tự động [2], [4], máy điện quay công suất nhỏ được chia theo chức năng thành hai nhóm lớn: nhóm máy điện động lực công suất nhỏ (tiêu biểu là động cơ không đồng bộ một pha và máy điện hai pha – một pha) và nhóm máy điện chấp hành – cung cấp tín hiệu (như động cơ chấp hành không đồng bộ hai pha, máy phát tốc, selsyn). Trong đó, theo nguyên lý làm việc, máy điện không đồng bộ thuộc nhóm máy điện xoay chiều cảm ứng giữ vai trò chủ lực ở cả phân hệ động lực lẫn phân hệ chấp hành [4].");
- b.AddPara("Nếu động cơ không đồng bộ một pha động lực ưu tiên kết cấu đơn giản, khe hở không khí nhỏ và điện trở rôto nhỏ để đạt hiệu suất và độ bền kinh tế, thì biến thể động cơ chấp hành không đồng bộ hai pha trong hệ điều khiển lại đặt trọng tâm vào các yêu cầu tính năng như đặc tính làm việc tuyến tính, tác động nhanh nhờ mômen quán tính rôto nhỏ, công suất điều khiển nhỏ và đặc biệt không được có hiện tượng tự quay khi mất tín hiệu điều khiển [3], [4].");
+ b.AddH3("1.1.2. Vị trí và phân loại trong hệ thống máy điện công suất nhỏ");
+ b.AddPara("Trong hệ thống phân loại máy điện dùng trong các thiết bị tự động, công nghiệp nhẹ và sinh hoạt [2], [3], [4], máy điện không đồng bộ công suất nhỏ giữ vai trò chủ lực trong nhóm máy điện xoay chiều cảm ứng nhờ kết cấu gọn nhẹ, không tiếp xúc trượt cơ khí và khả năng khai thác trực tiếp lưới xoay chiều sẵn có. Theo [3], ngoài chế độ làm việc chủ yếu là động cơ điện, máy điện không đồng bộ còn có thể làm việc ở chế độ máy phát và trạng thái hãm, đồng thời phát triển thành nhiều dạng máy điện nhỏ có công dụng hết sức rộng rãi trong các ngành tự động.");
+ b.AddPara("Đối với động cơ không đồng bộ một pha động lực công suất nhỏ, trọng tâm thiết kế đặt vào kết cấu đơn giản, khe hở không khí nhỏ, điện trở rôto nhỏ để đạt hiệu suất, hệ số công suất và độ bền kinh tế cao, kết hợp các biện pháp mở máy phù hợp với đặc tính mômen cản của phụ tải [1], [2].");
 
  b.AddH2("1.2. Cấu tạo phần tĩnh (Stato)");
  b.AddPara("Tuy có nhiều kết cấu khác nhau tùy theo nguyên lý mở máy và yêu cầu tính năng, nhìn chung động cơ không đồng bộ một pha có kết cấu cơ bản tương tự động cơ không đồng bộ ba pha gồm phần tĩnh (Stato), phần quay (thường là rôto lồng sóc) cách nhau bởi khe hở không khí đều ~δ~, chỉ khác ở chỗ trên Stato thường bố trí hai dây quấn là dây quấn chính (dây quấn làm việc) và dây quấn phụ (dây quấn mở máy) [1]. Hình 1.1 trình bày cấu tạo tổng thể của động cơ một pha trích nguyên bản từ tài liệu [2] và Hình 1.2 trình bày mặt cắt kết cấu động cơ không đồng bộ rôto lồng sóc theo [1].");

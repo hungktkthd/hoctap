@@ -1,4 +1,4 @@
-﻿# Reproducible 1-click Build & OpenXML Validator Script — V11 (61 pages, concise Mở đầu, clean [1]-[4] refs, Chapter 6)
+﻿# Reproducible 1-click Build & OpenXML Validator Script — V12 (52 pages, Bìa -> Mở đầu -> Mục lục -> DMHA -> DMBB, pure IM 1 pha, Ch.4.4 Ứng dụng, Ch.5 Kết luận)
 # Usage: powershell -ExecutionPolicy Bypass -File .\build_and_validate.ps1
 
 $ErrorActionPreference = 'Stop'
@@ -6,9 +6,9 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $rootDir   = Split-Path -Parent $scriptDir
 $assetsDir = Join-Path $rootDir 'assets'
 $docxOut   = Join-Path $rootDir 'Tieu_luan_Thac_si_Dong_co_IM_1_pha_Nhom5_HaUI.docx'
-$tmpDir    = Join-Path $env:TEMP 'ee7215_build_v11_tmp'
+$tmpDir    = Join-Path $env:TEMP 'ee7215_build_v12_tmp'
 New-Item -ItemType Directory -Force -Path $tmpDir | Out-Null
-$htmlOut   = Join-Path $tmpDir 'thesis_v11_preview.html'
+$htmlOut   = Join-Path $tmpDir 'thesis_v12_preview.html'
 
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.IO.Compression
@@ -24,29 +24,27 @@ Add-Type -Path @(
 
 $pm = New-Object 'System.Collections.Generic.Dictionary[string,string]'
 $pairs = @{
-    '_Toc_1'='2'; '_Toc_2'='5'; '_Toc_3'='7'; '_Toc_4'='8'; '_Toc_5'='9'; '_Toc_6'='9';
-    '_Toc_7'='9'; '_Toc_8'='9'; '_Toc_9'='10'; '_Lof_10'='10'; '_Lof_11'='11'; '_Toc_12'='11';
-    '_Lof_13'='12'; '_Lof_14'='12'; '_Toc_15'='12'; '_Lof_16'='13'; '_Lof_17'='13'; '_Lof_18'='14';
-    '_Toc_19'='14'; '_Toc_20'='14'; '_Lof_21'='15'; '_Lof_22'='15'; '_Lof_23'='16'; '_Toc_24'='16';
-    '_Toc_25'='16'; '_Toc_26'='16'; '_Toc_27'='17'; '_Lof_28'='18'; '_Lot_29'='18'; '_Toc_30'='20';
-    '_Toc_31'='20'; '_Toc_32'='20'; '_Lot_33'='21'; '_Toc_34'='21'; '_Toc_35'='21'; '_Toc_36'='21';
-    '_Lof_37'='22'; '_Lof_38'='23'; '_Toc_39'='23'; '_Lof_40'='24'; '_Toc_41'='24'; '_Toc_42'='24';
-    '_Lof_43'='25'; '_Lof_44'='25'; '_Lof_45'='26'; '_Lof_46'='27'; '_Toc_47'='27'; '_Lof_48'='28';
-    '_Toc_49'='28'; '_Toc_50'='28'; '_Lof_51'='30'; '_Toc_52'='30'; '_Lot_53'='31'; '_Toc_54'='32';
-    '_Toc_55'='32'; '_Toc_56'='32'; '_Toc_57'='32'; '_Toc_58'='33'; '_Lof_59'='33'; '_Toc_60'='33';
-    '_Lof_61'='34'; '_Lof_62'='35'; '_Lof_63'='35'; '_Toc_64'='35'; '_Lof_65'='36'; '_Lof_66'='36';
-    '_Toc_67'='37'; '_Lot_68'='37'; '_Toc_69'='37'; '_Toc_70'='37'; '_Toc_71'='38'; '_Lof_72'='39';
-    '_Lof_73'='40'; '_Lof_74'='40'; '_Lot_75'='41'; '_Toc_76'='42'; '_Toc_77'='42'; '_Toc_78'='42';
-    '_Toc_79'='42'; '_Lof_80'='43'; '_Lof_81'='44'; '_Lof_82'='45'; '_Toc_83'='45'; '_Toc_84'='45';
-    '_Toc_85'='46'; '_Lof_86'='47'; '_Lot_87'='47'; '_Toc_88'='48'; '_Toc_89'='48'; '_Toc_90'='48';
-    '_Lof_91'='49'; '_Toc_92'='50'; '_Toc_93'='50'; '_Toc_94'='50'; '_Lot_95'='50'; '_Toc_96'='50';
-    '_Lof_97'='51'; '_Toc_98'='52'; '_Toc_99'='52'; '_Lof_100'='52'; '_Toc_101'='53'; '_Lof_102'='53';
-    '_Lof_103'='54'; '_Lof_104'='55'; '_Lot_105'='55'; '_Toc_106'='55'; '_Lof_107'='57'; '_Lof_108'='58';
-    '_Toc_109'='59'; '_Toc_110'='59'; '_Toc_111'='60'; '_Toc_112'='61';
+    '_Toc_1'='2'; '_Toc_2'='3'; '_Toc_3'='5'; '_Toc_4'='6'; '_Toc_5'='7'; '_Toc_6'='7';
+    '_Toc_7'='7'; '_Toc_8'='7'; '_Toc_9'='8'; '_Lof_10'='8'; '_Lof_11'='9'; '_Toc_12'='9';
+    '_Lof_13'='10'; '_Lof_14'='10'; '_Toc_15'='10'; '_Lof_16'='11'; '_Lof_17'='11'; '_Lof_18'='12';
+    '_Toc_19'='12'; '_Toc_20'='12'; '_Lof_21'='13'; '_Lof_22'='13'; '_Lof_23'='14'; '_Toc_24'='14';
+    '_Toc_25'='14'; '_Toc_26'='14'; '_Toc_27'='15'; '_Lof_28'='16'; '_Lot_29'='16'; '_Toc_30'='18';
+    '_Toc_31'='18'; '_Toc_32'='18'; '_Lot_33'='19'; '_Toc_34'='19'; '_Toc_35'='19'; '_Toc_36'='19';
+    '_Lof_37'='20'; '_Lof_38'='21'; '_Toc_39'='21'; '_Lof_40'='22'; '_Toc_41'='22'; '_Toc_42'='22';
+    '_Lof_43'='23'; '_Lof_44'='23'; '_Lof_45'='24'; '_Lof_46'='25'; '_Toc_47'='25'; '_Lof_48'='26';
+    '_Toc_49'='26'; '_Toc_50'='26'; '_Lof_51'='28'; '_Toc_52'='28'; '_Lot_53'='29'; '_Toc_54'='30';
+    '_Toc_55'='30'; '_Toc_56'='30'; '_Toc_57'='30'; '_Toc_58'='31'; '_Lof_59'='31'; '_Toc_60'='31';
+    '_Lof_61'='32'; '_Lof_62'='33'; '_Lof_63'='33'; '_Toc_64'='33'; '_Lof_65'='34'; '_Lof_66'='34';
+    '_Toc_67'='35'; '_Lot_68'='35'; '_Toc_69'='35'; '_Toc_70'='35'; '_Toc_71'='36'; '_Lof_72'='37';
+    '_Lof_73'='38'; '_Lof_74'='38'; '_Lot_75'='39'; '_Toc_76'='40'; '_Toc_77'='40'; '_Toc_78'='40';
+    '_Toc_79'='40'; '_Lof_80'='41'; '_Lof_81'='42'; '_Lof_82'='43'; '_Toc_83'='43'; '_Toc_84'='43';
+    '_Toc_85'='44'; '_Lof_86'='45'; '_Lot_87'='45'; '_Toc_88'='46'; '_Toc_89'='46'; '_Toc_90'='46';
+    '_Lof_91'='47'; '_Toc_92'='47'; '_Toc_93'='47'; '_Lot_94'='48'; '_Toc_95'='48'; '_Lof_96'='49';
+    '_Toc_97'='50'; '_Toc_98'='50'; '_Toc_99'='50'; '_Toc_100'='52';
 }
 foreach ($k in $pairs.Keys) { $pm[$k] = $pairs[$k] }
 
 [HaUIThesis.ThesisBuilder]::BuildAll($assetsDir, $docxOut, $htmlOut, $pm) | Out-Null
 $errs = [HaUIThesis.DocxValidator]::Validate($docxOut)
 if ($errs -ne 0) { throw "Validation failed with $errs errors!" }
-Write-Output ("SUCCESS: Built and verified V11 " + $docxOut)
+Write-Output ("SUCCESS: Built and verified V12 " + $docxOut)
